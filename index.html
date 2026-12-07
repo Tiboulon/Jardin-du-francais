@@ -309,6 +309,8 @@ ul.prog{list-style:none;padding:0;margin:8px 0}ul.prog li{display:flex;flex-dire
 .lockp{opacity:.7}.lockp b{display:block}.lockp small{color:var(--soft);font-weight:700}
 .diplome{border:3px double #c98d0c;border-radius:16px;padding:16px;background:#fffaf0;color:#5a3412}
 .scene.jungle{background:#a9dcb8}.scene.espace{background:#0d0b2a}
+.tile.line{display:block;width:100%;text-align:left;font-weight:700;font-size:16px;line-height:1.35}
+.bank .tile.line{margin:0}
 </style>
 </head>
 <body>
@@ -860,6 +862,305 @@ const UNITS=[
   RD('Sur un réseau professionnel, il faut avoir l’air sérieux et être seul sur la photo. Sur un réseau personnel, on peut montrer ses passions et ses loisirs.','Sur un réseau professionnel, la photo doit être…','sérieuse',['avec toute la famille','très drôle'])]}
 ]}];
 
+
+/* ============ ENRICHISSEMENT UNITÉS 1 ET 2 (A2.1) ============
+ Nouveaux types : PH = écoute + QCM (phonétique, compréhension orale), QD = « Que dis-tu ? »,
+ DF = document à lire façon DELF A2, DFA = document à écouter façon DELF A2, DL = dialogue à remettre dans l’ordre */
+{
+const PH=(say,q,a,o,x)=>({t:'c',say,q,a,o,x}), QD=(q,a,o,x)=>({t:'c',sit:1,q,a,o,x}),
+DF=(ctx,q,a,o,x)=>({t:'c',delf:1,ctx,q,a,o,x}), DFA=(say,q,a,o,x)=>({t:'c',delf:1,say,q,a,o,x}),
+DL=(lines,x)=>({t:'o',sep:'\n',a:lines.join('\n'),x}), ADD=(u,l,items)=>UNITS[u].L[l].I.push(...items);
+const Y='[y] comme dans « tu »',U='[u] comme dans « vous »';
+
+/* ---------- Unité 1 · Parcours de vie ---------- */
+ADD(0,0,[
+ QD('Ta nouvelle collègue te demande ton parcours. Que dis-tu ?','Je suis née au Cambodge, j’ai grandi à Phnom Penh et je me suis installée ici en 2018.',['Je naître au Cambodge et je grandir à Phnom Penh.','Je suis célibataire et je cherche un appartement demain.']),
+ QD('Un ami t’annonce : « On va se marier en juin ! » Tu réagis :','Félicitations ! C’est une super nouvelle !',['Je suis désolée pour toi.','Ça ne me plaît pas du tout.']),
+ Q('Quel mot n’est pas une étape de la vie ?','le tableau',['grandir','déménager','se marier']),
+ Q('« Il s’est tourné vers la musique » veut dire :','Il a changé de vie pour faire de la musique.',['Il a tourné la tête vers un musicien.','Il a arrêté la musique.']),
+ Q('Quel est l’ordre logique ?','faire connaissance → tomber amoureux → se marier',['se marier → faire connaissance → tomber amoureux','tomber amoureux → se marier → faire connaissance']),
+ G('Giulia ___ amoureuse de la France pendant son séjour Erasmus.','est tombée',['a tombé','est tombé']),
+ G('Quand elle a obtenu son ___, elle est revenue en France.','diplôme',['stage','coup de foudre']),
+ G('Ils ont vécu ensemble pendant un an, puis ils se sont ___.','séparés',['mariés','installés']),
+ P([['un roman','un écrivain'],['une chanson','une chanteuse'],['un film','une actrice'],['un scénario','un scénariste'],['une musique','un compositeur']],'Qui fait quoi ?'),
+ T('Le nom de la famille de « naître » : la ___','naissance',null,'la naissance'),
+ T('Le nom de la famille de « se marier » : le ___','mariage',null,'le mariage'),
+ W('Le jour où on naît, c’est la {naissance}. Quand on se marie, on fait un {mariage}. Quand on change de logement, on fait un {déménagement}.'),
+ DL(['— Vous venez d’où, Giulia ?','— Je suis italienne. J’ai grandi près de Rome.','— Et pourquoi vous êtes venue en France ?','— J’ai fait un séjour Erasmus à Bordeaux et je suis tombée amoureuse du pays !']),
+ RD('Podcast « Ma vie ailleurs » — Sokun, 29 ans : « Je suis né à Kampot. Après le lycée, je suis parti à Phnom Penh pour faire des études de cuisine. J’ai obtenu mon diplôme en 2017 et j’ai fait un stage dans un hôtel à Lyon. Là-bas, j’ai rencontré Claire : un vrai coup de foudre ! Nous nous sommes mariés en 2020. Aujourd’hui, nous avons un petit restaurant à Kampot. »','Qu’est-ce que Sokun a étudié ?','la cuisine',['la musique','le français']),
+ RD('Podcast « Ma vie ailleurs » — Sokun, 29 ans : « Je suis né à Kampot. Après le lycée, je suis parti à Phnom Penh pour faire des études de cuisine. J’ai obtenu mon diplôme en 2017 et j’ai fait un stage dans un hôtel à Lyon. Là-bas, j’ai rencontré Claire : un vrai coup de foudre ! Nous nous sommes mariés en 2020. Aujourd’hui, nous avons un petit restaurant à Kampot. »','Où Sokun a-t-il rencontré Claire ?','à Lyon',['à Kampot','à Phnom Penh']),
+ RD('Podcast « Ma vie ailleurs » — Sokun, 29 ans : « Je suis né à Kampot. Après le lycée, je suis parti à Phnom Penh pour faire des études de cuisine. J’ai obtenu mon diplôme en 2017 et j’ai fait un stage dans un hôtel à Lyon. Là-bas, j’ai rencontré Claire : un vrai coup de foudre ! Nous nous sommes mariés en 2020. Aujourd’hui, nous avons un petit restaurant à Kampot. »','Que font-ils aujourd’hui ?','Ils ont un restaurant à Kampot.',['Ils habitent à Lyon.','Ils cherchent du travail.']),
+ L('Elle a déménagé l’année dernière.',['Elle a déménagé l’année dernière.','Elle a démarré l’année dernière.','Elle va déménager l’année prochaine.']),
+ PH('Elle a vécu à Toulouse.','Combien de fois entends-tu le son [u] ?','deux fois',['une fois','trois fois'],'Toulouse : « tou » [u] + « lou » [u]. Dans « vécu », on entend [y].'),
+ E('Il a *obtenir* son diplôme en 2020.','obtenu','Participe passé : obtenir → obtenu.'),
+ D('Je me suis installée à Phnom Penh en 2018.')]);
+
+/* ---------- Unité 1 · Le passé composé (+ phonétique [y] / [u]) ---------- */
+ADD(0,1,[
+ PH('vu','Tu entends quel son ?',Y,[U],'vu : la lettre u se prononce [y].'),
+ PH('vous','Tu entends quel son ?',U,[Y],'vous : « ou » se prononce [u].'),
+ PH('bu','Tu entends quel son ?',Y,[U]),
+ PH('tout','Tu entends quel son ?',U,[Y]),
+ PH('Tu as lu tout le livre ?','Dans quel ordre entends-tu les sons ?','[y] [y] [u]',['[u] [y] [y]','[y] [u] [u]'],'tu [y], lu [y], tout [u].'),
+ L('Le chat est dessous.',['Le chat est dessous.','Le chat est dessus.'],'dessous [u] ≠ dessus [y].'),
+ L('C’est une fille rousse.',['C’est une fille rousse.','C’est une fille russe.'],'rousse [u] ≠ russe [y].'),
+ Q('Comment s’écrit le son [y] ?','u, û, eu (dans « j’ai eu »)',['ou, où, oû','au, eau']),
+ Q('Comment s’écrit le son [u] ?','ou, où, oû',['u, û, eu','on, om']),
+ Q('Le son [y] est plus… que le son [u].','aigu',['grave','long'],'[y] est aigu (main sur le cou), [u] est grave (main sur le ventre).'),
+ SR([Y,U],[['vu',0],['lu',0],['rue',0],['jupe',0],['tout',1],['roue',1],['soupe',1],['goût',1]],'Classe selon le son'),
+ G('Hier soir, nous ___ un bon film.','avons vu',['sommes vus','avons vus']),
+ G('Mes parents ___ arrivés à Paris en 1995.','sont',['ont','est']),
+ W('Le mois dernier, ma cousine (partir:PC) {est partie} en Thaïlande. Elle (passer:PC) {a passé} dix jours à Chiang Mai. Elle (faire:PC) {a fait} un cours de cuisine et elle (visiter:PC) {a visité} des temples.'),
+ W('Le chanteur Stromae (naître:PC) {est né} à Bruxelles en 1985. Il (commencer:PC) {a commencé} la musique très jeune. En 2009, sa chanson « Alors on danse » (devenir:PC) {est devenue} célèbre dans le monde entier.'),
+ DL(['— Qu’est-ce que tu as fait ce week-end ?','— Je suis allée au festival de jazz avec ma sœur.','— Super ! Vous êtes rentrées tard ?','— Oui, à deux heures du matin !']),
+ QD('Ton professeur te demande ce que tu as fait hier. Que dis-tu ?','Je suis allée au marché et j’ai cuisiné.',['Je vais au marché et je cuisine.','J’irai au marché et je cuisinerai.']),
+ E('Nous *avons* partis à huit heures.','sommes','partir → être : nous sommes partis.'),
+ T('« Elles (venir:PC) hier. » → Elles ___ hier.','sont venues',null,'Elles sont venues hier.'),
+ D('Tu as vu tout le monde ?')]);
+
+/* ---------- Unité 1 · Les loisirs ---------- */
+ADD(0,2,[
+ DL(['— Salut ! Tu as passé un bon week-end ?','— Oui, je suis restée à la maison : j’ai fait du jardinage.','— Et dimanche ?','— Dimanche, nous avons fait de l’accrobranche en famille !']),
+ Q('L’accrobranche, c’est…','monter dans les arbres avec un harnais',['un sport dans l’eau','un jeu de société']),
+ QD('Une amie te demande : « Qu’est-ce que tu fais le week-end ? » Que dis-tu ?','Je fais souvent du vélo et je joue aux jeux de société avec ma famille.',['Je fais souvent le vélo et je joue des jeux de société.','Je suis allée faire du vélo demain.']),
+ QD('Tu veux savoir si ton collègue aime le théâtre. Que dis-tu ?','Tu aimes aller au théâtre ?',['Tu vas au théâtre hier ?','Le théâtre, c’est où ?']),
+ G('Mes enfants jouent ___ foot tous les mercredis.','au',['du','de la']),
+ G('Le samedi, je fais ___ peinture.','de la',['du','à la']),
+ G('Pendant les Journées du patrimoine, on visite des ___ gratuitement.','monuments',['randonnées','bricolages']),
+ P([['jouer','aux cartes'],['faire','de la randonnée'],['visiter','un château'],['voir','une pièce de théâtre'],['aller','à un concert']],'Associe le verbe et l’activité'),
+ Q('Trouve l’intrus : la peinture – la sculpture – la photographie – le canoë','le canoë',['la peinture','la sculpture']),
+ DF('Camping Les Pins — Programme du week-end\nSamedi 9 h : sortie en canoë (inscription à la réception).\nSamedi 15 h : atelier peinture pour les enfants.\nSamedi 21 h : concert sur la plage (gratuit).\nDimanche 10 h : randonnée de 12 km (prévoir de l’eau).','Pour faire du canoë, il faut…','s’inscrire à la réception',['apporter son canoë','payer au concert']),
+ DF('Camping Les Pins — Programme du week-end\nSamedi 9 h : sortie en canoë (inscription à la réception).\nSamedi 15 h : atelier peinture pour les enfants.\nSamedi 21 h : concert sur la plage (gratuit).\nDimanche 10 h : randonnée de 12 km (prévoir de l’eau).','Le concert de samedi soir est…','gratuit',['payant','annulé']),
+ DF('Camping Les Pins — Programme du week-end\nSamedi 9 h : sortie en canoë (inscription à la réception).\nSamedi 15 h : atelier peinture pour les enfants.\nSamedi 21 h : concert sur la plage (gratuit).\nDimanche 10 h : randonnée de 12 km (prévoir de l’eau).','Qu’est-ce qu’il faut prendre pour la randonnée ?','de l’eau',['un maillot de bain','des pinceaux']),
+ DFA('Bienvenue à la piscine municipale ! Pour votre sécurité, ne plongez pas dans le petit bassin. Merci et bonne baignade !','Qu’est-ce qui est interdit ?','plonger dans le petit bassin',['nager dans le grand bassin','courir dans le parc']),
+ DFA('Mesdames et messieurs, le spectacle va commencer dans cinq minutes. Merci d’éteindre vos téléphones portables et de rejoindre vos places.','Que doivent faire les spectateurs ?','éteindre leur téléphone',['acheter un billet','sortir de la salle']),
+ L('Je joue aux jeux vidéo avec mon fils.',['Je joue aux jeux vidéo avec mon fils.','Je joue aux jeux de société avec mon fils.','Je joue au jeu vidéo avec mes fils.']),
+ E('Ma fille joue *du* foot le mercredi.','au','jouer à + sport : jouer au foot (jouer de + instrument).'),
+ T('Il aime le bricolage : c’est un ___ (bricoler → ?)','bricoleur',null,'un bricoleur'),
+ PH('la musique','Tu entends quel son ?',Y,[U]),
+ PH('la course','Tu entends quel son ?',U,[Y]),
+ W('Au musée, j’ai vu une {exposition} de photos. Au théâtre, j’ai vu une {pièce}. Au cirque, j’ai vu des {acrobates|clowns}.'),
+ D('Le dimanche, nous jouons aux jeux de société.')]);
+
+/* ---------- Unité 1 · La négation ---------- */
+ADD(0,3,[
+ P([['Tu es déjà allée au Japon ?','Non, jamais.'],['Il reste du gâteau ?','Non, il n’en reste plus.'],['Quelqu’un a appelé ?','Non, personne.'],['Tu as entendu quelque chose ?','Non, rien.']],'Associe la question et la réponse'),
+ QD('Une amie te propose un café, mais tu n’en bois plus. Que dis-tu ?','Non merci, je ne bois plus de café.',['Non merci, je ne bois plus du café.','Non merci, je bois jamais pas de café.']),
+ QD('Au téléphone, on te demande s’il y a quelqu’un avec toi. Tu es seule.','Non, il n’y a personne.',['Non, il n’y a rien.','Oui, il n’y a personne.']),
+ G('Je n’ai ___ compris : tu peux répéter ?','rien',['personne','jamais']),
+ G('Mes enfants ne veulent ___ jouer aux jeux de société : ils préfèrent les jeux vidéo.','plus',['personne','rien']),
+ G('___ ne m’a téléphoné aujourd’hui.','Personne',['Rien','Jamais']),
+ G('___ ne m’intéresse dans ce magasin.','Rien',['Personne','Jamais']),
+ G('Elle n’a ___ fait de ski.','jamais',['personne','rien de']),
+ Q('« Je n’ai vu personne » : où est « personne » ?','après le participe passé',['avant l’auxiliaire','avant le sujet']),
+ Q('« Je n’ai rien vu » : où est « rien » ?','entre l’auxiliaire et le participe passé',['après le participe passé','au début de la phrase']),
+ T('« Il y a encore des places ? » — Non, il n’y a ___ de places.','plus',null,'Non, il n’y a plus de places.'),
+ T('« Tu as invité quelqu’un ? » — Non, je n’ai invité ___.','personne',null,'Non, je n’ai invité personne.'),
+ DL(['— Tu as fait quelque chose ce week-end ?','— Non, rien de spécial. Je suis restée à la maison.','— Tu n’es pas sortie ?','— Non, je n’ai vu personne. J’étais fatiguée !']),
+ RD('Message de Léo : « Coucou Mila ! Je suis à la plage depuis lundi, mais il n’y a personne : c’est la fin de la saison. Les restaurants ne sont plus ouverts et il n’y a rien à faire le soir ! Je ne suis jamais venu ici en octobre… et je ne reviendrai plus à cette période ! »','Pourquoi n’y a-t-il personne ?','C’est la fin de la saison.',['Il fait trop chaud.','La plage est fermée.']),
+ RD('Message de Léo : « Coucou Mila ! Je suis à la plage depuis lundi, mais il n’y a personne : c’est la fin de la saison. Les restaurants ne sont plus ouverts et il n’y a rien à faire le soir ! Je ne suis jamais venu ici en octobre… et je ne reviendrai plus à cette période ! »','Léo va revenir en octobre ?','Non, plus jamais à cette période.',['Oui, chaque année.','Oui, l’année prochaine.']),
+ E('Elle n’a jamais mangé *des* crêpes.','de','Après la négation : des → de.'),
+ L('Je n’ai jamais vu la mer.',['Je n’ai jamais vu la mer.','J’ai déjà vu la mer.','Je n’ai pas encore vu la mer.']),
+ O('Nous ne sommes plus allés au cinéma.'),
+ PH('Tu ne bois jamais de jus ?','Combien de fois entends-tu le son [y] ?','deux fois',['une fois','trois fois'],'tu [y] et jus [y].'),
+ D('Personne n’a répondu au téléphone.')]);
+
+/* ---------- Unité 1 · Temps, goûts et projets ---------- */
+ADD(0,4,[
+ G('Tu fais du yoga ___ combien de temps ? — Depuis deux ans.','depuis',['pendant','il y a']),
+ G('J’ai vécu à Siem Reap ___ trois ans, puis j’ai déménagé.','pendant',['depuis','il y a']),
+ G('Ma fille est née ___ six ans.','il y a',['depuis','pendant']),
+ Q('« J’habite ici depuis 2018. » En 2026, ça fait…','huit ans',['dix-huit ans','deux ans']),
+ QD('Ton amie te demande : « Tu aimes le karaoké ? » Tu n’aimes pas du tout. Que dis-tu ?','Ah non, ce n’est pas du tout mon truc !',['Oui, j’adore ça !','Je compte y aller demain.']),
+ QD('Tu expliques ton projet pour l’année prochaine. Que dis-tu ?','J’ai l’intention de passer le DELF A2.',['J’ai passé le DELF A2 il y a un an.','Je passe le DELF A2 depuis un an.']),
+ QD('Ton collègue te parle de jazz. Tu aimes un peu. Que dis-tu ?','J’aime bien, mais je ne suis pas fan.',['J’ai horreur de ça !','C’est ma passion !']),
+ P([['Je compte','partir en juin.'],['Je pense','acheter une maison.'],['J’ai l’intention','d’apprendre le piano.'],['C’est décidé :','je reste ici !']],'Associe'),
+ G('J’ai l’intention ___ ouvrir un salon de beauté.','d’',['de','à']),
+ DL(['— Tu restes en France après ton stage ?','— Je ne sais pas… J’ai pensé rentrer en Italie.','— Et maintenant ?','— Maintenant, c’est décidé : je reste !']),
+ RD('Témoignage de Mai, 34 ans : « J’habite à Lyon depuis cinq ans. Il y a deux ans, j’ai suivi un cours de cuisine française pendant six mois. Depuis, je cuisine pour mes amis tous les week-ends. L’année prochaine, j’ai l’intention d’ouvrir un petit restaurant ! »','Depuis combien de temps Mai habite-t-elle à Lyon ?','cinq ans',['deux ans','six mois']),
+ RD('Témoignage de Mai, 34 ans : « J’habite à Lyon depuis cinq ans. Il y a deux ans, j’ai suivi un cours de cuisine française pendant six mois. Depuis, je cuisine pour mes amis tous les week-ends. L’année prochaine, j’ai l’intention d’ouvrir un petit restaurant ! »','Combien de temps a duré le cours de cuisine ?','six mois',['deux ans','cinq ans']),
+ RD('Témoignage de Mai, 34 ans : « J’habite à Lyon depuis cinq ans. Il y a deux ans, j’ai suivi un cours de cuisine française pendant six mois. Depuis, je cuisine pour mes amis tous les week-ends. L’année prochaine, j’ai l’intention d’ouvrir un petit restaurant ! »','Quel est son projet ?','ouvrir un restaurant',['suivre un cours','quitter Lyon']),
+ W('Le film a commencé {il y a} vingt minutes. Je regarde cette série {depuis} lundi. Nous avons attendu le bus {pendant} une heure.'),
+ E('J’ai l’intention *à* partir en vacances.','de','avoir l’intention de + infinitif.'),
+ L('Je compte chercher du travail en septembre.',['Je compte chercher du travail en septembre.','J’ai cherché du travail en septembre.','Je compte chercher du travail en décembre.']),
+ T('Le contraire de « J’adore ! » : « J’ai ___ de ça ! »','horreur',null,'J’ai horreur de ça !'),
+ O('Elle fait du piano depuis trois ans.'),
+ PH('Tu as vécu à Toulouse ?','Dans quel ordre entends-tu les sons ?','[y] [y] [u] [u]',['[u] [y] [u] [y]','[y] [u] [y] [u]'],'tu [y], vécu [y], Toulouse [u] [u].'),
+ D('Je compte partir en France pendant les vacances.')]);
+
+/* ---------- Unité 1 · On sort ? (+ bloc DELF A2) ---------- */
+const INES='Salut ! Pour mon anniversaire, je fais un pique-nique au parc de la Tête d’Or, samedi 14 juin, à partir de 12 h. Apporte une boisson ou un dessert ! S’il pleut, on se retrouve chez moi, 8 rue Garibaldi. Réponds-moi avant jeudi. Bisous, Inès';
+const CONCERT='Attention : le concert de ce soir sur la place du marché est annulé à cause de la pluie. Il aura lieu samedi prochain, à la même heure.';
+ADD(0,5,[
+ DFA('Chers visiteurs, le musée ferme ses portes à 18 heures. La boutique reste ouverte jusqu’à 18 h 30. Merci de votre visite !','Jusqu’à quelle heure la boutique est-elle ouverte ?','18 h 30',['18 heures','19 heures']),
+ DFA('Les inscriptions pour la balade à vélo de dimanche sont ouvertes. Inscrivez-vous à l’accueil du camping avant samedi midi.','Où faut-il s’inscrire ?','à l’accueil du camping',['sur Internet','à la gare']),
+ DFA(CONCERT,'Pourquoi le concert est-il annulé ?','à cause de la pluie',['parce que le chanteur est malade','parce qu’il n’y a plus de places']),
+ DFA(CONCERT,'Quand le concert aura-t-il lieu ?','samedi prochain',['ce soir','dimanche matin']),
+ DF(INES,'S’il fait beau, où est la fête ?','au parc',['chez Inès','au restaurant']),
+ DF(INES,'Qu’est-ce qu’il faut apporter ?','une boisson ou un dessert',['un cadeau','des chaises']),
+ DF(INES,'Il faut répondre avant…','jeudi',['samedi','vendredi']),
+ QD('Ton amie te propose un concert vendredi, mais tu travailles. Que dis-tu ?','Désolée, je ne peux pas vendredi. Samedi, ça te va ?',['Avec plaisir, je travaille vendredi !','Ça marche, je ne viens pas.']),
+ QD('Tu proposes à ton amie d’aller au festival de cinéma. Que dis-tu ?','Ça te dit d’aller au festival de cinéma samedi ?',['Tu es allée au festival de cinéma samedi ?','Le festival de cinéma, c’est nul.']),
+ QD('Ton amie demande : « On se retrouve où ? » Que dis-tu ?','Devant le cinéma, à 19 h 30.',['Avec plaisir !','Il faut réserver.']),
+ QD('Tu veux connaître le prix de l’entrée. Que dis-tu ?','Combien coûte l’entrée ?',['Où est l’entrée ?','L’entrée, c’est à quelle heure ?']),
+ DL(['— Allô, Sarah ? Tu es libre vendredi soir ?','— Oui, pourquoi ?','— Ça te dit d’aller au festival de jazz ?','— Avec plaisir ! On se retrouve à quelle heure ?','— À 20 heures, devant l’entrée.']),
+ DL(['— Ça te dit un ciné demain ?','— Désolée, demain je ne peux pas.','— Et dimanche, c’est bon pour toi ?','— Oui, dimanche, ça me va !']),
+ G('Désolée, je ne suis pas ___ ce soir.','libre',['libérée','possible']),
+ G('Il faut ___ les places sur Internet.','réserver',['retrouver','refuser']),
+ Q('« Ça marche ! » s’utilise…','entre amis (c’est familier)',['dans une lettre officielle','pour refuser']),
+ L('Ça te dit d’aller au cirque samedi ?',['Ça te dit d’aller au cirque samedi ?','Ça te dit d’aller au cinéma samedi ?','Ça t’a plu, le cirque samedi ?']),
+ PH('On se retrouve où ? Au café du coin ?','Combien de fois entends-tu le son [u] ?','deux fois',['trois fois','une fois'],'retrouve [u] et où [u]. Dans « du », on entend [y].'),
+ E('On se *retrouvent* devant le cinéma ?','retrouve','on + verbe au singulier : on se retrouve.'),
+ D('Il faut réserver avant jeudi.')]);
+
+/* ---------- Unité 2 · La mémoire et les sens ---------- */
+ADD(1,0,[
+ PH('Mmm, ça sent bon le gingembre ! Tu cuisines quoi ?','Quel sens utilise la personne ?','l’odorat',['la vue','l’ouïe']),
+ PH('Écoute ! On entend les vagues de la mer.','Quel sens utilise la personne ?','l’ouïe',['l’odorat','le toucher']),
+ PH('Regarde ce coucher de soleil, il est magnifique !','Quel sens utilise la personne ?','la vue',['le goût','l’ouïe']),
+ PH('Goûte cette soupe : elle est un peu salée, non ?','Quel sens utilise la personne ?','le goût',['la vue','le toucher']),
+ PH('Touche ce tissu : il est tout doux !','Quel sens utilise la personne ?','le toucher',['l’odorat','la vue']),
+ PH('tout doux','Tu entends quels sons ?','[u] [u]',['[y] [y]','[y] [u]'],'tout [u], doux [u] : on écrit « ou ».'),
+ QD('Tu regardes de vieilles photos avec ta sœur. Tu veux savoir si elle se rappelle ce voyage. Que dis-tu ?','Tu te souviens de ce voyage à Kep ?',['Tu te souviens ce voyage à Kep ?','Tu oublies ce voyage à Kep ?']),
+ QD('Tu sens le parfum du jasmin et tu penses à ton enfance. Que dis-tu ?','Ce parfum me rappelle mon enfance !',['Ce parfum se souvient de mon enfance !','Ce parfum oublie mon enfance !']),
+ G('Je ne me rappelle plus ___ nom de cette rue.','le',['du','de']),
+ G('Tu te souviens ___ notre première rencontre ?','de',['le','à']),
+ G('Cette chanson me ___ mes vacances au Japon.','rappelle',['souviens','oublie']),
+ DL(['— Tu as vu le vieil album de la famille ?','— Il est dans le placard du salon. Pourquoi ?','— Ma fille veut voir des photos de moi quand j’étais petite.','— Oh, j’arrive ! J’adore ces vieilles photos.']),
+ RD('Mélina regarde un album photos avec sa sœur Aurore. Quand elles étaient jeunes, elles jouaient au volley dans la même équipe. Pour Mélina, ce sont des souvenirs inoubliables. Mais Aurore n’aime pas beaucoup ces photos : elle jouait assez mal !','Pour Mélina, ces souvenirs sont…','inoubliables',['tristes','oubliés']),
+ RD('Mélina regarde un album photos avec sa sœur Aurore. Quand elles étaient jeunes, elles jouaient au volley dans la même équipe. Pour Mélina, ce sont des souvenirs inoubliables. Mais Aurore n’aime pas beaucoup ces photos : elle jouait assez mal !','Pourquoi Aurore n’aime pas ces photos ?','Elle jouait mal au volley.',['Elle n’aimait pas Mélina.','Elle a perdu l’album.']),
+ P([['heureux','malheureux'],['agréable','désagréable'],['oublier','se souvenir'],['sentir bon','sentir mauvais'],['joyeux','triste']],'Associe les contraires'),
+ E('Ce gâteau sent très *bien* !','bon','Une odeur agréable : ça sent bon.'),
+ L('Cette odeur me rappelle la maison de ma grand-mère.',['Cette odeur me rappelle la maison de ma grand-mère.','Cette odeur me rappelle la cuisine de ma grand-mère.','Cette couleur me rappelle la maison de ma grand-mère.']),
+ W('Quand je {sens} l’odeur du riz au jasmin, je {pense|repense} à mon enfance. Je me {souviens} de la cuisine de ma mère.'),
+ Q('« Replonger dans son enfance » veut dire…','se souvenir de son enfance',['nager comme un enfant','oublier son enfance']),
+ O('Je ne me souviens plus de son nom.'),
+ D('Cette chanson me rappelle mon enfance.')]);
+
+/* ---------- Unité 2 · L’imparfait ---------- */
+const SOPHEA='Souvenir de Sophea : « Quand j’avais dix ans, je vivais à Kampot avec mes parents. Le matin, mon père partait très tôt pêcher. Ma mère vendait du poivre au marché. Après l’école, j’allais toujours au bord de la rivière avec mon frère. Nous regardions les bateaux et nous mangions des fruits. »';
+ADD(1,1,[
+ G('À cette époque, nous ___ dans un petit village.','habitions',['habitons','avons habité']),
+ G('Quand il était jeune, mon père ___ du vélo tous les jours.','faisait',['fait','fera']),
+ G('Chaque été, mes cousins ___ chez nous.','venaient',['venait','viendront']),
+ G('Avant, tu ___ beaucoup de sport ?','faisais',['fais','faisait']),
+ G('Le dimanche, ma grand-mère ___ un amok de poisson.','cuisinait',['cuisinais','cuisinera']),
+ Q('Quelle phrase décrit une habitude passée ?','Le samedi, nous allions au marché.',['Samedi dernier, nous sommes allés au marché.','Samedi, nous irons au marché.']),
+ Q('Pourquoi écrit-on « je commençais » avec un ç ?','pour garder le son [s] devant « a »',['parce que c’est un verbe en -ir','parce que c’est le passé composé']),
+ P([['je','mangeais'],['tu','partais'],['il','prenait'],['nous','lisions'],['ils','allaient']],'Associe le sujet et le verbe'),
+ QD('Ton fils te demande comment était ta vie quand tu étais petite. Que dis-tu ?','J’habitais à la campagne et je jouais avec mes cousins.',['J’ai habité à la campagne demain.','J’habiterai à la campagne avec mes cousins.']),
+ DL(['— Tu faisais quoi le dimanche, quand tu étais petite ?','— On allait chez ma grand-mère, à la campagne.','— Et qu’est-ce que vous faisiez là-bas ?','— Mes cousins et moi, nous jouions dans les rizières !']),
+ RD(SOPHEA,'Que faisait le père de Sophea le matin ?','Il allait pêcher.',['Il vendait du poivre.','Il allait à l’école.']),
+ RD(SOPHEA,'Où allait Sophea après l’école ?','au bord de la rivière',['au marché','chez sa grand-mère']),
+ RD(SOPHEA,'Avec qui ?','avec son frère',['avec sa mère','toute seule']),
+ W('Le samedi, nous (aller:IMP) {allions} au cinéma. Ma sœur (choisir:IMP) {choisissait} toujours le film. Moi, je (manger:IMP) {mangeais} du pop-corn.'),
+ T('voir → nous voyons → je ___','voyais',null,'je voyais'),
+ T('être → nous ___','étions',null,'nous étions'),
+ E('Avant, nous *allons* souvent à la plage.','allions','Une habitude passée → imparfait.'),
+ L('Nous mangions toujours ensemble.',['Nous mangions toujours ensemble.','Nous mangeons toujours ensemble.','Nous mangerons toujours ensemble.']),
+ SR(['Imparfait','Présent'],[['nous allions',0],['vous faisiez',0],['je finissais',0],['nous allons',1],['vous faites',1],['je finis',1]],'Imparfait ou présent ?'),
+ O('Ma grand-mère racontait des histoires le soir.'),
+ D('Quand j’étais petite, je lisais beaucoup.')]);
+
+/* ---------- Unité 2 · Paysages et météo (+ bloc DELF A2) ---------- */
+const METEO='Voici la météo pour demain. Au nord, le ciel sera gris avec de la pluie le matin. Au sud, beaucoup de soleil et de la chaleur : jusqu’à 35 degrés. Attention aux orages en montagne le soir.';
+const LINA='Coucou ! Nous sommes en Bretagne depuis lundi. Le matin, il fait frais (18 degrés !) et l’après-midi, il y a du soleil. Hier, il y a eu un orage, alors nous sommes restés au chalet. Demain, nous allons faire une balade sur la côte. Bisous, Lina';
+ADD(1,2,[
+ PH('Oh, regarde les mouettes sur le port !','Où est la personne ?','au bord de la mer',['à la montagne','à la campagne']),
+ PH('Courage, encore vingt minutes de marche et on arrive au chalet !','Où est la personne ?','à la montagne',['au bord de la mer','en ville']),
+ PH('Les vaches mangent dans la prairie, à côté de la ferme.','Où est la personne ?','à la campagne',['au bord de la mer','à la montagne']),
+ DFA(METEO,'Quel temps fera-t-il au nord le matin ?','de la pluie',['du soleil','de la neige']),
+ DFA(METEO,'Où faut-il faire attention aux orages ?','en montagne',['au bord de la mer','au nord']),
+ DFA(METEO,'Quelle température au sud ?','35 degrés',['25 degrés','13 degrés']),
+ DF(LINA,'Quel temps fait-il le matin ?','Il fait frais.',['Il fait très chaud.','Il neige.']),
+ DF(LINA,'Pourquoi sont-ils restés au chalet hier ?','à cause d’un orage',['à cause de la chaleur','parce qu’ils étaient malades']),
+ DF(LINA,'Que vont-ils faire demain ?','une balade sur la côte',['du ski','une visite de ferme']),
+ QD('Il fait 38 degrés. Ton amie veut faire une randonnée à midi. Que dis-tu ?','Il fait trop chaud ! On y va plutôt ce soir ?',['Il fait frais, prends un pull !','Il pleut, prends ton parapluie !']),
+ QD('Au téléphone, tu décris le temps à ta mère. Il pleut et il y a du vent.','Ici, il pleut et il y a beaucoup de vent.',['Ici, il fait beau et chaud.','Ici, il pleut du vent.']),
+ G('En hiver, à la montagne, il ___ souvent.','neige',['pleut des flocons','fait neige']),
+ G('Il y a beaucoup de nuages : le ciel est ___.','nuageux',['ensoleillé','sec']),
+ G('Prends ton parapluie, il va ___ !','pleuvoir',['pleurer','plu']),
+ P([['le soleil','ensoleillé'],['les nuages','nuageux'],['la pluie','pluvieux'],['l’orage','orageux']],'Associe le nom et l’adjectif'),
+ DL(['— Alors, ces vacances en roulotte ?','— Super ! On roulait sur des petites routes de campagne.','— Et vous dormiez où ?','— Dans la roulotte : c’était notre maison !']),
+ Q('Au Cambodge, la saison des pluies commence en général…','en mai',['en décembre','en février']),
+ T('Le contraire de « il fait chaud » : il fait ___','froid',null,'il fait froid'),
+ E('Aujourd’hui, il *fais* très beau.','fait','il fait (verbe faire).'),
+ L('Il y a du vent sur la côte.',['Il y a du vent sur la côte.','Il y a du vin sur la côte.','Il y avait du vent sur la côte.']),
+ W('Au printemps, il fait {doux}. En été, il fait {chaud}. En hiver, il fait {froid} et il {neige} parfois à la montagne.'),
+ O('Le ciel est bleu et la mer est calme.'),
+ D('Il y a eu un orage cette nuit.')]);
+
+/* ---------- Unité 2 · Les pronoms y et en (+ liaisons) ---------- */
+ADD(1,3,[
+ PH('On y va !','Quelle liaison entends-tu entre « on » et « y » ?','[n]',['[z]','[t]'],'on‿y va : liaison en [n].'),
+ PH('Nous y allons demain.','Quelle liaison entends-tu entre « nous » et « y » ?','[z]',['[n]','[t]'],'nous‿y : liaison en [z].'),
+ PH('Vous en revenez ?','Quelle liaison entends-tu entre « vous » et « en » ?','[z]',['[n]','[t]']),
+ QD('Ton amie te demande : « Tu vas au festival samedi ? » Tu y vas.','Oui, j’y vais avec ma sœur.',['Oui, j’en vais avec ma sœur.','Oui, je vais y avec ma sœur.']),
+ QD('Ta voisine te demande : « Tu reviens du marché ? » Tu réponds oui.','Oui, j’en reviens. J’ai acheté des fleurs !',['Oui, j’y reviens. J’ai acheté des fleurs !','Oui, je reviens en. J’ai acheté des fleurs !']),
+ G('Tu vas à Kep ce week-end ? — Non, je n’___ vais pas.','y',['en','le']),
+ G('Tu es déjà allée à Paris ? — Oui, j’___ suis allée en 2019.','y',['en','la']),
+ G('Vous sortez du cinéma ? — Oui, nous ___ sortons.','en',['y','le']),
+ G('Ils sont restés à l’hôtel ? — Oui, ils ___ sont restés trois nuits.','y',['en','l’']),
+ T('Je pars en Thaïlande. → J’___ pars.','y',null,'J’y pars.'),
+ T('Elle arrive de l’aéroport. → Elle ___ arrive.','en',null,'Elle en arrive.'),
+ DL(['— Tu es déjà allée à l’île Maurice ?','— Oui, j’y suis allée l’année dernière.','— Et tu en es revenue quand ?','— J’en suis revenue en août, toute bronzée !']),
+ RD('Devinette : on y va pour voir des tableaux et des sculptures. On en sort souvent avec des cartes postales.','Qu’est-ce que c’est ?','un musée',['une plage','une ferme']),
+ RD('Devinette : on y dort quand on fait du camping. On en sort le matin pour voir le soleil.','Qu’est-ce que c’est ?','une tente',['un chalet','un hôtel']),
+ L('Nous y sommes allés en avion.',['Nous y sommes allés en avion.','Nous en sommes allés en avion.','Nous y sommes allés en train.']),
+ O('Vous y allez en bus ?'),
+ D('On y va ensemble ?')]);
+
+/* ---------- Unité 2 · La place de l’adjectif (+ liaisons) ---------- */
+const MAISON='À louer : jolie maison ancienne au cœur d’un petit village. Grand jardin fleuri, belle vue sur les montagnes. Deux chambres lumineuses, cuisine moderne. Animaux acceptés.';
+ADD(1,4,[
+ PH('un grand appartement','Quelle liaison entends-tu ?','[t]',['[z]','[n]'],'grand‿appartement : le d se prononce [t].'),
+ PH('deux îles touristiques','Quelle liaison entends-tu ?','[z]',['[t]','[n]'],'deux‿îles : le x se prononce [z].'),
+ PH('un endroit magnifique','Quelle liaison entends-tu ?','[n]',['[z]','[t]']),
+ PH('de beaux arbres','Quelle liaison entends-tu ?','[z]',['[t]','[n]']),
+ PH('le premier été','Quelle liaison entends-tu ?','[R]',['[z]','[t]'],'premier‿été : le r se prononce. C’est une liaison en [R].'),
+ Q('Dans quelle expression fait-on la liaison ?','un petit hôtel',['un petit bateau','une petite maison']),
+ Q('Dans quelle expression fait-on la liaison ?','les anciens amis',['les jolies maisons','les grands bateaux']),
+ Q('Quel adjectif change devant une voyelle ? « un ___ arbre »','vieil',['vieux','vieille'],'vieux → vieil devant une voyelle : un vieil arbre.'),
+ G('C’est un ___ hôtel au bord de la mer.','bel',['beau','belle'],'beau → bel devant une voyelle ou un h muet.'),
+ G('Nous avons visité un ___ appartement.','nouvel',['nouveau','nouvelle']),
+ G('Elle porte une robe ___.','blanche',['blanc','blanches']),
+ QD('Tu décris ta maison de vacances à une amie.','C’est une petite maison blanche au bord de la mer.',['C’est une blanche maison petite au bord de la mer.','C’est une maison petite blanche au bord de la mer.']),
+ QD('Tu montres une photo de ton marché préféré.','C’est un grand marché très coloré.',['C’est un marché grand très coloré.','C’est un coloré grand marché.']),
+ T('(vieux) un ___ ami','vieil',null,'un vieil ami'),
+ W('(beau) un {bel} hôtel ; (nouveau) un {nouvel} appartement ; (vieux) un {vieil} homme.'),
+ DL(['— Tu as trouvé un logement pour les vacances ?','— Oui, un petit appartement près de la plage.','— Il est comment ?','— Il est clair, avec un grand balcon fleuri !']),
+ DF(MAISON,'Comment est le jardin ?','grand et fleuri',['petit et sec','moderne']),
+ DF(MAISON,'Que voit-on depuis la maison ?','les montagnes',['la mer','la ville']),
+ E('C’est un *beau* hôtel près de la plage.','bel','beau → bel devant une voyelle ou un h muet.'),
+ L('C’est un vieil ami de la famille.',['C’est un vieil ami de la famille.','C’est un nouvel ami de la famille.','C’est un vieil ami de ma femme.']),
+ O('Ils ont une jolie maison ancienne.'),
+ D('Nous avons dormi dans un petit hôtel.')]);
+
+/* ---------- Unité 2 · Souvenirs de vacances (+ bloc DELF A2) ---------- */
+const FORUM='Forum « Souvenirs de vacances »\nHugo : « L’été dernier, nous sommes partis en famille dans les Alpes. Nous dormions dans un chalet et nous faisions des randonnées tous les jours. Un soir, nous avons vu des marmottes ! Les enfants ont adoré. Seul problème : il faisait froid la nuit. »\nInès : « Moi, je suis allée à Marseille. J’ai horreur de la foule, et il y avait beaucoup de touristes… Mais la cuisine était délicieuse ! »';
+const GUIDE='Bonjour à tous, ici votre guide. Nous arrivons à Carcassonne dans dix minutes. La visite de la cité médiévale commence à 14 heures. Le bus repart à 17 heures : soyez à l’heure !';
+ADD(1,5,[
+ QD('Ton amie revient de vacances. Tu veux savoir si elle est contente.','Alors, tu es contente de tes vacances ?',['Alors, tu étais contente demain ?','Alors, tes vacances sont contentes ?']),
+ QD('Tu as détesté le camping sous la pluie. Que dis-tu ?','Le camping sous la pluie ? J’ai horreur de ça !',['Le camping sous la pluie ? Ça me plaît bien !','Le camping sous la pluie ? J’adore !']),
+ QD('On te demande ton meilleur souvenir de voyage.','Mon meilleur souvenir, c’est le lever de soleil à Angkor.',['Mon meilleur souvenir, c’est demain à Angkor.','Je ne me souviens pas d’Angkor demain.']),
+ QD('Ton amie te montre ses photos de vacances. Tu les trouves belles.','Elles sont magnifiques, ça donne envie de voyager !',['Elles sont horribles, j’ai horreur de ça !','Je ne me souviens pas de tes photos.']),
+ DL(['— Quels souvenirs tu gardes de ton séjour dans les arbres ?','— C’était un rêve d’enfant, alors j’ai adoré !','— Même quand il pleuvait ?','— Ah non, avec l’orage, c’était moins sympa !']),
+ DF(FORUM,'Où Hugo dormait-il ?','dans un chalet',['dans une tente','à l’hôtel']),
+ DF(FORUM,'Qu’est-ce que les enfants ont adoré ?','voir des marmottes',['le froid','la cuisine']),
+ DF(FORUM,'Qu’est-ce qu’Inès n’a pas aimé ?','la foule',['la cuisine','la mer']),
+ DF(FORUM,'Qu’est-ce qu’Inès a aimé ?','la cuisine',['les touristes','le froid']),
+ DFA(GUIDE,'À quelle heure commence la visite ?','14 heures',['17 heures','10 heures']),
+ DFA(GUIDE,'À quelle heure le bus repart-il ?','17 heures',['14 heures','18 heures']),
+ PH('Nous avons adoré nos vacances.','Entre quels mots y a-t-il une liaison ?','nous‿avons',['adoré‿nos','nos‿vacances'],'nous‿avons : liaison en [z].'),
+ G('Quels souvenirs tu ___ de ce voyage ?','gardes',['regardes','souviens']),
+ G('Le camping, ça ne me plaît pas ___ tout.','du',['de','pas']),
+ P([['J’adore !','+++'],['J’aime bien.','++'],['Je n’aime pas beaucoup.','−'],['J’ai horreur de ça !','−−−']],'Du plus fort au plus faible'),
+ L('Quels souvenirs tu gardes de Kep ?',['Quels souvenirs tu gardes de Kep ?','Quels souvenirs tu gardes de Kampot ?','Quels souvenirs tu regardes de Kep ?']),
+ E('Ça me *plaisent* beaucoup !','plaît','ça + verbe au singulier : ça me plaît.'),
+ W('« Tu te {souviens} de nos vacances ? » « Oui, je m’en {souviens} très bien ! » « Quels {souvenirs} tu gardes de ce voyage ? »'),
+ O('Quels souvenirs tu gardes de ce voyage ?'),
+ D('C’était un voyage inoubliable.')]);
+}
 
 /* ============ UNITÉS 5 ET 6 (A2.3) ============ */
 UNITS.push(
@@ -2566,13 +2867,13 @@ const blanks=txt=>[...txt.matchAll(/\{([^}]*)\}/g)].map(m=>m[1].split('|'));
 const fillTxt=txt=>txt.replace(/\{([^}]*)\}/g,(_,a)=>a.split('|')[0]);
 const eTok=it=>it.txt.split(' ');
 const eFix=it=>eTok(it).map(t=>/\*.+\*/.test(t)?t.replace(/\*.+\*/,it.fix):t).join(' ');
-function sayOf(it){if(it.s)return it.s;if(it.t==='g')return it.q.split('→').pop().replace('___',it.a);if(it.t==='t')return it.a[0];if(it.t==='p'||it.t==='s')return '';if(it.t==='x'||it.t==='w')return fillTxt(it.txt).replace(/\([^)]*\)/g,'');if(it.t==='e')return eFix(it);return it.a}
+function sayOf(it){if(it.s)return it.s;if(it.say)return it.say;if(it.t==='g')return it.q.split('→').pop().replace('___',it.a);if(it.t==='t')return it.a[0];if(it.t==='p'||it.t==='s')return '';if(it.t==='x'||it.t==='w')return fillTxt(it.txt).replace(/\([^)]*\)/g,'');if(it.t==='e')return eFix(it);return it.a}
 const ACC=`<div class="accents">${'é è ê à â ç ù û ô î ï œ ’'.split(' ').map(a=>`<button data-act="acc" data-a="${a}">${a}</button>`).join('')}</div>`;
 function show(){const it=R.q[R.i],box=$('#lesson');lastInp=null;
- const KK={c:it.ctx?'អាន ហើយឆ្លើយ':'ជ្រើសរើសចម្លើយត្រឹមត្រូវ',g:'ជ្រើសពាក្យដើម្បីបំពេញប្រយោគ',o:'រៀបពាក្យតាមលំដាប់ត្រឹមត្រូវ',p:'ផ្គូផ្គងពាក្យជាគូៗ',l:'ស្ដាប់ ហើយជ្រើសរើស',t:'សរសេរចម្លើយ',x:'បំពេញចន្លោះ៖ ចុចលើលេខ រួចចុចលើពាក្យ',w:'បំពេញចន្លោះ៖ សរសេរពាក្យ',d:'ស្ដាប់ ហើយសរសេរប្រយោគ',e:'ចុចលើពាក្យដែលខុស',s:'ចុចលើពាក្យ រួចចុចលើប្រអប់ត្រឹមត្រូវ'};const kinds={c:it.ctx?'Lis et réponds':'Choisis la bonne réponse',g:'Complète la phrase',o:'Remets les mots dans l’ordre',p:it.q,l:'Écoute et choisis',t:'Écris la réponse',x:'Texte à trous : touche les mots',w:'Texte à trous : écris les mots',d:'Dictée : écoute et écris',e:'Trouve l’erreur',s:it.q};let b='',check=false;
- if(it.t==='c'||it.t==='g'){const q=it.t==='g'?esc(it.q).replace('___','<span class="gap">&nbsp;?&nbsp;</span>'):esc(it.q);b=`${it.ctx?`<div class="ctx">${esc(it.ctx)}</div>`:''}<p class="prompt">${q}</p><div class="opts">${shuf([it.a,...it.o]).map(o=>`<button class="opt" data-act="pick" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`}
+ const KK={c:it.ctx?'អាន ហើយឆ្លើយ':'ជ្រើសរើសចម្លើយត្រឹមត្រូវ',g:'ជ្រើសពាក្យដើម្បីបំពេញប្រយោគ',o:'រៀបពាក្យតាមលំដាប់ត្រឹមត្រូវ',p:'ផ្គូផ្គងពាក្យជាគូៗ',l:'ស្ដាប់ ហើយជ្រើសរើស',t:'សរសេរចម្លើយ',x:'បំពេញចន្លោះ៖ ចុចលើលេខ រួចចុចលើពាក្យ',w:'បំពេញចន្លោះ៖ សរសេរពាក្យ',d:'ស្ដាប់ ហើយសរសេរប្រយោគ',e:'ចុចលើពាក្យដែលខុស',s:'ចុចលើពាក្យ រួចចុចលើប្រអប់ត្រឹមត្រូវ'};const kinds={c:it.say?(it.delf?'Comme au DELF A2 : écoute':'Écoute et réponds'):it.sit?'Que dis-tu ?':it.delf?'Comme au DELF A2 : lis':it.ctx?'Lis et réponds':'Choisis la bonne réponse',g:'Complète la phrase',o:it.sep?'Remets le dialogue dans l’ordre':'Remets les mots dans l’ordre',p:it.q,l:'Écoute et choisis',t:'Écris la réponse',x:'Texte à trous : touche les mots',w:'Texte à trous : écris les mots',d:'Dictée : écoute et écris',e:'Trouve l’erreur',s:it.q};let b='',check=false;
+ if(it.t==='c'||it.t==='g'){const q=it.t==='g'?esc(it.q).replace('___','<span class="gap">&nbsp;?&nbsp;</span>'):esc(it.q);b=`${it.say?`<p class="prompt"><button class="say" data-act="say" data-s="${esc(it.say)}" aria-label="Écouter">${spk}</button>${it.delf?'Écoute le document (deux fois si tu veux).':'Écoute bien.'}</p><button class="slowbtn" data-act="sayslow" data-s="${esc(it.say)}">🐢 Plus lentement${K('យឺតៗ')}</button>`:''}${it.ctx?`<div class="ctx">${esc(it.ctx)}</div>`:''}<p class="prompt">${q}</p><div class="opts">${shuf([it.a,...it.o]).map(o=>`<button class="opt" data-act="pick" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;if(it.say)setTimeout(()=>speak(it.say),350)}
  if(it.t==='l'){b=`<button class="say big" data-act="say" data-s="${esc(it.a)}" aria-label="Écouter">${spk}</button><button class="slowbtn" data-act="sayslow" data-s="${esc(it.a)}">🐢 Plus lentement${K('យឺតៗ')}</button><div class="opts">${shuf([it.a,...it.o]).map(o=>`<button class="opt" data-act="pick" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;setTimeout(()=>speak(it.a),350)}
- if(it.t==='o'){R.tiles=shuf(it.a.split(' ')).map((w,k)=>({w,k}));R.ans=[];check=true;b=`<p class="prompt"><button class="say" data-act="say" data-s="${esc(it.a)}" aria-label="Écouter">${spk}</button>Écoute, puis construis la phrase.</p><button class="slowbtn" data-act="sayslow" data-s="${esc(it.a)}">🐢 Plus lentement${K('យឺតៗ')}</button><div class="ans" id="ans"></div><div class="bank" id="bank">${R.tiles.map(t=>`<button class="tile" data-act="tile" data-k="${t.k}">${esc(t.w)}</button>`).join('')}</div>`}
+ if(it.t==='o'){R.tiles=shuf(it.a.split(it.sep||' ')).map((w,k)=>({w,k}));R.ans=[];check=true;b=`<p class="prompt"><button class="say" data-act="say" data-s="${esc(it.a)}" aria-label="Écouter">${spk}</button>${it.sep?'Touche les répliques dans l’ordre du dialogue.':'Écoute, puis construis la phrase.'}</p><button class="slowbtn" data-act="sayslow" data-s="${esc(it.a)}">🐢 Plus lentement${K('យឺតៗ')}</button><div class="ans" id="ans"></div><div class="bank" id="bank">${R.tiles.map(t=>`<button class="tile${it.sep?' line':''}" data-act="tile" data-k="${t.k}">${esc(t.w)}</button>`).join('')}</div>`}
  if(it.t==='p'){const ps=it.p.slice(0,5);R.pairs={ps,sel:null,left:0,miss:0};b=`<div class="pairs"><div>${ps.map((p,k)=>`<button class="opt" data-act="pl" data-k="${k}">${esc(p[0])}</button>`).join('')}</div><div>${shuf(ps.map((p,k)=>[p[1],k])).map(([t,k])=>`<button class="opt" data-act="pr" data-k="${k}">${esc(t)}</button>`).join('')}</div></div>`}
  if(it.t==='t'){check=true;b=`<p class="prompt">${tz(esc(it.q))}</p><input class="inp" id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse">${ACC}`}
  if(it.t==='d'){check=true;b=`<button class="say big" data-act="say" data-s="${esc(it.a)}" aria-label="Écouter">${spk}</button><button class="slowbtn" data-act="sayslow" data-s="${esc(it.a)}">🐢 Plus lentement${K('យឺតៗ')}</button><textarea class="inp" id="ti" rows="3" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Écris la phrase que tu entends"></textarea>${ACC}`;setTimeout(()=>speak(it.a),350)}
@@ -2592,7 +2893,7 @@ const normD=s=>String(s).toLowerCase().replace(/['’]/g,'’').replace(/[.,!?;:
 const noAcc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
 function check(val){const it=R.q[R.i];let ok=false,note='';
  if(it.t==='c'||it.t==='g'||it.t==='l'){ok=val===it.a;document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.v===it.a)b.classList.add('ok');else if(b.dataset.v===val)b.classList.add('ko')})}
- if(it.t==='o'){ok=R.ans.map(k=>R.tiles.find(t=>t.k===k).w).join(' ')===it.a}
+ if(it.t==='o'){ok=R.ans.map(k=>R.tiles.find(t=>t.k===k).w).join(it.sep||' ')===it.a}
  if(it.t==='t'){const v=norm($('#ti').value);ok=it.a.some(a=>norm(a)===v);if(!ok&&it.a.some(a=>noAcc(norm(a))===noAcc(v))){ok=true;note='Attention aux accents : '+it.a[0]}$('#ti').disabled=true}
  if(it.t==='d'){const v=normD($('#ti').value),a=normD(it.a);ok=v===a;if(!ok&&noAcc(v)===noAcc(a)){ok=true;note='Attention aux accents : '+it.a}$('#ti').disabled=true;if(ok)day().dok++}
  if(it.t==='p'){ok=R.pairs.miss===0}
@@ -2606,7 +2907,7 @@ function feedback(ok,note){const it=R.q[R.i];let extra='';
   const D=day();D.combo=Math.max(D.combo,R.combo);fx('ok');if(R.mode==='review'&&S.errors[it.key]){S.errors[it.key]--;if(S.errors[it.key]<=0)delete S.errors[it.key]}}
  else{fx('ko');R.combo=0;R.missed.add(it.key);S.errors[it.key]=2;if(!['p','s'].includes(it.t)&&!R.requeued.has(it.key)){R.requeued.add(it.key);R.q.push(it)}const ex=$('.ex');ex&&ex.classList.add('shake')}
  const sy=sayOf(it);let ans='';
- if(!ok){if('cglo'.includes(it.t))ans=it.a;if(it.t==='t')ans=it.a[0];if(it.t==='d')ans=it.a;if(it.t==='e')ans=eFix(it);if(it.t==='x'||it.t==='w')ans=fillTxt(it.txt)}
+ if(!ok){if('cglo'.includes(it.t))ans=it.sep?it.a.split(it.sep).join(' / '):it.a;if(it.t==='t')ans=it.a[0];if(it.t==='d')ans=it.a;if(it.t==='e')ans=eFix(it);if(it.t==='x'||it.t==='w')ans=fillTxt(it.txt)}
  const f=$('#foot');f.className='foot '+(ok?'good':'bad');
  f.innerHTML=`<div><div class="fbt">${sy?`<button class="say" data-act="say" data-s="${esc(sy)}" aria-label="Écouter">${spk}</button>`:''}<div><h3>${ok?PRAISE[Math.random()*PRAISE.length|0]+esc(extra):'Presque…'+K('ជិតត្រូវហើយ')}</h3>${ans?`<p>Bonne réponse${S.km?' <span lang="km" class="kmin">(ចម្លើយត្រឹមត្រូវ)</span>':''} : <b>${esc(ans)}</b></p>`:''}${note?`<p>${esc(note)}</p>`:''}${it.x?`<p style="opacity:.85">${esc(it.x)}</p>`:''}${!ok&&['x','w'].includes(it.t)?'<p style="opacity:.85">Cet exercice reviendra à la fin de la leçon.</p>':''}</div></div><button class="btn ${ok?'good':'bad'}" data-act="next">Continuer${K('បន្ត')}</button></div>`;
  const c=$('.combo');if(c)c.textContent=R.combo>=2?'🔥'+R.combo:''}
@@ -2677,7 +2978,7 @@ document.addEventListener('click',async e=>{const rw=e.target.closest('.rule b,.
  if(a==='close')close();
  if(a==='togarden'){close();tab='garden';render()}
  if(a==='quit'){const r=await modal(`<h2>Quitter la leçon ?</h2><p>Les dollars et les gouttes de cette leçon seront perdus.${K('ចាកចេញពីមេរៀន? លុយ និងទឹកពីមេរៀននេះនឹងបាត់។')}</p>`,[{t:'Continuer la leçon'+K('បន្តមេរៀន')},{t:'Quitter'+K('ចាកចេញ'),c:'ghost'}]);if(r===1){save();close()}}
- if(a==='tile'){const k=+d.k;if(b.closest('#ans'))R.ans=R.ans.filter(x=>x!==k);else{if(b.classList.contains('used'))return;R.ans.push(k)}fx('tap');$('#ans').innerHTML=R.ans.map(k=>`<button class="tile" data-act="tile" data-k="${k}">${esc(R.tiles.find(t=>t.k===k).w)}</button>`).join('');document.querySelectorAll('#bank .tile').forEach(t=>t.classList.toggle('used',R.ans.includes(+t.dataset.k)));$('#chk').disabled=!R.ans.length}
+ if(a==='tile'){const k=+d.k;if(b.closest('#ans'))R.ans=R.ans.filter(x=>x!==k);else{if(b.classList.contains('used'))return;R.ans.push(k)}fx('tap');$('#ans').innerHTML=R.ans.map(k=>`<button class="tile${R.q[R.i].sep?' line':''}" data-act="tile" data-k="${k}">${esc(R.tiles.find(t=>t.k===k).w)}</button>`).join('');document.querySelectorAll('#bank .tile').forEach(t=>t.classList.toggle('used',R.ans.includes(+t.dataset.k)));$('#chk').disabled=!R.ans.length}
  if(a==='pl'){document.querySelectorAll('[data-act=pl]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');R.pairs.sel=+d.k;speak(R.pairs.ps[+d.k][0])}
  if(a==='pr'){const P=R.pairs;if(P.sel===null){speak(b.textContent);return}const l=document.querySelector(`[data-act=pl][data-k="${P.sel}"]`);if(+d.k===P.sel){l.classList.add('done','ok');b.classList.add('done','ok');l.classList.remove('sel');P.sel=null;P.left++;fx('tap');if(P.left===P.ps.length)check()}else{P.miss++;fx('ko');b.classList.add('ko');setTimeout(()=>b.classList.remove('ko'),400)}}
  if(a==='schip'){document.querySelectorAll('[data-act=schip]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');R.sort.sel=+d.k}
@@ -2762,9 +3063,9 @@ function srcTag(it){const s=srcOf(it);if(!s)return '';return `<div class="src">U
 function cons(it){const codes=tzCodes(it.txt||it.q);if(codes.length&&(it.t==='w'||it.t==='t')){const leg=codes.map(c=>`${c} = ${TZ[c][0]}`).join(' · ');return [(it.t==='w'?'Texte à trous : conjugue':'Conjugue')+' chaque verbe entre parenthèses au temps de son étiquette ('+leg+').'+(it.t==='w'?' Écris-le dans la case.':''),'សរសេរកិរិយាសព្ទនីមួយៗ តាមកាលដែលបានបង្ហាញលើស្លាក ('+leg+')']}const s=srcOf(it),key=s?s.u+'.'+s.l:'';const txt=it.txt||it.q||'';const hasVerb=/\((?:[a-zàâçéèêëîïôûùüÿœ’-]+)\)/i.test(txt);const cmp=/\((?:\+|−|-|=)/.test(txt);
  let fr,km;
  switch(it.t){
-  case 'c':fr=it.ctx?'Lis le texte, puis réponds à la question.':'Lis la question et choisis la bonne réponse.';km=it.ctx?'អានអត្ថបទ រួចឆ្លើយសំណួរ':'អានសំណួរ ហើយជ្រើសរើសចម្លើយត្រឹមត្រូវ';break;
+  case 'c':if(it.say&&it.delf){fr='Comme à l’examen du DELF A2 : écoute le document, puis réponds. Tu peux réécouter.';km='ដូចការប្រឡង DELF A2៖ ស្ដាប់ឯកសារ រួចឆ្លើយ';break}if(it.say){fr='Écoute bien (tu peux réécouter plus lentement), puis choisis la bonne réponse.';km='ស្ដាប់ឲ្យបានល្អ រួចជ្រើសរើសចម្លើយត្រឹមត្រូវ';break}if(it.sit){fr='Lis la situation. Que dis-tu ? Choisis la phrase la plus naturelle.';km='អានស្ថានភាព។ តើអ្នកនិយាយអ្វី? ជ្រើសរើសប្រយោគដែលសមស្របបំផុត';break}if(it.delf){fr='Comme à l’examen du DELF A2 : lis le document, puis réponds.';km='ដូចការប្រឡង DELF A2៖ អានឯកសារ រួចឆ្លើយ';break}fr=it.ctx?'Lis le texte, puis réponds à la question.':'Lis la question et choisis la bonne réponse.';km=it.ctx?'អានអត្ថបទ រួចឆ្លើយសំណួរ':'អានសំណួរ ហើយជ្រើសរើសចម្លើយត្រឹមត្រូវ';break;
   case 'g':fr='Choisis le mot qui complète la phrase.';km='ជ្រើសពាក្យដែលបំពេញប្រយោគ';break;
-  case 'o':fr='Écoute la phrase, puis touche les mots dans le bon ordre.';km='ស្ដាប់ប្រយោគ រួចចុចលើពាក្យតាមលំដាប់ត្រឹមត្រូវ';break;
+  case 'o':if(it.sep){fr='Remets le dialogue dans l’ordre : touche les répliques de la première à la dernière.';km='រៀបចំការសន្ទនាតាមលំដាប់ត្រឹមត្រូវ';break}fr='Écoute la phrase, puis touche les mots dans le bon ordre.';km='ស្ដាប់ប្រយោគ រួចចុចលើពាក្យតាមលំដាប់ត្រឹមត្រូវ';break;
   case 'p':fr=`${it.q} : touche un mot à gauche, puis son partenaire à droite.`;km='ចុចពាក្យខាងឆ្វេង រួចចុចគូរបស់វានៅខាងស្ដាំ';break;
   case 'l':fr='Écoute et choisis la phrase que tu entends.';km='ស្ដាប់ ហើយជ្រើសរើសអ្វីដែលអ្នកឮ';break;
   case 't':fr=hasVerb&&LCONS[key]?LCONS[key][0]:'Écris la réponse dans la case.';km=hasVerb&&LCONS[key]?LCONS[key][1]:'សរសេរចម្លើយក្នុងប្រអប់';break;
