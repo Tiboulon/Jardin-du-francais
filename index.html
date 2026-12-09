@@ -299,6 +299,8 @@ ul.prog{list-style:none;padding:0;margin:8px 0}ul.prog li{display:flex;flex-dire
 .page{text-align:left}
 .page h3{font-family:"Playfair Display",Georgia,serif;font-size:21px;margin:4px 0 8px}
 .page p{line-height:1.6;font-size:16px;margin:0 0 6px}
+.ctx .sent{cursor:pointer;border-radius:6px;transition:background .2s}.ctx .sent:hover,.ctx .sent:active{background:var(--blush)}
+.rdbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:-4px 0 14px;font-size:14px;line-height:1.35}.rdbar>span{flex:1 1 180px}.rdbar .slowbtn{margin:0}
 .page .sent{cursor:pointer;border-radius:6px;transition:background .2s}
 .page .sent:hover,.page .sent:active{background:var(--blush)}
 .page.jnote{background:#fffaf0;border-left:4px solid #c9a27e;padding:10px 12px;border-radius:10px;color:#4a3324}
@@ -466,7 +468,7 @@ const UNITS=[
   X('Je suis arrivée à Phnom Penh {il y a} huit ans. J’apprends le français {depuis} octobre. Hier, j’ai étudié {pendant} deux heures !'),
   X('Mélina adore la musique : elle est {fan} de jazz. Mais le sport, ce n’est pas du tout son {truc}. Elle a {l’intention} de partir en France et elle {compte} chercher du travail là-bas.',['passion']),
   W('Elle travaille ici {depuis} 2023. Il est parti {il y a} trois jours. Nous avons dansé {pendant} une heure.'),
-  D('J’apprends le français depuis octobre.'),D('J’ai l’intention de rester ici.'),
+  D('Ma sœur apprend l’anglais depuis septembre.'),D('J’ai l’intention de rester ici.'),
   SR(['J’aime','Je n’aime pas'],[['J’adore !',0],['Je suis fan de…',0],['Ma passion, c’est…',0],['Ce n’est pas mon truc.',1],['Je n’aime pas trop…',1],['Je ne suis pas fan de…',1]]),
   E('J’habite à Kampot *pendant* cinq ans, et j’y habite encore.','depuis','La situation continue → depuis.'),
   E('Je suis arrivée ici *depuis* deux ans.','il y a','Un moment dans le passé → il y a.'),
@@ -523,8 +525,8 @@ const UNITS=[
  {t:'L’imparfait',k:'Grammaire',r:`<h2>L’imparfait</h2><p>Pour <b>décrire une scène</b> ou une <b>habitude</b> dans le passé.</p><p>Radical de <b>nous</b> au présent + <b>-ais, -ais, -ait, -ions, -iez, -aient</b>.</p><div class="tbl"><span>nous <b>av</b>ons</span><span>j’avais, nous avions</span><span>nous <b>fais</b>ons</span><span>je faisais</span><span>nous <b>mange</b>ons</span><span>je mangeais</span><span>nous <b>commenç</b>ons</span><span>je commençais</span></div><p>Exception : <b>être</b> → j’<b>étais</b>, nous étions.</p><p>Habitude : <b>à cette époque</b>, <b>tous les jours</b>, <b>chaque semaine</b>, <b>souvent</b>, <b>de temps en temps</b>, <b>toujours</b>.</p>`,I:[
   G('Quand j’___ petite, j’habitais à Battambang.','étais',['avais','été']),
   G('Ma grand-mère nous ___ des gâteaux.','préparait',['préparais','préparaient']),
-  G('Nous ___ souvent au marché.','allions',['allons','allaient']),
-  G('Vous vous ___ beaucoup !','amusiez',['amusez','amusaient']),
+  G('Avant, nous ___ souvent au marché.','allions',['allons','allaient']),
+  G('Quand vous étiez petits, vous vous ___ beaucoup !','amusiez',['amusez','amusaient']),
   G('Avant, je ___ des mangues tous les jours.','mangeais',['mangais','mangeait'],'-ger : on garde le e → mangeais.'),
   G('Tu ___ avec impatience le week-end.','attendais',['attendait','attendiez']),
   G('Les enfants ___ aux jeux vidéo.','jouaient',['jouait','jouiez']),
@@ -623,12 +625,12 @@ const UNITS=[
   Q('Ce que les Français ramènent le plus de vacances (53 %) :','un petit objet : mug, porte-clés, magnet',['un vêtement typique','une spécialité gastronomique']),
   Q('Pour les souvenirs, une famille française dépense en moyenne…','25 à 30 euros',['250 à 300 euros','2 à 3 euros']),
   Q('Une marinière, c’est…','un vêtement typique breton',['un plat corse','une épice']),
-  Q('Le sirop d’érable vient de…','Montréal',['Marrakech','Fort-de-France']),
+  Q('Le sirop d’érable vient…','du Québec',['du Maroc','de la Martinique']),
   O('J’ai horreur de la pluie !'),O('Ça ne me plaît pas du tout.'),O('Tu te souviens de ce voyage ?'),
   L('Tu te rappelles ce restaurant ?',['Tu te rappelles ce restaurant ?','Tu te rappelles cette plage ?','Tu te rappelles ce voyage ?']),
   X('— Tu te {souviens} de nos vacances à Kep ? — Oh oui ! J’{adore} ces photos. — Moi, je n’aime pas {du} tout cette photo de moi ! — Pourquoi ? Elle me {plaît} beaucoup !',['rappelles']),
   W('« Ça me {plaît} bien. » « J’ai {horreur} de ça ! » « Tu te {souviens} de ce voyage ? »'),
-  D('J’ai horreur de la pluie.'),D('Tu te souviens de cette photo ?'),
+  D('J’ai horreur des moustiques !'),D('Tu te souviens de cette photo ?'),
   SR(['Positif','Négatif'],[['J’adore !',0],['Ça me plaît bien.',0],['J’aime bien.',0],['Ça ne me plaît pas.',1],['J’ai horreur de ça !',1],['Je n’aime pas du tout.',1]]),
   E('Ça me *plais* beaucoup !','plaît','Ça → 3e personne : ça me plaît.'),
   RD('Charlotte a fait du camping dans les Alpes : elle garde un très bon souvenir de ses vacances et elle veut recommencer. Achille a fait une croisière : il n’est pas content, il y avait trop de monde.','Qui veut recommencer ?','Charlotte',['Achille','les deux']),
@@ -790,7 +792,7 @@ const UNITS=[
   O('Nous avons les mêmes chaussures.'),O('Il gagne autant d’argent que son frère.'),
   X('Sara a {les mêmes} yeux que sa maman. Elle est {aussi} jolie qu’elle et elle a {autant d’}énergie que son papa !',['la même']),
   W('J’ai {la même} robe que toi ! Il est {aussi} grand que son frère. Elle a {autant} de fleurs que moi.'),
-  D('Nous avons les mêmes goûts.'),D('Il est aussi grand que son père.'),
+  D('Ils n’ont pas les mêmes goûts.'),D('Il est aussi grand que son père.'),
   SR(['le même','la même','les mêmes'],[['nez',0],['visage',0],['robe',1],['couleur',1],['yeux',2],['chaussures',2]],'le même, la même ou les mêmes ?'),
   E('J’ai *le* même robe que toi.','la','robe → féminin : la même.'),
   E('Elle est *autant* gentille que sa sœur.','aussi','Adjectif → aussi.'),
@@ -967,7 +969,7 @@ ADD(0,3,[
 
 /* ---------- Unité 1 · Temps, goûts et projets ---------- */
 ADD(0,4,[
- G('Tu fais du yoga ___ combien de temps ? — Depuis deux ans.','depuis',['pendant','il y a']),
+ G('J’ai commencé le yoga ___ deux ans et j’en fais toujours.','il y a',['depuis','pendant']),
  G('J’ai vécu à Siem Reap ___ trois ans, puis j’ai déménagé.','pendant',['depuis','il y a']),
  G('Ma fille est née ___ six ans.','il y a',['depuis','pendant']),
  Q('« J’habite ici depuis 2018. » En 2026, ça fait…','huit ans',['dix-huit ans','deux ans']),
@@ -1158,7 +1160,7 @@ ADD(1,5,[
  L('Quels souvenirs tu gardes de Kep ?',['Quels souvenirs tu gardes de Kep ?','Quels souvenirs tu gardes de Kampot ?','Quels souvenirs tu regardes de Kep ?']),
  E('Ça me *plaisent* beaucoup !','plaît','ça + verbe au singulier : ça me plaît.'),
  W('« Tu te {souviens} de nos vacances ? » « Oui, je m’en {souviens} très bien ! » « Quels {souvenirs} tu gardes de ce voyage ? »'),
- O('Quels souvenirs tu gardes de ce voyage ?'),
+ O('Tu gardes de bons souvenirs de Kep ?'),
  D('C’était un voyage inoubliable.')]);
 }
 
@@ -1246,11 +1248,11 @@ UNITS.push(
  {t:'La condition avec si',k:'Grammaire',r:`<h2>La condition avec si</h2><p>Pour dire <b>à quelle condition</b> une action se réalise :</p><ul><li><b>Si + présent → présent</b> (une habitude) : <i>Si quelqu’un m’appelle, je réponds.</i></li><li><b>Si + présent → impératif</b> (un conseil) : <i>Si vous voulez passer moins de temps sur votre téléphone, lisez un livre !</i></li><li><b>Si + présent → futur</b> (une prévision) : <i>Si tu passes une semaine sans écran, tu perdras l’habitude.</i></li></ul><p>Attention : jamais de futur après <b>si</b> ! <b>si + il</b> → <b>s’il</b>.</p>`,I:[
   G('Si tu ___ ce soir, appelle-moi.','sors',['sortiras','sortais'],'Après si → présent.'),
   G('Si vous vous perdez, vous ___ demander votre chemin.','pourrez',['pourriez','pouviez']),
-  G('Si mon téléphone s’éteint, je ___ !','panique',['paniquerai','paniquais'],'Habitude → présent / présent.'),
+  G('D’habitude, si mon téléphone s’éteint, je ___ !','panique',['paniquais','paniquerais'],'Habitude → présent / présent.'),
   G('___ il fait beau, nous irons au jardin.','S’',['Si','Quand il'],'si + il → s’il.'),
   G('Si tu as faim, ___ une mangue !','mange',['manges','mangeras'],'Conseil → impératif (-er : pas de s).'),
   G('Si elle ___ le bus, elle arrivera à l’heure.','prend',['prendra','prendrait']),
-  G('Si nous économisons, nous ___ un robot.','achèterons',['achetons','achèterez']),
+  G('Si nous économisons, nous ___ un robot.','achèterons',['achèterions','achèterez']),
   Q('Quelle phrase est correcte ?','Si tu viens, je serai contente.',['Si tu viendras, je serai contente.','Si tu viens, je serais contente.']),
   Q('« Si tu es fatiguée, repose-toi ! » C’est…','un conseil',['une habitude','une prévision']),
   Q('« S’il pleut, je prends le bus. » C’est…','une habitude',['un conseil','un souvenir']),
@@ -1280,7 +1282,7 @@ UNITS.push(
   P([['On a frappé à la porte.','quelqu’un'],['En France, on mange du pain.','les gens'],['Ma sœur et moi, on part demain.','nous']],'Associe la phrase et le sens de « on »'),
   P([['J’espère que','tu viendras.'],['On rêve de','gagner.'],['Ah bon ?','surprise'],['Ça alors !','surprise aussi']],'Associe'),
   T('Nous allons au parc. → On ___ au parc.','va',null,'On va au parc.'),
-  O('J’espère que mon jardin sera magnifique.'),O('On rêve de voyager dans l’espace.'),
+  O('J’espère que mon jardin sera magnifique.'),O('On rêve d’un grand jardin fleuri.'),
   L('J’espère que tu viendras samedi.',['J’espère que tu viendras samedi.','J’espère que tu venais samedi.','Je pense que tu viendras samedi.']),
   L('On a volé mon téléphone !',['On a volé mon téléphone !','On a vu mon téléphone !','On a vendu mon téléphone !']),
   X('— Tu sais, {on} a gagné le concours ! — {Sérieux} ? C’est pas {possible} ! — Si ! Et j’{espère} que l’année prochaine, on gagnera encore !',['nous','Avec plaisir']),
@@ -1357,7 +1359,7 @@ UNITS.push(
   O('Préchauffez le four à 180 degrés.'),O('Il est interdit de toucher le four.'),
   L('Faites cuire pendant trente-cinq minutes.',['Faites cuire pendant trente-cinq minutes.','Faites cuire pendant quarante-cinq minutes.','Faites courir pendant trente-cinq minutes.']),
   L('Attention, c’est très chaud !',['Attention, c’est très chaud !','Attention, c’est très froid !','Attention, c’est très cher !']),
-  T('se laver les mains → (impératif, vous) : ___ les mains !','Lavez-vous',null,'Lavez-vous les mains !'),
+  T('se laver les mains → (impératif, vous) : ___ les mains !',['Lavez-vous','Lavez vous'],null,'Lavez-vous les mains !'),
   X('{Préchauffez} le four. {Coupez} le beurre en petits morceaux. {Mélangez} le lait et les œufs, puis {versez} la pâte sur les fruits. Faites {cuire} 35 minutes.',['Mangez','Couper']),
   X('Dans la cuisine du restaurant, il {faut} porter un tablier. Il est {interdit} de manger pendant le service et il est {indispensable} de se laver les mains.',['défend']),
   W('Recette : (laver:IMPÉ) {lavez} les fruits, (ajouter:IMPÉ) {ajoutez} le sucre et (mettre:IMPÉ) {mettez} le plat au four.'),
@@ -1430,7 +1432,7 @@ UNITS.push(
   G('J’ai mal ___ dos.','au',['à la','aux'],'à + le → au.'),
   G('Elle a mal ___ tête.','à la',['au','aux']),
   G('Tu as mal ___ pieds ?','aux',['au','à les'],'à + les → aux.'),
-  G('Je manque de ___ : je bâille toute la journée.','sommeil',['repos','rêve']),
+  G('Je manque de ___ : je bâille toute la journée.','sommeil',['réveil','rêve']),
   G('Le dimanche, je fais une ___ après le déjeuner.','sieste',['courbature','colonne']),
   G('Il est ___ de dormir sur le côté.','conseillé',['déconseiller','conseil']),
   O('J’ai mal au dos depuis trois jours.'),O('Je te déconseille de dormir sur le ventre.'),
@@ -1485,7 +1487,7 @@ UNITS.push(
   G('Il y a un accident : appelle les ___ !','secours',['remèdes','sirops']),
   G('Les antibiotiques, ce n’est pas ___ !','automatique',['autonome','amer']),
   O('À mon avis, il faut appeler le SAMU.'),O('J’ai le nez bouché et mal à la gorge.'),
-  L('Je pense que c’est un simple rhume.',['Je pense que c’est un simple rhume.','Je pense que c’est un simple rhum.','Je pense que c’est une simple rumeur.']),
+  L('Je pense que c’est un simple rhume.',['Je pense que c’est un simple rhume.','Je pense que c’est une simple grippe.','Je pense que c’est une simple rumeur.']),
   L('Appelez vite une ambulance !',['Appelez vite une ambulance !','Appelez vite un ambulancier !','Appelez vite la police !']),
   T('Quand on a mal à la tête très fort, on a une ___','migraine',null,'une migraine'),
   X('Je suis {patraque} depuis hier : j’ai de la {fièvre}, le nez {bouché} et je tousse. Je vais {consulter} un médecin et prendre un {sirop}.',['ambulance','pleine forme']),
@@ -1535,7 +1537,7 @@ UNITS.push(
   P([['Évitez de','fumer.'],['Pensez à','vous reposer.'],['Attention','au soleil !'],['Le mieux, c’est de','dormir huit heures.']],'Associe'),
   T('Il y a deux infirmières. ___ est la plus gentille ?','Laquelle',null,'Laquelle est la plus gentille ?'),
   O('Laquelle de ces plantes soigne le rhume ?'),O('Évitez de boire du café le soir.'),
-  L('Lesquels de ces fruits sont les plus sucrés ?',['Lesquels de ces fruits sont les plus sucrés ?','Lesquelles de ces fruits sont les plus sucrées ?','Lequel de ces fruits est le plus sucré ?']),
+  L('Lesquels de ces fruits sont les plus sucrés ?',['Lesquels de ces fruits sont les plus sucrés ?','Lesquels de ces fruits sont les moins sucrés ?','Lequel de ces fruits est le plus sucré ?']),
   L('Pensez à vous laver les mains !',['Pensez à vous laver les mains !','Pensez à vous lever les mains !','Pensez à laver vos mains !']),
   X('Campagne de prévention : pour bien dormir, {évitez} les écrans le soir. {Pensez} à aller au lit à la même heure. Le {mieux}, c’est de dormir sept ou huit heures. {Attention} au café après 16 h !',['meilleur','Laquelle']),
   W('J’ai trois robes. {Laquelle} tu préfères ? Et ces deux sacs, {lequel} est le plus joli ? — Hmm… Tes chaussures, {lesquelles} ?'),
@@ -1695,7 +1697,7 @@ UNITS.push(
   T('Le féminin de « le vendeur » : la ___','vendeuse',null,'la vendeuse'),
   X('Pour le défi « Rien de neuf », Clara n’achète plus rien de {neuf}. Elle {emprunte} des livres à la bibliothèque, elle achète des vêtements d’{occasion} et elle {économise} beaucoup d’argent !',['dépense','gratuit']),
   X('Sur Leboncoin, des {particuliers} vendent des objets. Ici, un canapé : le {prix} est de 80 dollars, mais on peut {négocier}.',['clients']),
-  W('J’ai {envie} d’essayer ce défi. J’{aimerais|voudrais} arrêter d’acheter des vêtements. J’{espère} que je vais réussir !'),
+  W('J’ai {envie} d’essayer ce défi. Je {voudrais|souhaiterais} arrêter d’acheter des vêtements. J’{espère} que je vais réussir !'),
   D('Je voudrais économiser de l’argent.'),D('Ce téléphone est d’occasion.'),
   E('Je *prête* des livres à la bibliothèque.','emprunte','La bibliothèque nous prête, nous empruntons.'),
   E('Cette robe est *en* occasion.','d’','une robe d’occasion.'),
@@ -1718,7 +1720,7 @@ UNITS.push(
   T('aimer → nous ___ (conditionnel)','aimerions',null,'nous aimerions'),
   T('pouvoir → vous ___ (conditionnel)','pourriez',null,'vous pourriez'),
   O('Pourriez-vous m’expliquer le prix ?'),O('Tu devrais acheter un vélo d’occasion.'),
-  L('J’aimerais avoir un grand jardin.',['J’aimerais avoir un grand jardin.','J’aimerai avoir un grand jardin.','J’aimais avoir un grand jardin.']),
+  L('J’aimerais avoir un grand jardin.',['J’aimerais avoir un grand jardin.','J’aimerais avoir un petit jardin.','J’aimais avoir un grand jardin.']),
   X('Bonjour, je {voudrais} des renseignements. {Pourriez}-vous me dire le prix de ce vélo ? Mon fils {aimerait} faire du sport. Vous me {conseilleriez} quel modèle ?',['voudrai','pourrez']),
   W('Tu (devoir:COND) {devrais} réparer ta lampe. On (pouvoir:COND) {pourrait} aller à la bricothèque. Je (vouloir:COND) {voudrais} t’aider !'),
   W('Nous (aimer:COND) {aimerions} un jardin plus grand. Vous (avoir:COND) {auriez} des graines de lotus ?'),
@@ -1769,7 +1771,7 @@ UNITS.push(
   T('choisir → nous choisissons → en ___','choisissant',null,'en choisissant'),
   T('voir → nous voyons → en ___','voyant',null,'en voyant'),
   O('Je chante en arrosant mes fleurs.'),O('On apprend en faisant des erreurs.'),
-  L('Il travaille en écoutant de la musique.',['Il travaille en écoutant de la musique.','Il travaille en écrivant de la musique.','Ils travaillent en écoutant de la musique.']),
+  L('Il travaille en écoutant de la musique.',['Il travaille en écoutant de la musique.','Il travaille en écrivant de la musique.','Il travaillait en écoutant de la musique.']),
   X('Comment économiser ? En {réparant} vos objets, en {achetant} d’occasion et en {partageant} avec vos voisins. Et on se fait des amis en {échangeant} des services !',['achète','partager']),
   W('J’ai rencontré Paul en (faire) {faisant} les courses. Je me détends en (jardiner) {jardinant}. Elle apprend en (lire) {lisant}.'),
   D('Je me détends en jardinant.'),D('Elle est partie en courant.'),
@@ -1924,7 +1926,7 @@ UNITS.push(
   L('Celle-ci ou celle-là ?',['Celle-ci ou celle-là ?','Celui-ci ou celui-là ?','Ceux-ci ou ceux-là ?']),
   X('— Tu veux quelle glace ? {Celle} à la mangue ou {celle} au chocolat ? — La mangue ! — Et pour les gâteaux ? — {Ceux} de la boulangerie sont meilleurs que {ceux} du supermarché.',['celui','celles']),
   W('— Oh non, l’avion a encore du retard ! Mais c’est pas {possible} ! — Du {calme} ! Ça {va}, on a le temps.'),
-  D('Je préfère celle qui est près de la mer.'),D('Du calme, ce n’est pas grave !'),
+  D('Je préfère celle qui est près de la mer.'),D('Calme-toi, on a encore le temps !'),
   E('J’ai deux sacs. *Celle*-ci est en cuir.','Celui','un sac (masculin) → celui.'),
   E('Mes amies et *ceux* de Paul viennent.','celles','les amies (féminin pluriel) → celles.'),
   SR(['Exprimer l’agacement','Répondre à l’agacement'],[['Tu exagères !',0],['Mais c’est pas possible !',0],['J’en ai marre !',0],['Ça va !',1],['Du calme !',1],['Calme-toi !',1]],'Classe les phrases'),
@@ -2001,7 +2003,7 @@ UNITS.push(
   G('Bien ___, Léa.','cordialement',['amicalement de','cordiale']),
   O('Je voudrais postuler pour cette offre d’emploi.'),O('Ce qui me plaît dans ce métier, c’est le contact.'),
   L('Merci d’avance pour votre réponse.',['Merci d’avance pour votre réponse.','Merci beaucoup pour votre réponse.','Merci d’avance pour vos réponses.']),
-  L('Je vais me former pour devenir fleuriste.',['Je vais me former pour devenir fleuriste.','Je vais me former pour devenir fleuristes.','Je vais me fermer pour devenir fleuriste.']),
+  L('Je vais me former pour devenir fleuriste.',['Je vais me former pour devenir fleuriste.','Je vais me former pour devenir pharmacienne.','Je vais me fermer pour devenir fleuriste.']),
   T('Le féminin de « le formateur » : la ___','formatrice',null,'la formatrice'),
   X('{Madame}, Monsieur, j’ai lu votre {annonce} pour un poste de fleuriste. J’ai trois ans d’{expérience}. Pourriez-vous me donner des informations sur les {horaires} ? Merci d’avance. Bien {cordialement}.',['Coucou','salut']),
   X('Je vais changer de vie : je vais me {former} en horticulture. Ce qui me {plaît}, c’est travailler avec mes mains. Je serai heureuse ? {Évidemment} !',['déçue']),
@@ -2103,7 +2105,7 @@ UNITS.push(
   T('Arrose les fleurs ! → Arrose-___ !','les',null,'Arrose-les !'),
   T('Ne jette pas le plastique ! → Ne ___ jette pas !','le',null,'Ne le jette pas !'),
   O('Protégeons-les avant qu’il soit trop tard !'),O('Ne leur donnez pas à manger.'),
-  L('Vas-y, plantes-en beaucoup !',['Vas-y, plantes-en beaucoup !','Va-y, plante en beaucoup !','Vas-y, plantes-en un peu !']),
+  L('Vas-y, plantes-en beaucoup !',['Vas-y, plantes-en beaucoup !','Vas-y, plante des fleurs !','Vas-y, plantes-en un peu !']),
   X('Les abeilles sont en danger : protégeons-{les} ! Tu as un jardin ? Plantes-{en} des fleurs ! Et les pesticides ? N’{en} utilise pas ! Ton voisin ? Parle-{lui} de ce problème !',['leur','y']),
   W('Les déchets ? Ne {les} jette pas dans la rue ! Les graines ? Plantes-{en} ! Ta voisine ? Aide-{la} !'),
   D('Ne les jetez pas, recyclez-les !'),D('Aide-moi à planter cet arbre.'),
@@ -2152,7 +2154,7 @@ UNITS.push(
   P([['J’économise','pour acheter une serre.'],['Je chante','pour que le bébé dorme.'],['Il court','pour ne pas rater le bus.'],['Je te prête ce livre','pour que tu le lises.']],'Associe les deux parties'),
   T('Je parle lentement pour que tu (comprendre). → pour que tu ___','comprennes',null,'pour que tu comprennes'),
   T('Je mets un pull pour ne pas (avoir) froid. → pour ne pas ___ froid','avoir',null,'pour ne pas avoir froid'),
-  O('J’arrose le soir pour ne pas gaspiller l’eau.'),O('Je plante des fleurs pour que les abeilles viennent.'),
+  O('Je ferme le robinet pour ne pas gaspiller l’eau.'),O('Je t’appelle pour que tu viennes m’aider.'),
   L('Elle crie pour que ses amis sachent qu’il y a un danger.',['Elle crie pour que ses amis sachent qu’il y a un danger.','Elle crie pour que ses amis savent qu’il y a un danger.','Elle crie pour ses amis qu’il y a un danger.']),
   X('Dans mon jardin, je plante des fleurs {pour} attirer les papillons. Je mets de l’eau {pour} que les oiseaux {puissent} boire. Et je n’utilise pas de pesticides pour {ne} pas tuer les abeilles.',['pour que ne','peuvent']),
   W('Je laisse un coin sauvage pour que les hérissons (venir:SUBJ) {viennent}. J’explique tout à ma fille pour qu’elle (savoir:SUBJ) {sache} jardiner. Je travaille pour qu’elle (être:SUBJ) {soit} heureuse.'),
@@ -2867,11 +2869,13 @@ const blanks=txt=>[...txt.matchAll(/\{([^}]*)\}/g)].map(m=>m[1].split('|'));
 const fillTxt=txt=>txt.replace(/\{([^}]*)\}/g,(_,a)=>a.split('|')[0]);
 const eTok=it=>it.txt.split(' ');
 const eFix=it=>eTok(it).map(t=>/\*.+\*/.test(t)?t.replace(/\*.+\*/,it.fix):t).join(' ');
+const rdS=t=>String(t).split('\n').map(l=>l.trim()).filter(Boolean).map(l=>/[.!?…:;»]$/.test(l)?l:l+'.').join(' ').replace(/\s*\(([^)]*)\)\s*/g,', $1, ').replace(/,\s*([.!?:;])/g,'$1').replace(/\s+,/g,',').replace(/\b1 ?h\b/g,'1 heure').replace(/\b(\d{1,2}) ?h ?(\d{2})\b/g,'$1 heures $2').replace(/\b(\d{1,2}) ?h\b/g,'$1 heures').replace(/\b(\d+) ?km\b/g,'$1 kilomètres').replace(/\s{2,}/g,' ').trim();
+const rdHtml=t=>`<div class="ctx">${String(t).split('\n').map(l=>sents(l).map(x=>`<span class="sent" data-act="say" data-s="${esc(rdS(x))}">${esc(x)}</span>`).join(' ')).join('\n')}</div><div class="rdbar"><button class="say" data-act="say" data-s="${esc(rdS(t))}" aria-label="Écouter le texte">${spk}</button><span>Écoute le texte pour vérifier ta lecture. Tu peux aussi toucher une phrase.${K('ស្ដាប់អត្ថបទ ដើម្បីពិនិត្យការអានរបស់អ្នក។ អ្នកក៏អាចចុចលើប្រយោគមួយបានដែរ។')}</span><button class="slowbtn" data-act="sayslow" data-s="${esc(rdS(t))}">🐢 Plus lentement${K('យឺតៗ')}</button></div>`;
 function sayOf(it){if(it.s)return it.s;if(it.say)return it.say;if(it.t==='g')return it.q.split('→').pop().replace('___',it.a);if(it.t==='t')return it.a[0];if(it.t==='p'||it.t==='s')return '';if(it.t==='x'||it.t==='w')return fillTxt(it.txt).replace(/\([^)]*\)/g,'');if(it.t==='e')return eFix(it);return it.a}
 const ACC=`<div class="accents">${'é è ê à â ç ù û ô î ï œ ’'.split(' ').map(a=>`<button data-act="acc" data-a="${a}">${a}</button>`).join('')}</div>`;
 function show(){const it=R.q[R.i],box=$('#lesson');lastInp=null;
  const KK={c:it.ctx?'អាន ហើយឆ្លើយ':'ជ្រើសរើសចម្លើយត្រឹមត្រូវ',g:'ជ្រើសពាក្យដើម្បីបំពេញប្រយោគ',o:'រៀបពាក្យតាមលំដាប់ត្រឹមត្រូវ',p:'ផ្គូផ្គងពាក្យជាគូៗ',l:'ស្ដាប់ ហើយជ្រើសរើស',t:'សរសេរចម្លើយ',x:'បំពេញចន្លោះ៖ ចុចលើលេខ រួចចុចលើពាក្យ',w:'បំពេញចន្លោះ៖ សរសេរពាក្យ',d:'ស្ដាប់ ហើយសរសេរប្រយោគ',e:'ចុចលើពាក្យដែលខុស',s:'ចុចលើពាក្យ រួចចុចលើប្រអប់ត្រឹមត្រូវ'};const kinds={c:it.say?(it.delf?'Comme au DELF A2 : écoute':'Écoute et réponds'):it.sit?'Que dis-tu ?':it.delf?'Comme au DELF A2 : lis':it.ctx?'Lis et réponds':'Choisis la bonne réponse',g:'Complète la phrase',o:it.sep?'Remets le dialogue dans l’ordre':'Remets les mots dans l’ordre',p:it.q,l:'Écoute et choisis',t:'Écris la réponse',x:'Texte à trous : touche les mots',w:'Texte à trous : écris les mots',d:'Dictée : écoute et écris',e:'Trouve l’erreur',s:it.q};let b='',check=false;
- if(it.t==='c'||it.t==='g'){const q=it.t==='g'?esc(it.q).replace('___','<span class="gap">&nbsp;?&nbsp;</span>'):esc(it.q);b=`${it.say?`<p class="prompt"><button class="say" data-act="say" data-s="${esc(it.say)}" aria-label="Écouter">${spk}</button>${it.delf?'Écoute le document (deux fois si tu veux).':'Écoute bien.'}</p><button class="slowbtn" data-act="sayslow" data-s="${esc(it.say)}">🐢 Plus lentement${K('យឺតៗ')}</button>`:''}${it.ctx?`<div class="ctx">${esc(it.ctx)}</div>`:''}<p class="prompt">${q}</p><div class="opts">${shuf([it.a,...it.o]).map(o=>`<button class="opt" data-act="pick" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;if(it.say)setTimeout(()=>speak(it.say),350)}
+ if(it.t==='c'||it.t==='g'){const q=it.t==='g'?esc(it.q).replace('___','<span class="gap">&nbsp;?&nbsp;</span>'):esc(it.q);b=`${it.say?`<p class="prompt"><button class="say" data-act="say" data-s="${esc(it.say)}" aria-label="Écouter">${spk}</button>${it.delf?'Écoute le document (deux fois si tu veux).':'Écoute bien.'}</p><button class="slowbtn" data-act="sayslow" data-s="${esc(it.say)}">🐢 Plus lentement${K('យឺតៗ')}</button>`:''}${it.ctx?(it.delf?`<div class="ctx">${esc(it.ctx)}</div>`:rdHtml(it.ctx)):''}<p class="prompt">${q}</p><div class="opts">${shuf([it.a,...it.o]).map(o=>`<button class="opt" data-act="pick" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;if(it.say)setTimeout(()=>speak(it.say),350)}
  if(it.t==='l'){b=`<button class="say big" data-act="say" data-s="${esc(it.a)}" aria-label="Écouter">${spk}</button><button class="slowbtn" data-act="sayslow" data-s="${esc(it.a)}">🐢 Plus lentement${K('យឺតៗ')}</button><div class="opts">${shuf([it.a,...it.o]).map(o=>`<button class="opt" data-act="pick" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;setTimeout(()=>speak(it.a),350)}
  if(it.t==='o'){R.tiles=shuf(it.a.split(it.sep||' ')).map((w,k)=>({w,k}));R.ans=[];check=true;b=`<p class="prompt"><button class="say" data-act="say" data-s="${esc(it.a)}" aria-label="Écouter">${spk}</button>${it.sep?'Touche les répliques dans l’ordre du dialogue.':'Écoute, puis construis la phrase.'}</p><button class="slowbtn" data-act="sayslow" data-s="${esc(it.a)}">🐢 Plus lentement${K('យឺតៗ')}</button><div class="ans" id="ans"></div><div class="bank" id="bank">${R.tiles.map(t=>`<button class="tile${it.sep?' line':''}" data-act="tile" data-k="${t.k}">${esc(t.w)}</button>`).join('')}</div>`}
  if(it.t==='p'){const ps=it.p.slice(0,5);R.pairs={ps,sel:null,left:0,miss:0};b=`<div class="pairs"><div>${ps.map((p,k)=>`<button class="opt" data-act="pl" data-k="${k}">${esc(p[0])}</button>`).join('')}</div><div>${shuf(ps.map((p,k)=>[p[1],k])).map(([t,k])=>`<button class="opt" data-act="pr" data-k="${k}">${esc(t)}</button>`).join('')}</div></div>`}
