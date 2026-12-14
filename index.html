@@ -299,6 +299,10 @@ ul.prog{list-style:none;padding:0;margin:8px 0}ul.prog li{display:flex;flex-dire
 .page{text-align:left}
 .page h3{font-family:"Playfair Display",Georgia,serif;font-size:21px;margin:4px 0 8px}
 .page p{line-height:1.6;font-size:16px;margin:0 0 6px}
+.dlgbox{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px 4px;margin:0 0 14px;box-shadow:0 4px 18px rgba(58,21,48,.06)}.dlgbox p{font-size:14px;margin:4px 0 8px}
+.dlgwho{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.who{font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--blush);color:var(--rose)}.who.m{background:#e3eefb;color:#2f6fb0}
+.docs{display:flex;gap:6px;margin-top:6px;justify-content:center}.dbtn{font-weight:800;font-size:12px;padding:6px 9px;border-radius:12px;background:var(--card);border:2px solid var(--line);color:inherit;line-height:1.1}.dbtn.done{border-color:var(--rose)}.node .docs button.dbtn{width:auto;height:auto;border-radius:14px;box-shadow:0 3px 0 var(--line);display:block;place-items:initial;padding:6px 10px;border-width:2px}.node .docs button.dbtn.done{border-color:var(--rose);box-shadow:0 3px 0 color-mix(in srgb,var(--rose) 55%,#000)}.dbtn small{display:block;color:var(--gold);font-size:10px;letter-spacing:1px}
+details.trans{text-align:left;margin-top:14px;background:var(--card);border-radius:14px;padding:8px 14px}details.trans summary{font-weight:800;cursor:pointer}details.trans p{margin:6px 0}
 .ctx .sent{cursor:pointer;border-radius:6px;transition:background .2s}.ctx .sent:hover,.ctx .sent:active{background:var(--blush)}
 .rdbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:-4px 0 14px;font-size:14px;line-height:1.35}.rdbar>span{flex:1 1 180px}.rdbar .slowbtn{margin:0}
 .page .sent{cursor:pointer;border-radius:6px;transition:background .2s}
@@ -2191,6 +2195,1424 @@ UNITS.push(
   RD('Sur l’île, une nouvelle méthode est utilisée pour sauver les coraux. Elle a été inventée par une biologiste. Les petits coraux sont cultivés dans des jardins sous la mer, puis ils sont replantés sur le récif.','Où sont cultivés les petits coraux ?','dans des jardins sous la mer',['dans une serre','dans un laboratoire'])]}
 ]});
 
+/* ============ COMPRÉHENSIONS : LIRE ET ÉCOUTER ============ */
+const DOCS={};
+const _C=(q,a,o,x)=>({t:'c',q,a,o,x});
+const _VF=(q,a,x)=>({t:'c',q,a,o:['Vrai','Faux','On ne sait pas'].filter(v=>v!==a),x});
+const _RD=(u,l,t,txt,q)=>{u--;l--;((DOCS[u]=DOCS[u]||{})[l]=DOCS[u][l]||{}).r={t,txt,q}};
+const _OR=(u,l,t,p,lines,q)=>{u--;l--;((DOCS[u]=DOCS[u]||{})[l]=DOCS[u][l]||{}).o={t,p,l:lines.map(s=>{const i=s.indexOf(':');return [s.slice(0,i).trim(),s.slice(i+1).trim()]}),q}};
+
+/* ===== Unité 1 ===== */
+{const C=_C,VF=_VF;
+_RD(1,1,'Le parcours de Sophie','Sophie est née à Nantes en 1985. Elle a grandi à la campagne, chez ses grands-parents. Elle a fait ses études à Paris et elle a obtenu un diplôme d’infirmière. À 28 ans, elle a rencontré Karim en voyage. Ils sont tombés amoureux, ils se sont mariés et ils ont eu deux enfants. L’année dernière, ils ont déménagé à Lyon.',[
+ C('Où Sophie a-t-elle grandi ?','Hors de la ville, avec ses grands-parents',['À Paris, avec ses parents','À Nantes, dans le centre']),
+ C('Quel est le métier de Sophie ?','Infirmière',['Professeure','Médecin']),
+ VF('Sophie a rencontré Karim à Nantes.','Faux','Elle a rencontré Karim en voyage.'),
+ C('Combien d’enfants ont-ils ?','Deux',['Un','Trois']),
+ C('Qu’est-ce qu’ils ont fait l’année dernière ?','Ils ont changé de ville.',['Ils se sont mariés.','Ils ont eu un bébé.'])]);
+_OR(1,1,'Des retrouvailles',{Léa:'f',Marc:'m'},[
+ 'Léa: Marc ? C’est toi ? Ça fait combien de temps ?',
+ 'Marc: Léa ! Au moins dix ans ! Tu n’as pas changé !',
+ 'Léa: Merci ! Alors, raconte : qu’est-ce que tu deviens ?',
+ 'Marc: Après le lycée, je suis parti au Canada. J’ai fait mes études à Montréal et j’ai trouvé du travail là-bas.',
+ 'Léa: Génial ! Et tu es revenu quand ?',
+ 'Marc: Il y a six mois. Je me suis marié avec une Québécoise et nous avons une petite fille.',
+ 'Léa: Félicitations ! Moi, j’ai changé de métier : je suis devenue fleuriste.',
+ 'Marc: Toi, fleuriste ? Tu adorais déjà les plantes au lycée !'],[
+ C('Depuis combien de temps Léa et Marc ne se sont-ils pas vus ?','Environ dix ans',['Six mois','Deux ans']),
+ C('Où Marc a-t-il fait ses études ?','À Montréal',['À Paris','À Toronto']),
+ C('Depuis quand Marc est-il de retour ?','Depuis six mois',['Depuis dix ans','Depuis un an']),
+ VF('Marc est marié et il a un fils.','Faux','Il a une petite fille.'),
+ C('Quel est le nouveau métier de Léa ?','Fleuriste',['Professeure','Infirmière'])]);
+
+_RD(1,2,'Un samedi au lac','Samedi dernier, Julien s’est levé tôt. Il a pris le train pour Annecy avec sa sœur. Ils sont arrivés à dix heures et ils ont loué des vélos. Ils ont fait le tour du lac, puis ils ont mangé au bord de l’eau. Le soir, ils sont rentrés fatigués mais très contents.',[
+ C('Avec qui Julien est-il parti ?','Avec sa sœur',['Avec son frère','Avec un ami']),
+ C('Comment sont-ils allés à Annecy ?','En train',['En voiture','À vélo']),
+ C('Ils sont arrivés à Annecy…','en milieu de matinée',['en fin d’après-midi','tard le soir']),
+ C('Qu’est-ce qu’ils ont fait au lac ?','Ils ont fait le tour du lac à vélo.',['Ils ont nagé dans le lac.','Ils ont pris un bateau.']),
+ VF('Le soir, ils étaient fatigués.','Vrai')]);
+_OR(1,2,'Lundi matin au bureau',{Sofia:'f',Hugo:'m'},[
+ 'Sofia: Salut Hugo ! Tu as passé un bon week-end ?',
+ 'Hugo: Excellent ! Samedi soir, je suis allé à un concert de jazz avec mon frère.',
+ 'Sofia: Ah oui ? C’était où ?',
+ 'Hugo: Dans un petit bar du centre-ville. Nous sommes rentrés à deux heures du matin !',
+ 'Sofia: Et dimanche, tu t’es reposé ?',
+ 'Hugo: Non ! J’ai aidé mes parents à déménager. J’ai porté des cartons toute la journée. Et toi ?',
+ 'Sofia: Moi, je suis restée chez moi. J’ai lu un roman et j’ai fait un gâteau au chocolat.',
+ 'Hugo: Tu en as apporté au bureau ?',
+ 'Sofia: Bien sûr, il est dans la cuisine !'],[
+ C('Avec qui Hugo est-il allé au concert ?','Avec son frère',['Avec Sofia','Avec ses parents']),
+ C('Samedi, Hugo est rentré…','très tard dans la nuit',['avant minuit','tôt dans la soirée']),
+ C('Qu’a fait Hugo dimanche ?','Il a aidé ses parents à déménager.',['Il s’est reposé.','Il a lu un roman.']),
+ VF('Sofia est sortie avec des amis ce week-end.','Faux','Elle est restée chez elle.'),
+ C('Où est le gâteau de Sofia ?','Dans la cuisine du bureau',['Chez Sofia','Chez Hugo'])]);
+
+_RD(1,3,'Week-end culturel à Bordeaux','Ce week-end, Bordeaux fait la fête ! Samedi, les musées sont gratuits de 10 h à 18 h. Le soir, le théâtre propose une pièce comique pour toute la famille. Dimanche matin, on peut faire une balade guidée dans la vieille ville. L’après-midi, le cirque installe son chapiteau dans le parc. Réservation conseillée !',[
+ C('Samedi, les musées sont…','gratuits',['fermés','ouverts toute la nuit']),
+ C('Quel spectacle propose le théâtre ?','Un spectacle drôle pour petits et grands',['Un concert pour les adultes','Un film d’aventure']),
+ C('Quand peut-on faire la balade guidée ?','Dimanche matin',['Samedi soir','Dimanche après-midi']),
+ C('Où est le cirque ?','Dans le parc',['Au théâtre','Dans la vieille ville']),
+ VF('Il faut obligatoirement réserver.','Faux','Le texte dit « Réservation conseillée » : c’est un conseil.')]);
+_OR(1,3,'Le temps libre',{Emma:'f',Lucas:'m'},[
+ 'Emma: Lucas, qu’est-ce que tu fais de ton temps libre ?',
+ 'Lucas: Je fais beaucoup de sport : du foot le mardi et de la natation le week-end.',
+ 'Emma: Tu ne vas jamais au musée ?',
+ 'Lucas: Si, de temps en temps, mais je préfère le cinéma. Et toi ?',
+ 'Emma: Moi, j’adore le théâtre. Je joue dans une troupe amateur depuis trois ans.',
+ 'Lucas: C’est vrai ? Vous jouez où ?',
+ 'Emma: Dans une petite salle près de la gare. Notre prochaine pièce, c’est le 12 mars.',
+ 'Lucas: Je viendrai ! Je peux venir avec ma copine ?',
+ 'Emma: Bien sûr ! Les places coûtent huit euros.'],[
+ C('Quand Lucas joue-t-il au foot ?','Le mardi',['Le week-end','Le jeudi']),
+ C('Qu’est-ce que Lucas préfère ?','Le cinéma',['Le musée','Le théâtre']),
+ C('Depuis quand Emma fait-elle du théâtre ?','Depuis trois ans',['Depuis trois mois','Depuis un an']),
+ C('Quand a lieu la prochaine pièce ?','Le 12 mars',['Le 2 mars','Le 12 mai']),
+ C('Combien coûte une place ?','Huit euros',['Six euros','Dix euros'])]);
+
+_RD(1,4,'Un dimanche tout seul','Dimanche, Paul n’a rien fait. Il n’est pas sorti et il n’a vu personne. Il n’a plus de télé, alors il n’a pas regardé de film. Il n’a jamais aimé les jeux vidéo. Le soir, sa voisine a frappé à la porte : « Tu viens manger chez nous ? » Enfin quelqu’un !',[
+ VF('Paul est sorti dimanche.','Faux'),
+ C('Pourquoi Paul n’a-t-il pas regardé de film ?','Il ne possède plus de télévision.',['Il n’aime pas le cinéma.','Il est allé au cinéma.']),
+ C('Qu’est-ce que Paul pense des jeux vidéo ?','Il ne les a jamais aimés.',['Il y joue souvent.','Il les adore.']),
+ C('Qui a frappé à la porte ?','Sa voisine',['Son frère','Le facteur']),
+ C('Que propose la voisine ?','De manger chez elle',['De regarder un film','D’aller au cinéma'])]);
+_OR(1,4,'Tu as déjà goûté ?',{Inès:'f',Tom:'m'},[
+ 'Inès: Tom, tu as déjà mangé de la cuisine cambodgienne ?',
+ 'Tom: Non, jamais. Je ne connais personne du Cambodge.',
+ 'Inès: Et tu as déjà goûté l’amok ?',
+ 'Tom: Non. Je ne sais même pas ce que c’est !',
+ 'Inès: C’est un poisson au lait de coco, cuit dans des feuilles de bananier. Il y a un nouveau restaurant rue Victor-Hugo.',
+ 'Tom: Il est ouvert le lundi ?',
+ 'Inès: Avant, oui, mais il n’est plus ouvert le lundi. On peut y aller mardi.',
+ 'Tom: D’accord, mais je ne mange pas de piment !',
+ 'Inès: Pas de problème, ce n’est pas épicé.'],[
+ C('Tom a-t-il déjà mangé cambodgien ?','Non, jamais.',['Oui, souvent.','Oui, une fois.']),
+ C('Qu’est-ce que l’amok ?','Un plat de poisson cambodgien',['Un dessert à la banane','Une soupe de légumes épicée']),
+ C('Où est le nouveau restaurant ?','Rue Victor-Hugo',['Près de la gare','Rue de la Paix']),
+ VF('Le restaurant est ouvert le lundi.','Faux','Il n’est plus ouvert le lundi.'),
+ C('Qu’est-ce que Tom ne mange pas ?','Le piment',['Le poisson','Le lait de coco'])]);
+
+_RD(1,5,'Nina, boulangère à Montréal','Je m’appelle Nina. Je suis arrivée à Montréal il y a cinq ans. Depuis deux ans, je travaille dans une boulangerie. J’adore mon travail, mais je déteste me lever à quatre heures ! Pendant les vacances, je voyage. L’été prochain, je vais visiter le Mexique avec mon copain.',[
+ C('Depuis combien de temps Nina vit-elle à Montréal ?','Cinq ans',['Deux ans','Un an']),
+ C('Depuis combien de temps travaille-t-elle à la boulangerie ?','Deux ans',['Cinq ans','Quatre ans']),
+ C('Qu’est-ce que Nina déteste ?','Se lever très tôt',['Son travail','Voyager']),
+ C('Que fait-elle pendant les vacances ?','Elle voyage.',['Elle travaille.','Elle se repose chez elle.']),
+ VF('L’été prochain, Nina va partir seule au Mexique.','Faux','Elle va partir avec son copain.')]);
+_OR(1,5,'Au club de français',{Chloé:'f',Malik:'m'},[
+ 'Chloé: Bonjour ! Vous voulez vous inscrire au club de français ?',
+ 'Malik: Oui. J’apprends le français depuis un an.',
+ 'Chloé: Très bien. Vous êtes en France depuis longtemps ?',
+ 'Malik: Non, je suis arrivé il y a trois mois. Avant, j’ai vécu au Brésil pendant quatre ans.',
+ 'Chloé: Qu’est-ce que vous aimez faire ?',
+ 'Malik: J’aime beaucoup cuisiner et je préfère les activités en groupe.',
+ 'Chloé: Parfait ! Le jeudi, on fait un atelier cuisine. Et vos projets ?',
+ 'Malik: Je vais passer le DELF A2 en juin, et après, je vais chercher du travail.',
+ 'Chloé: Bonne chance !'],[
+ C('Depuis combien de temps Malik apprend-il le français ?','Depuis un an',['Depuis trois mois','Depuis quatre ans']),
+ C('Depuis combien de temps Malik est-il en France ?','Trois mois',['Un an','Quatre ans']),
+ C('Où Malik a-t-il vécu pendant quatre ans ?','Au Brésil',['Au Portugal','Au Canada']),
+ C('Que fait le club le jeudi ?','On cuisine ensemble.',['On danse ensemble.','On va au cinéma.']),
+ C('Que va faire Malik en juin ?','Passer un examen de français',['Chercher un appartement','Repartir au Brésil'])]);
+
+_RD(1,6,'Un message de Manon','Salut Camille ! Ça te dit d’aller au festival de musique samedi ? Il commence à 16 h au parc de la Tête d’Or. C’est gratuit ! On se retrouve à l’entrée à 15 h 30 ? Si tu préfères, on peut d’abord manger une crêpe en ville. Réponds-moi vite ! Bises, Manon',[
+ C('Qu’est-ce que Manon propose ?','D’aller à un festival de musique',['D’aller au cinéma','De faire une balade']),
+ C('Quel jour ?','Samedi',['Dimanche','Vendredi']),
+ C('Manon propose de se retrouver…','une demi-heure avant le début',['à l’heure exacte du début','une heure après le début']),
+ VF('Le festival est payant.','Faux','C’est gratuit.'),
+ C('Quelle autre idée propose Manon ?','Manger quelque chose en ville avant',['Aller au restaurant après le festival','Venir dîner chez elle'])]);
+_OR(1,6,'On se fait un ciné ?',{Nathan:'m',Jade:'f'},[
+ 'Nathan: Allô Jade ? Tu es libre vendredi soir ?',
+ 'Jade: Vendredi ? Désolée, je ne peux pas, je travaille tard.',
+ 'Nathan: Dommage ! Et samedi, ça te dit d’aller au cinéma ?',
+ 'Jade: Avec plaisir ! Il y a quoi ?',
+ 'Nathan: Une comédie française. La séance est à 20 h 15.',
+ 'Jade: Parfait. On se retrouve devant le cinéma ?',
+ 'Nathan: Plutôt au café d’en face, à 19 h 30. On peut boire un verre avant.',
+ 'Jade: D’accord, ça me va. Je réserve les places sur Internet ?',
+ 'Nathan: Oui, bonne idée ! À samedi !'],[
+ C('Pourquoi Jade refuse-t-elle vendredi ?','Elle travaille tard.',['Elle est malade.','Elle va au cinéma.']),
+ C('Qu’est-ce qu’ils vont voir ?','Une comédie',['Un film d’action','Un dessin animé']),
+ C('À quelle heure commence la séance ?','À 20 h 15',['À 19 h 30','À 20 h']),
+ C('Où vont-ils se retrouver ?','Au café en face du cinéma',['Devant le cinéma','Chez Nathan']),
+ C('Qui va réserver les places ?','Jade',['Nathan','Un ami de Nathan'])]);
+}
+/* ===== Unité 2 ===== */
+{const C=_C,VF=_VF;
+_RD(2,1,'Le jardin de ma grand-mère','Quand je sens l’odeur du jasmin, je replonge dans mon enfance. Je me souviens du jardin de ma grand-mère à Kampot. Elle chantait quand elle arrosait ses fleurs, et j’entendais les oiseaux. Je goûtais les mangues de son arbre. Aujourd’hui, je regarde souvent l’album photos de cette époque. Je n’oublierai jamais ce jardin.',[
+ C('Quelle odeur rappelle son enfance à l’auteur ?','Le jasmin',['La mangue','La rose']),
+ C('Où était le jardin de la grand-mère ?','À Kampot',['À Phnom Penh','À Siem Reap']),
+ C('Que faisait la grand-mère quand elle arrosait ?','Elle chantait.',['Elle lisait.','Elle parlait aux oiseaux.']),
+ C('Quel sens est lié aux mangues ?','Le goût',['L’ouïe','L’odorat']),
+ VF('L’auteur a oublié ce jardin.','Faux','« Je n’oublierai jamais ce jardin. »')]);
+_OR(2,1,'La photo de classe',{Clara:'f',Yanis:'m'},[
+ 'Clara: Regarde cette photo ! C’est notre classe de CM2.',
+ 'Yanis: Oh là là ! Je me souviens de la maîtresse, Madame Fourchet !',
+ 'Clara: Tu te rappelles son parfum à la vanille ?',
+ 'Yanis: Oui ! Et sa voix très douce. Elle ne criait jamais.',
+ 'Clara: Et toi, tu étais toujours au fond de la classe, près de la fenêtre.',
+ 'Yanis: Je regardais les arbres dans la cour… Je n’écoutais pas beaucoup !',
+ 'Clara: Moi, je me souviens surtout de la cantine. Le vendredi, il y avait des frites !',
+ 'Yanis: Ah, les frites du vendredi ! J’avais complètement oublié !'],[
+ C('Qu’est-ce qu’ils regardent ?','Une photo de classe',['Un film','Un album de vacances']),
+ C('Quel parfum portait la maîtresse ?','Vanille',['Rose','Citron']),
+ VF('La maîtresse criait souvent.','Faux','« Elle ne criait jamais. »'),
+ C('Où était assis Yanis ?','Au fond, près de la fenêtre',['Devant, près du tableau','Au milieu de la classe']),
+ C('Qu’est-ce qu’il y avait à la cantine le vendredi ?','Des frites',['Du poisson','Des pâtes'])]);
+
+_RD(2,2,'Quand j’étais petite','Quand j’étais petite, j’habitais dans un village près de la mer. Chaque matin, mon père partait pêcher et ma mère vendait les poissons au marché. Moi, j’allais à l’école à pied avec mes cousins. Le dimanche, nous jouions sur la plage. Il n’y avait pas d’Internet, mais nous ne nous ennuyions jamais !',[
+ C('Où habitait la narratrice ?','Dans un village de pêcheurs',['Dans une grande ville','Dans un village de montagne']),
+ C('Que faisait son père ?','Il pêchait.',['Il vendait au marché.','Il était instituteur.']),
+ C('Comment allait-elle à l’école ?','À pied',['À vélo','En bus']),
+ C('Que faisaient les enfants le dimanche ?','Ils jouaient sur la plage.',['Ils allaient au marché.','Ils regardaient la télé.']),
+ VF('Les enfants s’ennuyaient souvent.','Faux','« Nous ne nous ennuyions jamais. »')]);
+_OR(2,2,'Mamie, raconte !',{Léo:'m',Rose:'f'},[
+ 'Léo: Mamie, c’était comment, ta vie quand tu avais vingt ans ?',
+ 'Rose: Oh, c’était très différent ! Je vivais à Paris, dans une toute petite chambre.',
+ 'Léo: Tu travaillais ?',
+ 'Rose: Oui, j’étais couturière. Je travaillais dix heures par jour.',
+ 'Léo: Et le soir, tu sortais ?',
+ 'Rose: Le samedi soir, j’allais danser avec mes amies. On adorait le rock !',
+ 'Léo: Vous aviez un téléphone ?',
+ 'Rose: Non ! Pour appeler mes parents, j’allais à la poste. Et j’écrivais beaucoup de lettres.',
+ 'Léo: Tu préférais cette époque ?',
+ 'Rose: Non, mais j’étais jeune, alors tout était plus léger !'],[
+ C('Où vivait Rose à vingt ans ?','À Paris',['À Lyon','Dans un village']),
+ C('Quel était son métier ?','Couturière',['Coiffeuse','Infirmière']),
+ C('Que faisait-elle le samedi soir ?','Elle allait danser.',['Elle écrivait des lettres.','Elle allait au cinéma.']),
+ C('Comment appelait-elle ses parents ?','Elle allait à la poste.',['Avec le téléphone de sa chambre.','Elle ne les appelait jamais.']),
+ VF('Rose préfère cette époque.','Faux','Elle répond : « Non, mais j’étais jeune… »')]);
+
+_RD(2,3,'Une carte de Bretagne','Chers amis, nous sommes en Bretagne depuis une semaine. Le paysage est magnifique : des falaises, des petits ports et des plages de sable blanc. Mais la météo change tout le temps ! Le matin, il pleut et il y a du vent. L’après-midi, le soleil revient. Hier, nous avons vu des dauphins près de la côte ! Bisous, Lina et Hugo',[
+ C('Où sont Lina et Hugo ?','En Bretagne',['En Provence','À la montagne']),
+ C('Depuis combien de temps sont-ils là ?','Une semaine',['Un mois','Deux jours']),
+ C('Quel temps fait-il le matin ?','Il fait mauvais.',['Il fait beau et chaud.','Il neige.']),
+ C('Qu’est-ce qu’ils ont vu hier ?','Des dauphins',['Des mouettes','Une baleine']),
+ VF('Les plages ont du sable noir.','Faux','Le sable est blanc.')]);
+_OR(2,3,'Randonnée demain ?',{Samuel:'m',Alice:'f'},[
+ 'Samuel: On part toujours en randonnée demain ?',
+ 'Alice: J’ai regardé la météo : il va faire beau le matin, mais il y aura des orages l’après-midi.',
+ 'Samuel: Alors on part tôt ! À sept heures ?',
+ 'Alice: D’accord. On peut monter jusqu’au lac, c’est à deux heures de marche.',
+ 'Samuel: Il fait froid là-haut ?',
+ 'Alice: Oui, environ dix degrés. Prends un pull et un imperméable.',
+ 'Samuel: Et on pique-nique au bord du lac ?',
+ 'Alice: Bonne idée ! Mais on redescend avant deux heures, à cause des orages.'],[
+ C('Quel temps fera-t-il demain matin ?','Il fera beau.',['Il pleuvra.','Il y aura de l’orage.']),
+ C('Quand partent-ils ?','Tôt le matin',['En fin de matinée','L’après-midi']),
+ C('Combien de temps faut-il pour aller au lac ?','Deux heures',['Dix minutes','Une demi-journée']),
+ C('Qu’est-ce que Samuel doit prendre ?','Des vêtements chauds et contre la pluie',['Un maillot de bain','Des lunettes de soleil et une casquette']),
+ C('Pourquoi redescendent-ils avant deux heures ?','Parce que le temps va se gâter l’après-midi',['Parce qu’ils ont faim','Parce que le lac est fermé'])]);
+
+_RD(2,4,'Le marché flottant','Mon amie Dara habite à Bangkok. Chaque samedi, elle va au marché flottant. Elle y va en bateau avec sa mère. Elles y achètent des fruits et des fleurs. Elles en reviennent toujours à midi, avec des paniers pleins. Moi, je n’y suis jamais allée, mais j’y vais en mars avec Dara !',[
+ C('Où habite Dara ?','À Bangkok',['À Hanoï','À Phnom Penh']),
+ C('Comment Dara va-t-elle au marché ?','En bateau',['À pied','En bus']),
+ C('Qu’est-ce qu’elles y achètent ?','Des fruits et des fleurs',['Du poisson','Des vêtements']),
+ C('Quand reviennent-elles du marché ?','À midi',['Le soir','À dix heures']),
+ VF('La narratrice est déjà allée au marché flottant.','Faux','« Je n’y suis jamais allée. »')]);
+_OR(2,4,'Cet été, en Corse',{Karim:'m',Lucie:'f'},[
+ 'Karim: Tu pars en vacances où cet été ?',
+ 'Lucie: En Corse ! J’y vais avec ma sœur en juillet.',
+ 'Karim: Super ! Moi, j’en reviens. J’y ai passé deux semaines en juin.',
+ 'Lucie: Ah bon ? Alors, tu as des conseils ?',
+ 'Karim: Va à Bonifacio ! On y voit la Sardaigne quand il fait beau.',
+ 'Lucie: Et tu es allé dans les montagnes ?',
+ 'Karim: Oui, j’y suis monté à pied. C’est difficile, mais la vue est incroyable.',
+ 'Lucie: Et pour aller en Corse, tu as pris le bateau ?',
+ 'Karim: Non, l’avion depuis Lyon. C’est plus rapide.'],[
+ C('Avec qui Lucie part-elle en Corse ?','Avec sa sœur',['Avec Karim','Avec ses parents']),
+ C('Quand Lucie part-elle ?','En juillet',['En juin','En août']),
+ C('Combien de temps Karim est-il resté en Corse ?','Deux semaines',['Une semaine','Un mois']),
+ C('Qu’est-ce qu’on voit de Bonifacio quand il fait beau ?','La Sardaigne',['L’Italie','Les Alpes']),
+ C('Comment Karim est-il allé en Corse ?','En avion',['En bateau','En train'])]);
+
+_RD(2,5,'Maison à louer','À louer : jolie petite maison blanche au bord de la mer. Elle a un grand jardin fleuri et une belle terrasse ensoleillée. À l’intérieur : deux chambres claires, une cuisine moderne et un salon confortable. La plage est à cinq minutes à pied. Idéal pour des vacances calmes en famille. Prix : 600 euros la semaine.',[
+ C('De quelle couleur est la maison ?','Blanche',['Bleue','Jaune']),
+ C('Comment est le jardin ?','Grand et fleuri',['Petit et calme','Grand mais sans fleurs']),
+ C('Combien y a-t-il de chambres ?','Deux',['Trois','Une']),
+ C('La plage est à…','tout près de la maison',['une heure de route','quinze minutes en voiture']),
+ C('Combien coûte la location ?','600 euros la semaine',['600 euros le mois','60 euros la nuit'])]);
+_OR(2,5,'Aux objets trouvés',{'Mme Laurent':'f','L’employé':'m'},[
+ 'Mme Laurent: Bonjour, j’ai perdu mon sac hier dans le train.',
+ 'L’employé: Il est comment, votre sac ?',
+ 'Mme Laurent: C’est un grand sac rouge en cuir, avec une petite poche devant.',
+ 'L’employé: Qu’est-ce qu’il y a dedans ?',
+ 'Mme Laurent: Un vieux livre, des lunettes noires et un joli foulard vert.',
+ 'L’employé: Attendez… Nous avons un sac rouge, mais il est petit.',
+ 'Mme Laurent: Non, ce n’est pas le mien. Le mien est grand.',
+ 'L’employé: Ah, voilà ! Un grand sac rouge avec un foulard vert. C’est le vôtre ?',
+ 'Mme Laurent: Oui ! Merci beaucoup !'],[
+ C('Où Mme Laurent a-t-elle perdu son sac ?','Dans le train',['Dans le bus','Au restaurant']),
+ C('Comment est son sac ?','Grand, rouge, en cuir',['Petit, rouge, en tissu','Grand, noir, en cuir']),
+ C('De quelle couleur est le foulard ?','Vert',['Rouge','Noir']),
+ C('Pourquoi le premier sac n’est-il pas le bon ?','Il n’a pas la bonne taille.',['Il n’a pas la bonne couleur.','Il est vide.']),
+ VF('À la fin, Mme Laurent retrouve son sac.','Vrai')]);
+
+_RD(2,6,'Mes vacances au Vietnam','Mes vacances au Vietnam ? J’ai adoré la baie d’Halong : les paysages sont magiques ! La cuisine m’a beaucoup plu, surtout la soupe pho. Par contre, je n’ai pas du tout aimé Hanoï : trop de motos et trop de bruit ! L’hôtel ? Pas mal, mais la chambre était petite. Je veux y retourner l’année prochaine.',[
+ C('Qu’est-ce que l’auteur a adoré ?','La baie d’Halong',['Hanoï','L’hôtel']),
+ C('Quel plat a-t-il aimé ?','La soupe pho',['Les nems','Le riz frit']),
+ C('Pourquoi n’a-t-il pas aimé Hanoï ?','Il y a trop de bruit et de motos.',['Il a fait trop chaud.','La cuisine était mauvaise.']),
+ C('Que pense-t-il de l’hôtel ?','Correct, mais la chambre manquait de place.',['Excellent, avec une grande chambre.','Horrible et sale.']),
+ VF('Il ne veut plus aller au Vietnam.','Faux','Il veut y retourner l’année prochaine.')]);
+_OR(2,6,'Retour de Marrakech',{Marion:'f',Paul:'m'},[
+ 'Marion: Alors, Paul, ces vacances à Marrakech ?',
+ 'Paul: C’était génial ! J’ai adoré la grande place le soir, avec la musique.',
+ 'Marion: Et la nourriture ?',
+ 'Paul: Délicieuse ! Le tajine au citron, c’est mon plat préféré maintenant.',
+ 'Marion: Il faisait chaud ?',
+ 'Paul: Trop chaud ! Quarante degrés l’après-midi. Ça, je n’ai pas aimé du tout.',
+ 'Marion: Tu as fait des excursions ?',
+ 'Paul: Oui, une nuit dans le désert. Les étoiles étaient incroyables ! Mais le chameau, pas très confortable…',
+ 'Marion: Ha ha ! Tu me montres tes photos ?'],[
+ C('Où Paul est-il parti ?','À Marrakech',['À Tunis','Au Caire']),
+ C('Quel est maintenant son plat préféré ?','Le tajine au citron',['Le couscous','La soupe']),
+ C('Qu’est-ce que Paul n’a pas aimé ?','La chaleur',['La musique','Le désert']),
+ C('Qu’a-t-il trouvé incroyable dans le désert ?','Les étoiles',['Le chameau','Le silence']),
+ VF('Le chameau était très confortable.','Faux','« Pas très confortable… »')]);
+}
+
+/* ===== Unité 3 ===== */
+{const C=_C,VF=_VF;
+_RD(3,1,'Colocation à Lille','Colocation à Lille : chambre libre dans un grand appartement de 90 m², au troisième étage avec ascenseur. L’appartement a trois chambres, un salon lumineux, une cuisine équipée et deux salles de bains. Loyer : 420 euros par mois, charges comprises. Nous sommes deux étudiantes calmes et nous cherchons une personne non-fumeuse. Contact : Anaïs.',[
+ C('Où est l’appartement ?','À Lille',['À Lyon','À Lens']),
+ C('À quel étage ?','Au troisième',['Au rez-de-chaussée','Au deuxième']),
+ C('Combien y a-t-il de salles de bains ?','Deux',['Une','Trois']),
+ C('Le loyer est de…','420 euros, charges comprises',['420 euros, sans les charges','490 euros, charges comprises']),
+ VF('Les colocataires acceptent les fumeurs.','Faux','Elles cherchent une personne non-fumeuse.')]);
+_OR(3,1,'La visite de l’appartement',{'M. Petit':'m',Nadia:'f'},[
+ 'M. Petit: Voici le salon. Il est grand, et il y a un balcon.',
+ 'Nadia: C’est très lumineux ! Et la cuisine ?',
+ 'M. Petit: Elle est ici, à droite. Elle est petite mais équipée : four, frigo, lave-vaisselle.',
+ 'Nadia: Il y a combien de chambres ?',
+ 'M. Petit: Deux. La grande donne sur le jardin, la petite sur la rue.',
+ 'Nadia: La rue est bruyante ?',
+ 'M. Petit: Un peu le matin, à cause de l’école.',
+ 'Nadia: Et le loyer ?',
+ 'M. Petit: Huit cent cinquante euros par mois, plus cinquante euros de charges.',
+ 'Nadia: Je peux réfléchir jusqu’à demain ?'],[
+ C('Qu’y a-t-il dans le salon ?','Un balcon',['Une cheminée','Un jardin']),
+ C('Comment est la cuisine ?','Petite mais avec tout le nécessaire',['Grande mais vide','Grande et moderne']),
+ C('La grande chambre donne sur…','le jardin',['la rue','l’école']),
+ C('Pourquoi la rue est-elle bruyante le matin ?','À cause de l’école',['À cause du marché','À cause des travaux']),
+ C('Combien faut-il payer au total par mois ?','900 euros',['850 euros','800 euros'],'850 € de loyer + 50 € de charges = 900 €.')]);
+
+_RD(3,2,'Mon quartier préféré','Le quartier que je préfère à Paris, c’est Montmartre. C’est un quartier où les artistes peignent dans la rue. Il y a une petite boulangerie qui fait les meilleurs croissants du monde ! J’ai une amie qui habite là-bas. Le café où nous nous retrouvons s’appelle « Le Moulin ». C’est un endroit que les touristes adorent.',[
+ C('Quel quartier l’auteur préfère-t-il ?','Montmartre',['Le Marais','Belleville']),
+ C('Que font les artistes dans ce quartier ?','Ils peignent dans la rue.',['Ils chantent au café.','Ils vendent des croissants.']),
+ C('Qu’est-ce qui est spécial dans la boulangerie ?','Les croissants',['Le pain au chocolat','Les gâteaux']),
+ C('Comment s’appelle le café ?','Le Moulin',['Le Montmartre','Le Croissant']),
+ VF('L’auteur habite à Montmartre.','On ne sait pas','Le texte dit qu’une amie habite là-bas, mais pas où habite l’auteur.')]);
+_OR(3,2,'Le jeu des devinettes',{Zoé:'f',Max:'m'},[
+ 'Zoé: On joue aux devinettes ? C’est une personne qui porte un casque et qu’on appelle quand il y a un incendie.',
+ 'Max: Facile ! C’est un pompier !',
+ 'Zoé: Bravo ! À toi.',
+ 'Max: C’est un endroit où on achète des médicaments.',
+ 'Zoé: Une pharmacie !',
+ 'Max: Oui ! Encore une : c’est un objet que tu utilises tous les jours et qui sonne le matin.',
+ 'Zoé: Mon téléphone ? Non… un réveil !',
+ 'Max: Exact ! Tu as gagné trois points.',
+ 'Zoé: Dernière question : c’est un fruit jaune que les singes adorent.',
+ 'Max: Une banane, bien sûr !'],[
+ C('À quoi jouent Zoé et Max ?','Aux devinettes',['Aux cartes','Au foot']),
+ C('Quelle est la première réponse ?','Un pompier',['Un policier','Un médecin']),
+ C('Où achète-t-on des médicaments ?','Dans une pharmacie',['Dans une boulangerie','À la poste']),
+ C('Quel objet sonne le matin ?','Un réveil',['Une radio','Une sonnette']),
+ C('Combien de points Zoé a-t-elle gagnés ?','Trois',['Deux','Quatre'])]);
+
+_RD(3,3,'Ma nouvelle chambre','J’ai enfin déménagé ! Dans ma chambre, il y a un lit, une table de chevet et une grande étagère pour mes livres. J’ai mis des coussins colorés sur le canapé et des plantes près de la fenêtre. Mon quartier est sympa : il y a une épicerie au coin de la rue, une laverie et un parc juste en face.',[
+ C('Pourquoi y a-t-il une grande étagère ?','Pour les livres',['Pour les plantes','Pour les vêtements']),
+ C('Où sont les coussins ?','Sur le canapé',['Sur le lit','Par terre']),
+ C('Où sont les plantes ?','Près de la fenêtre',['Sur l’étagère','Sur la table de chevet']),
+ C('Qu’est-ce qu’il y a au coin de la rue ?','Une épicerie',['Une boulangerie','Une pharmacie']),
+ VF('Le parc est loin de chez l’auteur.','Faux','Le parc est juste en face.')]);
+_OR(3,3,'Une pharmacie près d’ici ?',{Élise:'f','M. Moreau':'m'},[
+ 'Élise: Excusez-moi, monsieur, il y a une pharmacie près d’ici ?',
+ 'M. Moreau: Oui, rue Pasteur. Vous allez tout droit, puis vous tournez à gauche après la boulangerie.',
+ 'Élise: C’est loin ?',
+ 'M. Moreau: Non, cinq minutes à pied. La pharmacie est en face de la poste.',
+ 'Élise: Et il y a un supermarché dans le quartier ?',
+ 'M. Moreau: Il y a une petite épicerie à côté de la pharmacie. Le supermarché est plus loin, près de la gare.',
+ 'Élise: Merci beaucoup ! La pharmacie est ouverte le dimanche ?',
+ 'M. Moreau: Le dimanche matin seulement, jusqu’à midi.'],[
+ C('Qu’est-ce qu’Élise cherche d’abord ?','Une pharmacie',['Une boulangerie','La gare']),
+ C('Où faut-il tourner à gauche ?','Après la boulangerie',['Avant la poste','Après la gare']),
+ C('La pharmacie est en face de…','la poste',['la gare','l’épicerie']),
+ C('Où est le supermarché ?','Près de la gare',['À côté de la pharmacie','Rue Pasteur']),
+ C('Le dimanche, la pharmacie est ouverte…','le matin jusqu’à midi',['toute la journée','l’après-midi'])]);
+
+_RD(3,4,'Ville ou campagne ?','Avant, j’habitais à Lyon. Maintenant, je vis dans un village. La vie ici est moins stressante et plus calme. Il y a moins de magasins, mais autant de cafés ! Les gens sont aussi sympas qu’en ville. Le loyer est beaucoup moins cher. Le seul problème : le bus passe moins souvent. Il me faut une voiture.',[
+ C('Où l’auteur habite-t-il maintenant ?','Dans un village',['À Lyon','Dans une grande ville']),
+ C('Comment est la vie au village ?','Plus calme',['Plus stressante','Plus chère']),
+ C('Au village, il y a ___ cafés qu’en ville.','autant de',['moins de','plus de']),
+ C('Le loyer au village est…','moins cher',['plus cher','aussi cher']),
+ C('Quel est le problème ?','Il y a moins de transports en commun.',['Les gens sont moins sympas.','Il n’y a pas de cafés.'])]);
+_OR(3,4,'Quel appartement choisir ?',{Julien:'m',Laura:'f'},[
+ 'Julien: Alors, tu préfères quel appartement ? Celui de la rue Victor ou celui près du parc ?',
+ 'Laura: Celui près du parc est plus grand et plus lumineux.',
+ 'Julien: Oui, mais il est plus cher : cent euros de plus par mois.',
+ 'Laura: C’est vrai. Et l’autre est plus près de mon travail.',
+ 'Julien: Il y a autant de chambres dans les deux ?',
+ 'Laura: Oui, deux chambres. Mais la cuisine de la rue Victor est moins moderne.',
+ 'Julien: Et le quartier ? Près du parc, c’est plus calme.',
+ 'Laura: Bon… On prend celui près du parc. On fera des économies ailleurs !'],[
+ C('Quel appartement est le plus grand ?','Celui près du parc',['Celui de la rue Victor','Ils sont pareils']),
+ C('Combien coûte en plus l’appartement près du parc ?','Cent euros par mois',['Deux cents euros par mois','Cinquante euros par mois']),
+ C('Quel est l’avantage de l’appartement rue Victor ?','Il est près du travail de Laura.',['Il est plus lumineux.','Sa cuisine est plus moderne.']),
+ VF('Les deux appartements ont le même nombre de chambres.','Vrai'),
+ C('Quel appartement choisissent-ils ?','Celui près du parc',['Celui de la rue Victor','Aucun des deux'])]);
+
+_RD(3,5,'La fête des voisins','Vendredi 29 mai, c’est la fête des voisins ! Si vous voulez participer, apportez un plat ou une boisson. Rendez-vous à 19 h dans la cour. S’il pleut, la fête aura lieu dans le hall. Si vous avez des chaises pliantes, prenez-les ! Venez nombreux ! Les gardiens de l’immeuble',[
+ C('Quand a lieu la fête ?','Le vendredi 29 mai à 19 h',['Le samedi 29 mai à 19 h','Le vendredi 29 mai à 17 h']),
+ C('Que faut-il apporter ?','Quelque chose à manger ou à boire',['Un cadeau pour les gardiens','De l’argent']),
+ C('Où sera la fête s’il pleut ?','À l’intérieur de l’immeuble',['Dans la cour','Chez les gardiens']),
+ C('Qu’est-ce qu’on peut prendre si on en a ?','Des chaises pliantes',['Des parapluies','Des tables']),
+ C('Qui a écrit ce message ?','Les gardiens de l’immeuble',['Le maire','Un voisin du 3e étage'])]);
+_OR(3,5,'La crémaillère',{Bruno:'m',Hélène:'f'},[
+ 'Bruno: Hélène, tu viens à ma crémaillère samedi ?',
+ 'Hélène: Oh, quel dommage ! Samedi, je suis chez mes parents à Nice.',
+ 'Bruno: C’est vraiment dommage ! Si tu rentres tôt dimanche, passe prendre un café.',
+ 'Hélène: Si mon train arrive à l’heure, je passerai vers seize heures.',
+ 'Bruno: Super ! Si tu veux, viens avec ton copain.',
+ 'Hélène: Il travaille dimanche, malheureusement. Et ton nouvel appartement, il te plaît ?',
+ 'Bruno: Beaucoup ! Mais je n’ai pas encore de rideaux… Si tu as des idées de déco, je suis preneur !',
+ 'Hélène: J’apporterai un catalogue !'],[
+ C('Pourquoi Hélène ne peut-elle pas venir samedi ?','Elle est chez ses parents à Nice.',['Elle travaille.','Elle est malade.']),
+ C('Qu’est-ce que Bruno organise ?','Une crémaillère',['Un anniversaire','Un mariage']),
+ C('Quand Hélène passera-t-elle chez Bruno ?','Dimanche après-midi',['Samedi soir','Dimanche matin']),
+ VF('Le copain d’Hélène viendra dimanche.','Faux','Il travaille dimanche.'),
+ C('Qu’est-ce qui manque dans l’appartement de Bruno ?','Des rideaux',['Un canapé','Une table'])]);
+}
+/* ===== Unité 4 ===== */
+{const C=_C,VF=_VF;
+_RD(4,1,'Le mystérieux voisin','Mon nouveau voisin est très grand : il mesure presque deux mètres ! Il est mince, il a les cheveux gris et une longue barbe blanche. Il porte toujours un chapeau noir et des lunettes rondes. Il a un beau sourire et des yeux bleus. Les enfants du quartier pensent que c’est le père Noël !',[
+ C('Le voisin est…','très grand',['de taille moyenne','petit']),
+ C('Comment sont ses cheveux ?','Gris',['Blancs','Noirs']),
+ C('Qu’est-ce qu’il porte toujours ?','Un chapeau noir et des lunettes rondes',['Une casquette rouge','Des lunettes de soleil']),
+ C('De quelle couleur sont ses yeux ?','Bleus',['Verts','Marron']),
+ C('Les enfants pensent qu’il est…','le père Noël',['un acteur','un magicien'])]);
+_OR(4,1,'À l’aéroport',{Victor:'m',Sarah:'f'},[
+ 'Victor: Allô Sarah ? Je suis à l’aéroport. Comment je reconnais ta cousine ?',
+ 'Sarah: Elle est petite, avec des cheveux longs et bouclés. Elle est brune.',
+ 'Victor: Elle porte des lunettes ?',
+ 'Sarah: Non, mais elle a un grain de beauté sur la joue. Et aujourd’hui, elle a une veste jaune.',
+ 'Victor: Une veste jaune… Ah, je vois une jeune femme avec une valise verte !',
+ 'Sarah: Oui, c’est sûrement elle. Elle a un grand sourire ?',
+ 'Victor: Oui, et elle me fait signe ! Elle s’appelle comment, déjà ?',
+ 'Sarah: Mélanie ! Merci Victor, tu es génial !'],[
+ C('Où est Victor ?','À l’aéroport',['À la gare','Chez Sarah']),
+ C('Comment sont les cheveux de la cousine ?','Longs, bouclés et bruns',['Courts et blonds','Longs, raides et roux']),
+ VF('La cousine porte des lunettes.','Faux'),
+ C('De quelle couleur est sa veste ?','Jaune',['Verte','Rouge']),
+ C('Comment s’appelle la cousine ?','Mélanie',['Sarah','Mélissa'])]);
+
+_RD(4,2,'Presque jumelles','Ma sœur Alice et moi, nous ne sommes pas jumelles, mais nous nous ressemblons beaucoup. Nous avons les mêmes yeux verts et la même voix. Elle est aussi grande que moi. Nous aimons les mêmes films et nous rions de la même façon. Mais nos caractères sont différents : elle est calme, moi, je suis très bavarde !',[
+ VF('Les deux sœurs sont jumelles.','Faux','« Nous ne sommes pas jumelles. »'),
+ C('Qu’est-ce qu’elles ont de pareil ?','Les yeux et la voix',['Le caractère','La coiffure']),
+ C('Alice est…','aussi grande que sa sœur',['plus grande que sa sœur','plus petite que sa sœur']),
+ C('Comment est Alice ?','Calme',['Bavarde','Timide']),
+ C('Qu’est-ce qui est différent ?','Leur caractère',['Leurs films préférés','Leur rire'])]);
+_OR(4,2,'Comme moi !',{Félix:'m',Nora:'f'},[
+ 'Félix: Tiens, tu as le même téléphone que moi !',
+ 'Nora: Ah oui ! Et la même coque bleue !',
+ 'Félix: C’est drôle. Tu habites où ?',
+ 'Nora: À Villeurbanne, près du métro.',
+ 'Félix: Moi aussi ! Et tu fais quoi le week-end ?',
+ 'Nora: Je fais de l’escalade.',
+ 'Félix: Pareil ! Je vais à la salle « Vertical » le dimanche.',
+ 'Nora: Comme moi ! Mais moi, j’y vais le samedi.',
+ 'Félix: Bon, on n’a pas tout en commun. Tu aimes le café ?',
+ 'Nora: Non, je préfère le thé.',
+ 'Félix: Ah, moi, je déteste le thé ! Enfin une différence !'],[
+ C('Qu’est-ce que Nora et Félix ont de pareil d’abord ?','Le même téléphone',['La même voiture','Le même sac']),
+ C('Où habitent-ils ?','À Villeurbanne',['Dans le centre de Lyon','À Vienne']),
+ C('Quel sport font-ils ?','De l’escalade',['De la natation','Du vélo']),
+ C('Quand Nora va-t-elle à la salle ?','Le samedi',['Le dimanche','Le mercredi']),
+ C('Quelle est leur différence ?','Le thé et le café',['Le quartier','Le sport'])]);
+
+_RD(4,3,'Une lettre de recommandation','Je vous recommande Mathilde pour le poste de vendeuse. Elle a travaillé dans ma boutique pendant deux ans. C’est une jeune femme chaleureuse, honnête et très travailleuse. Elle est toujours à l’heure et les clients l’adorent. Son seul défaut : elle est un peu timide au début. Mme Garnier, fleuriste',[
+ C('Pour quel poste Mme Garnier recommande-t-elle Mathilde ?','Vendeuse',['Fleuriste','Secrétaire']),
+ C('Combien de temps Mathilde a-t-elle travaillé chez Mme Garnier ?','Deux ans',['Deux mois','Six mois']),
+ C('Laquelle de ces qualités est dans le texte ?','Honnête',['Drôle','Curieuse']),
+ C('Quel est le défaut de Mathilde ?','Elle n’est pas très à l’aise au début.',['Elle est souvent en retard.','Elle est paresseuse.']),
+ VF('Les clients n’aiment pas Mathilde.','Faux','« Les clients l’adorent. »')]);
+_OR(4,3,'Le nouveau colocataire',{Louis:'m',Camille:'f'},[
+ 'Louis: Alors, tu as rencontré les deux candidats pour la chambre ?',
+ 'Camille: Oui. Le premier, Antoine, est très sympa et drôle, mais un peu désordonné.',
+ 'Louis: Désordonné ? Ce n’est pas idéal pour une colocation !',
+ 'Camille: L’autre, Margaux, est plus réservée, mais elle est calme et très organisée.',
+ 'Louis: Elle est sociable ?',
+ 'Camille: Un peu timide, je crois. Mais elle est gentille et elle cuisine très bien !',
+ 'Louis: Bon, moi, je préfère quelqu’un d’ordonné. Et toi ?',
+ 'Camille: Moi aussi. On choisit Margaux ?',
+ 'Louis: D’accord ! Je l’appelle ce soir.'],[
+ C('Comment est Antoine ?','Drôle mais désordonné',['Calme et organisé','Timide et gentil']),
+ C('Comment est Margaux ?','Réservée et organisée',['Drôle et bavarde','Désordonnée et sociable']),
+ C('Margaux est douée pour…','la cuisine',['le chant','le bricolage']),
+ C('Qui choisissent-ils ?','Margaux',['Antoine','Personne']),
+ C('Qui va appeler Margaux ?','Louis',['Camille','Antoine'])]);
+
+_RD(4,4,'Le jardin partagé','Bienvenue au jardin partagé ! Chaque membre a une petite parcelle. Tous les jardiniers arrosent le matin ou le soir. Tous les produits chimiques sont interdits. Le samedi, tout le monde participe au nettoyage. Chaque mois, nous organisons un repas avec nos légumes. Les outils sont dans la cabane : rangez-les après chaque utilisation !',[
+ C('Qu’est-ce que chaque membre a ?','Une petite parcelle',['Une cabane','Des outils personnels']),
+ C('Au jardin, on arrose…','en dehors des heures chaudes',['à midi','seulement le samedi']),
+ C('Qu’est-ce qui est interdit ?','Les produits chimiques',['Les fleurs','Les enfants']),
+ C('Que fait tout le monde le samedi ?','Le nettoyage',['Un repas','L’arrosage']),
+ C('Que se passe-t-il chaque mois ?','Un repas avec les légumes du jardin',['Une réunion','Une vente de plantes'])]);
+_OR(4,4,'Une vie de boulanger',{Anne:'f','M. Roux':'m'},[
+ 'Anne: Monsieur Roux, vous êtes boulanger depuis trente ans. Comment se passent vos journées ?',
+ 'M. Roux: Je me lève tous les jours à trois heures du matin, sauf le lundi.',
+ 'Anne: Toute l’année ?',
+ 'M. Roux: Oui, je prends seulement deux semaines de vacances chaque été.',
+ 'Anne: Combien de baguettes faites-vous ?',
+ 'M. Roux: Environ cinq cents chaque jour ! Tout le quartier vient ici.',
+ 'Anne: Et vous avez des clients fidèles ?',
+ 'M. Roux: Tous mes voisins ! Chaque matin, Madame Lopez achète deux croissants.',
+ 'Anne: Quel est votre secret ?',
+ 'M. Roux: Du temps, de la patience et toute mon énergie !'],[
+ C('Depuis combien de temps M. Roux est-il boulanger ?','Trente ans',['Treize ans','Vingt ans']),
+ C('Quand se lève-t-il ?','En pleine nuit',['Au lever du soleil','Vers sept heures']),
+ C('Quel jour ne travaille-t-il pas ?','Le lundi',['Le dimanche','Le mercredi']),
+ C('Combien de baguettes fait-il par jour ?','Environ cinq cents',['Environ cent','Environ mille']),
+ C('Que fait Madame Lopez chaque matin ?','Elle achète deux croissants.',['Elle achète une baguette.','Elle aide M. Roux.'])]);
+
+_RD(4,5,'Un petit mot pour Lucie','Chère Lucie, merci pour ce merveilleux dîner ! Ta tarte aux pommes était délicieuse, bien meilleure que la mienne ! Et ta robe bleue te va très bien. Tu me donneras l’adresse de la boutique ? La prochaine fois, c’est chez moi : mon appartement est plus petit que le tien, mais ma terrasse est super. À bientôt, Inès',[
+ C('Pourquoi Inès écrit-elle ?','Pour remercier Lucie du dîner',['Pour inviter Lucie à un mariage','Pour s’excuser']),
+ C('Qu’est-ce qui était délicieux ?','La tarte aux pommes',['Le poulet','La soupe']),
+ C('Qu’est-ce qu’Inès demande ?','Où Lucie a acheté sa robe',['La recette de la tarte','Le numéro de Lucie']),
+ C('L’appartement d’Inès est…','plus petit que celui de Lucie',['plus grand que celui de Lucie','aussi grand que celui de Lucie']),
+ VF('Inès pense que sa tarte est meilleure.','Faux','La tarte de Lucie est « bien meilleure que la mienne ».')]);
+_OR(4,5,'Après la fête',{Lisa:'f',Marc:'m'},[
+ 'Lisa: Marc, ce parapluie noir, c’est le tien ?',
+ 'Marc: Non, le mien est vert. Il est peut-être à Paul.',
+ 'Lisa: Et ces clés ? Ce sont les tiennes ?',
+ 'Marc: Oui, ce sont les miennes ! Merci ! Au fait, ta coiffure te va très bien.',
+ 'Lisa: Oh, merci, c’est gentil ! Je suis allée chez un nouveau coiffeur.',
+ 'Marc: Il est très doué ! Et cette écharpe rouge ?',
+ 'Lisa: C’est la mienne. Je l’ai tricotée moi-même.',
+ 'Marc: Bravo, elle est superbe ! Tu pourrais m’en faire une ?',
+ 'Lisa: Avec plaisir, si tu m’apportes la laine !'],[
+ C('De quelle couleur est le parapluie de Marc ?','Vert',['Noir','Rouge']),
+ C('À qui sont les clés ?','À Marc',['À Lisa','À Paul']),
+ C('Quel compliment Marc fait-il à Lisa ?','Sa coiffure lui va très bien.',['Sa robe est jolie.','Elle cuisine bien.']),
+ C('Qui a tricoté l’écharpe rouge ?','Lisa',['Marc','La mère de Lisa']),
+ C('Que doit apporter Marc à Lisa ?','De la laine',['Son parapluie','De l’argent'])]);
+}
+
+/* ===== Unité 5 ===== */
+{const C=_C,VF=_VF;
+_RD(5,1,'Une invention pour les plantes','En 2019, une chercheuse française a inventé un petit objet très utile : un capteur pour les plantes. On le met dans la terre et il mesure l’eau et la lumière. Quand la plante a soif, il envoie un message sur le téléphone. Grâce à cette invention, les jardiniers oublient moins d’arroser. Le capteur coûte 30 euros.',[
+ C('Qui a inventé cet objet ?','Une chercheuse française',['Un jardinier','Un étudiant canadien']),
+ C('Qu’est-ce que le capteur mesure ?','L’humidité de la terre et la lumière',['La température et le vent','La taille de la plante']),
+ C('Où met-on le capteur ?','Dans la terre',['Sur les feuilles','Dans l’arrosoir']),
+ C('Que fait le capteur quand la plante a soif ?','Il prévient le jardinier sur son téléphone.',['Il arrose la plante.','Il fait du bruit.']),
+ C('Combien coûte le capteur ?','30 euros',['13 euros','300 euros'])]);
+_OR(5,1,'Au salon des inventions',{Pierre:'m',Margot:'f'},[
+ 'Pierre: Bonjour ! C’est quoi, cet objet ?',
+ 'Margot: C’est un sac à dos solaire. Il y a des panneaux solaires sur le dessus.',
+ 'Pierre: Et ça sert à quoi ?',
+ 'Margot: À recharger votre téléphone quand vous marchez. C’est pratique pour les randonneurs.',
+ 'Pierre: Il faut combien de temps pour charger un téléphone ?',
+ 'Margot: Environ trois heures au soleil.',
+ 'Pierre: Il est lourd ?',
+ 'Margot: Non, seulement un kilo. Il est aussi imperméable.',
+ 'Pierre: Et le prix ?',
+ 'Margot: Quatre-vingt-dix euros. On le vend en ligne depuis le mois dernier.'],[
+ C('Quel objet présente Margot ?','Un sac à dos solaire',['Une lampe solaire','Un téléphone solaire']),
+ C('À quoi sert-il ?','À recharger un téléphone',['À éclairer la nuit','À garder l’eau fraîche']),
+ C('Combien de temps faut-il pour charger un téléphone ?','Environ trois heures',['Environ trente minutes','Une journée entière']),
+ C('Combien pèse le sac ?','Un kilo',['Trois kilos','Cinq cents grammes']),
+ C('Où peut-on l’acheter ?','En ligne',['Dans les magasins de sport','Seulement au salon'])]);
+
+_RD(5,2,'Mon jardin en 2050','En 2050, les villes seront plus vertes. Il y aura des jardins sur tous les toits. Les robots arroseront les plantes et les enfants apprendront le jardinage à l’école. Nous mangerons moins de viande et plus de légumes du quartier. Moi, j’aurai soixante ans et je vivrai à la campagne avec mes poules !',[
+ C('Où y aura-t-il des jardins ?','Sur les toits',['Dans le métro','Sous la terre']),
+ C('Qui arrosera les plantes ?','Les robots',['Les enfants','Les voisins']),
+ C('Qu’est-ce que les enfants apprendront à l’école ?','Le jardinage',['La robotique','La cuisine']),
+ C('Que mangerons-nous plus ?','Des légumes du quartier',['De la viande','Des comprimés']),
+ C('Où vivra l’auteur ?','À la campagne',['En ville','Sur un toit'])]);
+_OR(5,2,'Chez la voyante',{Tom:'m','Madame Irma':'f'},[
+ 'Tom: Bonjour Madame Irma. Je voudrais connaître mon avenir.',
+ 'Madame Irma: Asseyez-vous. Je regarde… Oh ! L’année prochaine, vous changerez de travail.',
+ 'Tom: Vraiment ? Je serai riche ?',
+ 'Madame Irma: Riche, non. Mais vous serez heureux. Vous partirez vivre au bord de la mer.',
+ 'Tom: Et l’amour ?',
+ 'Madame Irma: Vous rencontrerez une femme dans un train. Elle aura un chapeau rouge.',
+ 'Tom: Un chapeau rouge… Et nous aurons des enfants ?',
+ 'Madame Irma: Deux ! Et un chien qui s’appellera Biscuit.',
+ 'Tom: Incroyable ! Je vous dois combien ?',
+ 'Madame Irma: Cinquante euros, s’il vous plaît.'],[
+ C('Que fera Tom l’année prochaine ?','Il changera de travail.',['Il se mariera.','Il deviendra riche.']),
+ C('Où vivra-t-il ?','Au bord de la mer',['À la montagne','En ville']),
+ C('Où rencontrera-t-il une femme ?','Dans un train',['À la plage','Au travail']),
+ C('Comment s’appellera le chien ?','Biscuit',['Bijou','Brioche']),
+ C('Combien Tom doit-il payer ?','Cinquante euros',['Quinze euros','Cent euros'])]);
+
+_RD(5,3,'Une semaine sans écran','Le mois dernier, la famille Martin a fait une expérience : une semaine sans téléphone ni Internet. Le premier jour, c’était difficile : les enfants s’ennuyaient. Puis, ils ont joué aux cartes, cuisiné ensemble et lu des livres. Le père a écrit des lettres à ses amis. Conclusion : ils recommenceront, mais seulement un week-end par mois.',[
+ C('Qu’est-ce que la famille Martin a fait ?','Une semaine sans écran',['Un voyage','Une semaine sans voiture']),
+ C('Comment était le premier jour ?','Difficile',['Facile','Amusant']),
+ C('Qu’ont-ils fait ensuite ?','Ils ont joué aux cartes et cuisiné.',['Ils ont regardé la télé.','Ils sont partis en vacances.']),
+ C('Qu’a fait le père ?','Il a écrit des lettres.',['Il a lu le journal.','Il a fait du sport.']),
+ C('Ils recommenceront…','un week-end par mois',['chaque semaine','une semaine par an'])]);
+_OR(5,3,'Ça coupe !',{Julie:'f',Arthur:'m'},[
+ 'Julie: Allô ? Arthur ? Je t’entends très mal !',
+ 'Arthur: Je suis dans le train, il n’y a pas beaucoup de réseau.',
+ 'Julie: Tu arrives à quelle heure ?',
+ 'Arthur: À dix-huit heures quarante. Mais ma batterie est presque vide.',
+ 'Julie: D’accord. Je viens te chercher à la gare ?',
+ 'Arthur: Oui, merci ! Je t’envoie un texto quand j’arrive.',
+ 'Julie: Et si ton téléphone s’éteint ?',
+ 'Arthur: Alors, attends-moi devant la sortie principale.',
+ 'Julie: Ça marche. Tu as mangé ?',
+ 'Arthur: Non… Ça coupe ! Je te rappelle !'],[
+ C('Où est Arthur ?','Dans le train',['À la gare','Dans le bus']),
+ C('Pourquoi Julie l’entend-elle mal ?','La connexion est mauvaise.',['Il parle trop doucement.','Il y a trop de bruit.']),
+ C('À quelle heure arrive-t-il ?','À 18 h 40',['À 18 h 14','À 19 h 40']),
+ C('Quel est le problème de son téléphone ?','La batterie est presque vide.',['L’écran est cassé.','Il n’a plus de forfait.']),
+ C('Où Julie doit-elle attendre si le téléphone s’éteint ?','Devant la sortie principale',['Sur le quai','Au café de la gare'])]);
+
+_RD(5,4,'Petits gestes, grandes économies','Si vous quittez une pièce, éteignez la lumière. Si vous lavez votre linge à 30 degrés, vous économiserez de l’électricité. Si l’hiver est froid, mettez un pull avant d’augmenter le chauffage. Et si vous changez vos vieilles ampoules, vous paierez moins cher chaque mois. Petits gestes, grandes économies !',[
+ C('Que faut-il faire si on quitte une pièce ?','Éteindre la lumière',['Ouvrir la fenêtre','Fermer la porte à clé']),
+ C('À quelle température faut-il laver le linge ?','30 degrés',['60 degrés','90 degrés']),
+ C('Si l’hiver est froid, on conseille d’abord…','de mettre un pull',['d’augmenter le chauffage','d’acheter un radiateur']),
+ C('Pourquoi changer les vieilles ampoules ?','Pour payer moins cher',['Pour avoir plus de lumière','Pour décorer']),
+ C('Ce texte donne…','des conseils',['des ordres de la police','une publicité pour un magasin'])]);
+_OR(5,4,'Le programme du week-end',{Hugo:'m',Nadia:'f'},[
+ 'Hugo: On fait quoi ce week-end ?',
+ 'Nadia: S’il fait beau, on va à la plage.',
+ 'Hugo: Et s’il pleut ?',
+ 'Nadia: Alors on ira au musée des sciences. Il y a une exposition sur les robots.',
+ 'Hugo: Bonne idée. Si on part tôt, on évitera les embouteillages.',
+ 'Nadia: Oui, et si tu veux, on invite ta sœur ?',
+ 'Hugo: Si elle ne travaille pas, elle viendra avec plaisir. Je l’appelle ce soir.',
+ 'Nadia: Et si on a le temps, on mange une glace sur le port !',
+ 'Hugo: Avec toi, il y a toujours une glace au programme !'],[
+ C('Où iront-ils s’il fait beau ?','À la plage',['Au musée','En forêt']),
+ C('Quelle exposition y a-t-il au musée ?','Une exposition sur la technologie',['Une exposition de peinture','Une exposition sur la mer']),
+ C('Pourquoi partir tôt ?','Pour éviter les embouteillages',['Pour avoir une bonne place','Parce que le musée ferme tôt']),
+ C('La sœur de Hugo viendra…','si elle est libre',['s’il fait beau','si Nadia l’appelle']),
+ C('Que veut faire Nadia si elle a le temps ?','Manger une glace sur le port',['Aller au cinéma','Faire du shopping'])]);
+
+_RD(5,5,'Une fleur rare au village','Incroyable ! Dans notre village, on a trouvé une orchidée très rare dans la forêt. On ne l’a pas vue ici depuis cinquante ans ! Les scientifiques sont surpris. On espère que les visiteurs respecteront la fleur : on ne peut pas la cueillir et on doit rester sur le chemin. Le maire, lui, espère plus de touristes.',[
+ C('Qu’est-ce qu’on a trouvé ?','Une orchidée rare',['Un animal rare','Un vieux trésor']),
+ C('Où ?','Dans la forêt',['Dans un jardin','Au bord de la rivière']),
+ C('Depuis combien de temps on ne l’a pas vue ?','Cinquante ans',['Quinze ans','Cinq ans']),
+ C('Qu’est-ce qui est interdit ?','Cueillir la fleur',['Prendre des photos','Visiter la forêt']),
+ C('Qu’espère le maire ?','Plus de touristes',['Moins de visiteurs','Une nouvelle route'])]);
+_OR(5,5,'Les résultats du DELF',{Emma:'f',Karim:'m'},[
+ 'Emma: Karim ! Les résultats du DELF sont arrivés !',
+ 'Karim: Déjà ? J’espère que j’ai réussi…',
+ 'Emma: Moi, j’ai eu soixante-dix-huit points ! Je n’en reviens pas !',
+ 'Karim: Bravo ! C’est génial ! Et moi ?',
+ 'Emma: Regarde toi-même, on peut voir les résultats en ligne.',
+ 'Karim: Attends… Quatre-vingt-deux ! Ce n’est pas possible !',
+ 'Emma: Tu as eu plus que moi ! Quelle surprise !',
+ 'Karim: J’espère que l’année prochaine, on passera le B1 ensemble.',
+ 'Emma: Oui ! On commence à réviser en septembre ?'],[
+ C('Quels résultats sont arrivés ?','Les résultats d’un examen de français',['Les résultats d’un concours de sport','Les notes de l’école']),
+ C('Combien de points a Emma ?','78',['82','68']),
+ C('Où peut-on voir les résultats ?','En ligne',['À la poste','Sur le tableau de l’école']),
+ VF('Karim a eu moins de points qu’Emma.','Faux','Il a eu 82 points, Emma 78.'),
+ C('Que veulent-ils faire l’année prochaine ?','Passer le B1 ensemble',['Voyager en France','Arrêter le français'])]);
+}
+/* ===== Unité 6 ===== */
+{const C=_C,VF=_VF;
+_RD(6,1,'Le panier de la semaine','Cette semaine, dans votre panier bio : des carottes, des poireaux, une courge et des radis. Côté fruits : des pommes et quelques framboises, les dernières de la saison ! Pour donner du goût, on a ajouté un bouquet de basilic. Nos produits viennent de fermes à moins de 30 kilomètres. Panier à récupérer jeudi, de 17 h à 19 h.',[
+ C('Quel légume n’est pas dans le panier ?','L’aubergine',['La courge','Le poireau']),
+ C('Pourquoi les framboises sont-elles spéciales ?','Ce sont les dernières de la saison.',['Elles sont très grosses.','Elles viennent d’Espagne.']),
+ C('Quelle herbe y a-t-il ?','Du basilic',['Du persil','De la menthe']),
+ C('D’où viennent les produits ?','De fermes à moins de 30 km',['D’un supermarché','De l’étranger']),
+ C('Quand faut-il récupérer le panier ?','Jeudi, en fin de journée',['Mardi, en fin de journée','Jeudi, tôt le matin'])]);
+_OR(6,1,'Au marché',{'M. Blanc':'m',Sophie:'f'},[
+ 'M. Blanc: Bonjour madame, qu’est-ce que je vous sers ?',
+ 'Sophie: Bonjour ! Je voudrais un kilo de tomates, s’il vous plaît.',
+ 'M. Blanc: Voilà. Avec ceci ?',
+ 'Sophie: Elles sont à combien, vos fraises ?',
+ 'M. Blanc: Quatre euros la barquette. Elles sont très sucrées, goûtez !',
+ 'Sophie: Mmm, délicieuses ! J’en prends deux barquettes.',
+ 'M. Blanc: Et des herbes ? J’ai de la coriandre et de la menthe bien fraîches.',
+ 'Sophie: Un bouquet de coriandre, merci. Ça fait combien ?',
+ 'M. Blanc: Alors… onze euros cinquante.',
+ 'Sophie: Voilà douze euros. Gardez la monnaie !'],[
+ C('Combien de tomates Sophie achète-t-elle ?','Un kilo',['Deux kilos','Un demi-kilo']),
+ C('Combien coûte une barquette de fraises ?','Quatre euros',['Deux euros','Onze euros']),
+ C('Combien de barquettes prend-elle ?','Deux',['Une','Trois']),
+ C('Quelle herbe achète-t-elle ?','De la coriandre',['De la menthe','Du persil']),
+ C('Combien donne-t-elle au marchand ?','Douze euros',['Onze euros cinquante','Dix euros'])]);
+
+_RD(6,2,'Les courses de Léon','Léon fait les courses pour la fête de ce soir. Du pain ? Il en a acheté trois baguettes. Des fromages ? Il en a pris quatre. Du jus d’orange ? Il en reste un peu dans le frigo, mais pas assez : il en achète deux bouteilles. Des bougies pour le gâteau ? Zut, il n’en a pas ! Il doit retourner au magasin.',[
+ C('Pour quelle occasion Léon fait-il les courses ?','Une fête ce soir',['Un pique-nique','Un dîner de famille']),
+ C('Combien de baguettes a-t-il achetées ?','Trois',['Deux','Quatre']),
+ C('Combien de fromages a-t-il pris ?','Quatre',['Trois','Deux']),
+ C('Combien de bouteilles de jus achète-t-il ?','Deux',['Une','Trois']),
+ C('Qu’est-ce qui manque ?','Les bougies',['Le gâteau','Le fromage'])]);
+_OR(6,2,'La soirée crêpes',{Inès:'f',Paul:'m'},[
+ 'Inès: Pour la soirée crêpes, on a de la farine ?',
+ 'Paul: Oui, on en a un paquet entier.',
+ 'Inès: Et des œufs ?',
+ 'Paul: Il en reste deux. Il en faut combien ?',
+ 'Inès: Quatre pour la recette. Il en faut deux de plus.',
+ 'Paul: Et du lait ? J’en ai acheté hier, un litre.',
+ 'Inès: Parfait. Du sucre ?',
+ 'Paul: On n’en a plus du tout.',
+ 'Inès: Et de la confiture ?',
+ 'Paul: J’en ai trois pots : fraise, abricot et figue.',
+ 'Inès: Super ! Je vais acheter des œufs et du sucre.'],[
+ C('Qu’est-ce qu’ils préparent ?','Des crêpes',['Un gâteau','Une omelette']),
+ C('Combien d’œufs reste-t-il ?','Deux',['Quatre','Aucun']),
+ C('Combien d’œufs faut-il pour la recette ?','Quatre',['Deux','Six']),
+ C('Qu’est-ce qu’ils n’ont plus du tout ?','Du sucre',['De la farine','Du lait']),
+ C('Quelle confiture n’ont-ils pas ?','Cerise',['Fraise','Figue'])]);
+
+_RD(6,3,'Salade de mangue','Salade de mangue pour 4 personnes. Lavez et coupez deux mangues en morceaux. Ajoutez un concombre coupé en rondelles et un oignon rouge. Dans un bol, mélangez le jus d’un citron vert, une cuillère de sauce de poisson et un peu de sucre. Versez la sauce sur la salade. Décorez avec de la menthe. Servez bien frais !',[
+ C('Pour combien de personnes est cette recette ?','Quatre',['Deux','Six']),
+ C('Combien de mangues faut-il ?','Deux',['Une','Quatre']),
+ C('Comment coupe-t-on le concombre ?','En rondelles',['En petits cubes','En deux']),
+ C('Qu’est-ce qu’on met dans la sauce ?','Citron vert, sauce de poisson et sucre',['Huile, vinaigre et sel','Lait de coco et piment']),
+ C('Comment faut-il servir la salade ?','Bien fraîche',['Chaude','Tiède'])]);
+_OR(6,3,'Le cours de cuisine',{Antoine:'m',Lina:'f'},[
+ 'Antoine: Aujourd’hui, on prépare une tarte aux poireaux. D’abord, préchauffez le four à 180 degrés.',
+ 'Lina: C’est fait ! Je coupe les poireaux ?',
+ 'Antoine: Oui, en fines rondelles. Puis faites-les cuire dans une poêle avec du beurre pendant dix minutes.',
+ 'Lina: Et la pâte ?',
+ 'Antoine: Mettez-la dans le moule. Dans un bol, mélangez trois œufs et de la crème.',
+ 'Lina: J’ajoute du sel ?',
+ 'Antoine: Un peu de sel et de poivre. Versez tout sur la pâte avec les poireaux.',
+ 'Lina: Ça cuit combien de temps ?',
+ 'Antoine: Trente-cinq minutes. Ne l’oubliez pas !'],[
+ C('Que préparent-ils ?','Une tarte aux poireaux',['Une soupe aux poireaux','Une quiche au fromage']),
+ C('À quelle température faut-il préchauffer le four ?','180 degrés',['200 degrés','150 degrés']),
+ C('Combien de temps cuisent les poireaux dans la poêle ?','Dix minutes',['Trente-cinq minutes','Cinq minutes']),
+ C('Combien d’œufs faut-il ?','Trois',['Deux','Quatre']),
+ C('Combien de temps la tarte cuit-elle ?','Trente-cinq minutes',['Vingt-cinq minutes','Une heure'])]);
+
+_RD(6,4,'Le Petit Jardin','Le Petit Jardin, restaurant végétarien. Formule du midi à 16 euros : entrée, plat et dessert. Aujourd’hui : soupe de potiron, curry de légumes au riz, tarte au citron. Le soir, à la carte uniquement. Plats à emporter possibles. Fermé le dimanche et le lundi. Réservation conseillée le vendredi et le samedi.',[
+ C('Quel type de restaurant est Le Petit Jardin ?','Végétarien',['Italien','Fast-food']),
+ C('Que comprend la formule du midi ?','Entrée, plat et dessert',['Plat et boisson','Entrée et plat']),
+ C('Quelle est l’entrée du jour ?','Une soupe de potiron',['Une salade','Une tarte au citron']),
+ VF('On peut emporter les plats.','Vrai'),
+ C('Quels jours le restaurant est-il fermé ?','Le dimanche et le lundi',['Le samedi et le dimanche','Le lundi seulement'])]);
+_OR(6,4,'Vous avez choisi ?',{'Le serveur':'m',Amélie:'f'},[
+ 'Le serveur: Bonsoir madame, vous avez choisi ?',
+ 'Amélie: Oui. En entrée, je vais prendre la salade de chèvre chaud.',
+ 'Le serveur: Très bien. Et comme plat ?',
+ 'Amélie: Le poisson du jour, c’est quoi ?',
+ 'Le serveur: Du saumon grillé, avec des légumes de saison.',
+ 'Amélie: Parfait, je le prends. Mais sans sauce, s’il vous plaît.',
+ 'Le serveur: Bien sûr. Et comme boisson ?',
+ 'Amélie: Une carafe d’eau et un verre de vin blanc.',
+ 'Le serveur: Vous prendrez un dessert ?',
+ 'Amélie: Je verrai après. Ah, et je peux payer par carte ?',
+ 'Le serveur: Oui, sans problème.'],[
+ C('Qu’est-ce qu’Amélie prend en entrée ?','Une salade de chèvre chaud',['Une soupe','Du saumon']),
+ C('Quel est le poisson du jour ?','Du saumon grillé',['Du thon','Une truite']),
+ C('Qu’est-ce qu’Amélie ne veut pas ?','La sauce',['Les légumes','Le pain']),
+ C('Que boit-elle ?','De l’eau et du vin blanc',['Du vin rouge','Un jus de fruits']),
+ C('Comment va-t-elle payer ?','Par carte',['En espèces','Par chèque'])]);
+
+_RD(6,5,'Mon défi zéro déchet','Ce mois-ci, je n’achète que des produits sans emballage. Je ne vais qu’au marché et à l’épicerie en vrac. Je n’utilise que des sacs en tissu et des bocaux en verre. Ce n’est pas toujours facile : le chocolat en vrac n’existe que dans un seul magasin de ma ville ! Mais ma poubelle est presque vide.',[
+ C('Qu’est-ce que l’auteur achète ce mois-ci ?','Seulement des produits sans emballage',['Seulement des produits bio','Seulement des légumes']),
+ C('Où fait-il ses courses ?','Au marché et à l’épicerie en vrac',['Au supermarché','Sur Internet']),
+ C('Quels sacs utilise-t-il ?','Des sacs réutilisables',['Des sacs en plastique','Des boîtes en carton']),
+ C('Combien de magasins vendent du chocolat en vrac dans sa ville ?','Un seul',['Aucun','Plusieurs']),
+ C('Quel est le résultat ?','Sa poubelle est presque vide.',['Il a dépensé beaucoup d’argent.','Il a arrêté le défi.'])]);
+_OR(6,5,'Seulement ça ?',{Mehdi:'m',Clara:'f'},[
+ 'Mehdi: Regarde la carte : il n’y a que trois plats végétariens.',
+ 'Clara: Ce n’est pas grave, je ne mange que des légumes ce soir.',
+ 'Mehdi: Moi, je n’ai qu’une envie : un bon steak-frites !',
+ 'Clara: Attention, ils ne servent le steak qu’à midi. C’est écrit ici.',
+ 'Mehdi: Oh non ! Bon, je prends le poulet. Et en dessert ?',
+ 'Clara: Il ne reste que la mousse au chocolat.',
+ 'Mehdi: Parfait, c’est mon dessert préféré !',
+ 'Clara: On n’a qu’une heure, le film commence à neuf heures.',
+ 'Mehdi: Alors, on commande tout de suite !'],[
+ C('Combien de plats végétariens y a-t-il ?','Trois',['Deux','Aucun']),
+ C('Que veut manger Mehdi au début ?','Un steak-frites',['Du poulet','Des légumes']),
+ C('Pourquoi ne peut-il pas avoir de steak ?','On le sert seulement à midi.',['Il n’y en a plus.','Il est trop cher.']),
+ C('Quel dessert reste-t-il ?','La mousse au chocolat',['La tarte aux pommes','La glace à la vanille']),
+ C('Pourquoi doivent-ils se dépêcher ?','Ils vont au cinéma après.',['Le restaurant ferme.','Clara est fatiguée.'])]);
+}
+
+/* ===== Unité 7 ===== */
+{const C=_C,VF=_VF;
+_RD(7,1,'Bouger au bureau','Vous travaillez assis toute la journée ? Attention à votre dos et à votre cou ! Toutes les heures, levez-vous et marchez deux minutes. Tournez doucement la tête à droite et à gauche. Étirez les bras au-dessus de la tête. Buvez beaucoup d’eau. Et à midi, faites une petite promenade : vos jambes vous diront merci !',[
+ C('À qui s’adresse ce texte ?','Aux personnes qui travaillent assises',['Aux sportifs','Aux enfants']),
+ C('Que faut-il faire toutes les heures ?','Se lever et marcher deux minutes',['Boire un café','Faire une sieste']),
+ C('Quelles parties du corps faut-il protéger ?','Le dos et le cou',['Les pieds et les mains','Le ventre et les genoux']),
+ C('Qu’est-ce qu’on conseille à midi ?','De marcher un peu',['De manger beaucoup','De faire du sport intense']),
+ VF('Le texte conseille de boire beaucoup d’eau.','Vrai')]);
+_OR(7,1,'Le cours de yoga',{Maya:'f',David:'m'},[
+ 'Maya: Bienvenue au cours de yoga ! Asseyez-vous sur le tapis et fermez les yeux.',
+ 'David: C’est mon premier cours, je ne suis pas très souple…',
+ 'Maya: Ce n’est pas grave. Respirez lentement, par le nez.',
+ 'David: D’accord.',
+ 'Maya: Maintenant, levez les bras et étirez-vous vers le ciel.',
+ 'David: Aïe, j’ai un peu mal à l’épaule droite.',
+ 'Maya: Alors, levez seulement le bras gauche. Ne forcez jamais.',
+ 'David: Ça va mieux. On fait ça combien de temps ?',
+ 'Maya: Le cours dure une heure. Et à la fin, on se repose dix minutes.',
+ 'David: Ah, ça, j’aime bien !'],[
+ C('Où s’assoit David ?','Sur le tapis',['Sur une chaise','Sur un banc']),
+ C('Comment faut-il respirer ?','Lentement, par le nez',['Vite, par la bouche','Fort, par la bouche']),
+ C('Où David a-t-il mal ?','À l’épaule droite',['Au dos','Au genou gauche']),
+ C('Combien de temps dure le cours ?','Une heure',['Dix minutes','Une demi-heure']),
+ VF('C’est le premier cours de yoga de David.','Vrai')]);
+
+_RD(7,2,'Ma grand-mère et ses plantes','Ma grand-mère adore ses plantes. Elle les arrose chaque matin et elle leur parle ! Le basilic, elle le cueille pour la soupe. Ses voisins l’admirent beaucoup : elle leur donne souvent des boutures. Quand je lui rends visite, elle me montre ses nouvelles fleurs et elle m’en offre toujours une.',[
+ C('Quand la grand-mère arrose-t-elle ses plantes ?','Chaque matin',['Chaque soir','Une fois par semaine']),
+ C('Qu’est-ce qu’elle fait d’étonnant ?','Elle parle à ses plantes.',['Elle chante pour ses voisins.','Elle mange les fleurs.']),
+ C('Pourquoi cueille-t-elle le basilic ?','Pour cuisiner',['Pour le vendre','Pour décorer']),
+ C('Que donne-t-elle à ses voisins ?','Des boutures',['Des soupes','Des graines']),
+ C('Qu’est-ce qu’elle offre au narrateur ?','Une fleur',['Du basilic','Un livre'])]);
+_OR(7,2,'Le cadeau de maman',{Lucas:'m',Anna:'f'},[
+ 'Lucas: Dimanche, c’est l’anniversaire de maman. Tu lui as acheté un cadeau ?',
+ 'Anna: Oui, je lui ai pris un livre de cuisine thaïlandaise.',
+ 'Lucas: Bonne idée ! Elle l’adorera. Moi, je ne sais pas quoi lui offrir.',
+ 'Anna: Offre-lui des fleurs. Elle les aime beaucoup.',
+ 'Lucas: Des roses ?',
+ 'Anna: Non, elle les trouve trop classiques. Prends des tournesols.',
+ 'Lucas: D’accord. Et papa, tu lui as parlé du repas ?',
+ 'Anna: Oui, je l’ai appelé hier. Il nous attend à midi.',
+ 'Lucas: Parfait. Je te retrouve chez eux ?',
+ 'Anna: Oui, et n’oublie pas le gâteau : c’est toi qui l’apportes !'],[
+ C('Quand est l’anniversaire de la maman ?','Dimanche',['Samedi','Lundi']),
+ C('Qu’est-ce qu’Anna a acheté ?','Un livre de recettes',['Des fleurs','Un gâteau']),
+ C('Pourquoi ne pas offrir de roses ?','La maman les trouve trop classiques.',['Elles sont trop chères.','Elle est allergique.']),
+ C('Quelles fleurs Anna conseille-t-elle ?','Des tournesols',['Des tulipes','Des orchidées']),
+ C('Qui apporte le gâteau ?','Lucas',['Anna','Le papa'])]);
+
+_RD(7,3,'La grippe arrive !','La grippe arrive ! Les symptômes : fièvre, toux, mal de tête et grande fatigue. Si vous êtes malade, restez chez vous et reposez-vous. Buvez beaucoup et lavez-vous souvent les mains. Si la fièvre dure plus de trois jours, appelez votre médecin. En cas d’urgence, composez le 15. Pensez au vaccin dès octobre !',[
+ C('Quel symptôme n’est pas dans le texte ?','Le mal de ventre',['La toux','La fièvre']),
+ C('Que faut-il faire si on est malade ?','Rester chez soi et se reposer',['Aller au travail','Faire du sport']),
+ C('Quand faut-il appeler le médecin ?','Quand la fièvre ne passe pas après trois jours',['Dès le premier jour','Si on tousse un peu']),
+ C('Quel numéro appeler en cas d’urgence ?','Le 15',['Le 18','Le 17']),
+ C('Quand faut-il se faire vacciner ?','Dès octobre',['En été','Quand on est malade'])]);
+_OR(7,3,'À la pharmacie',{'M. Dubois':'m','La pharmacienne':'f'},[
+ 'M. Dubois: Bonjour, j’ai mal à la gorge depuis deux jours et je tousse beaucoup.',
+ 'La pharmacienne: Vous avez de la fièvre ?',
+ 'M. Dubois: Un peu : trente-huit degrés ce matin.',
+ 'La pharmacienne: Vous êtes allergique à un médicament ?',
+ 'M. Dubois: Non, je ne crois pas.',
+ 'La pharmacienne: Alors, prenez ce sirop trois fois par jour, après les repas. Et ces pastilles pour la gorge.',
+ 'M. Dubois: Je peux aller travailler ?',
+ 'La pharmacienne: Je vous conseille de rester au chaud deux jours. Si ça ne va pas mieux, allez voir un médecin.',
+ 'M. Dubois: Merci beaucoup. Ça fait combien ?',
+ 'La pharmacienne: Douze euros quarante.'],[
+ C('Depuis quand M. Dubois a-t-il mal à la gorge ?','Depuis deux jours',['Depuis une semaine','Depuis ce matin']),
+ C('Quelle température avait-il ce matin ?','38 degrés',['37 degrés','39 degrés']),
+ C('Quand faut-il prendre le sirop ?','Matin, midi et soir, après avoir mangé',['Une fois le soir','Avant chaque repas']),
+ C('Que lui conseille la pharmacienne ?','Se reposer chez lui',['Aller travailler','Faire du sport']),
+ C('Combien paie-t-il ?','12,40 €',['14,20 €','2,40 €'])]);
+
+_RD(7,4,'Les records de la nature','Le plus grand arbre du monde est un séquoia de Californie : il mesure 115 mètres ! La fleur la plus grande, la rafflésie, pousse dans les forêts d’Indonésie. La plante la plus rapide est le bambou : il grandit jusqu’à un mètre par jour. Et la graine la plus lourde ? Celle du cocotier de mer : plus de 20 kilos !',[
+ C('Où se trouve le plus grand arbre du monde ?','En Californie',['En Indonésie','Au Brésil']),
+ C('Combien mesure-t-il ?','115 mètres',['15 mètres','1 150 mètres']),
+ C('Quelle est la fleur la plus grande ?','La rafflésie',['Le tournesol','L’orchidée']),
+ C('Quelle plante pousse le plus vite ?','Le bambou',['Le séquoia','Le cocotier']),
+ C('Combien pèse la graine la plus lourde ?','Plus de 20 kilos',['2 kilos','Plus de 200 kilos'])]);
+_OR(7,4,'La meilleure salle de sport',{Ben:'m',Sarah:'f'},[
+ 'Ben: Tu connais une bonne salle de sport dans le quartier ?',
+ 'Sarah: La meilleure, c’est « Forme Plus ». Les coachs sont les plus sympas de la ville.',
+ 'Ben: Elle est chère ?',
+ 'Sarah: Non, c’est la moins chère du quartier : vingt-cinq euros par mois.',
+ 'Ben: Et elle est loin ?',
+ 'Sarah: C’est la plus proche du métro, à deux minutes.',
+ 'Ben: Il y a des cours collectifs ?',
+ 'Sarah: Oui ! Le cours le plus populaire, c’est la zumba, le mercredi soir.',
+ 'Ben: Parfait ! Tu y vas quand ?',
+ 'Sarah: Le mercredi, justement. Viens avec moi !'],[
+ C('Quelle est la meilleure salle selon Sarah ?','Forme Plus',['Sport Club','Forme Pro']),
+ C('Combien coûte l’abonnement ?','Vingt-cinq euros par mois',['Trente-cinq euros par mois','Vingt-cinq euros par semaine']),
+ C('Où se trouve la salle ?','À deux minutes du métro',['À côté de chez Ben','À dix minutes du métro']),
+ C('Quel est le cours le plus populaire ?','La zumba',['Le yoga','La boxe']),
+ C('Quand a lieu ce cours ?','Le mercredi soir',['Le lundi soir','Le samedi matin'])]);
+
+_RD(7,5,'Attention au soleil !','Cet été, protégez-vous du soleil ! Entre midi et seize heures, restez à l’ombre. Portez un chapeau et des lunettes de soleil. Quelle crème choisir ? Laquelle est la meilleure pour les enfants ? Prenez un indice 50 et mettez-en toutes les deux heures. Attention : un coup de soleil peut être dangereux pour la peau.',[
+ C('Quand faut-il rester à l’ombre ?','Aux heures les plus chaudes',['Tôt le matin','Le soir']),
+ C('Que faut-il porter ?','De quoi protéger sa tête et ses yeux',['Un manteau','Des gants']),
+ C('Quel indice de crème est conseillé ?','50',['15','30']),
+ C('Il faut remettre de la crème…','plusieurs fois dans la journée',['une fois par jour','seulement le matin']),
+ C('Ce texte informe sur…','les risques du soleil',['les vacances à la mer','les maladies d’hiver'])]);
+_OR(7,5,'Lesquelles choisir ?',{Lou:'f','Le vendeur':'m'},[
+ 'Lou: Bonjour, je cherche des chaussures de randonnée.',
+ 'Le vendeur: Nous avons ces deux modèles. Lequel vous plaît ?',
+ 'Lou: Lequel est le plus léger ?',
+ 'Le vendeur: Le modèle bleu. Mais attention, il n’est pas imperméable.',
+ 'Lou: Ah… Je pars en Écosse, il va pleuvoir. Et le marron ?',
+ 'Le vendeur: Il est imperméable et très solide. Attention : avec des chaussures neuves, on risque d’avoir des ampoules.',
+ 'Lou: Alors, qu’est-ce que vous me conseillez ?',
+ 'Le vendeur: Portez-les à la maison quelques jours avant le départ.',
+ 'Lou: Bonne idée. Je prends les marron, en trente-huit.'],[
+ C('Que cherche Lou ?','Des chaussures de randonnée',['Des baskets de course','Des bottes de pluie']),
+ C('Quel modèle est le plus léger ?','Le bleu',['Le marron','Le noir']),
+ C('Où part Lou ?','En Écosse',['En Espagne','En Irlande']),
+ C('Quel risque y a-t-il avec des chaussures neuves ?','Avoir mal aux pieds',['Tomber','Avoir froid aux pieds']),
+ C('Quelle pointure prend-elle ?','38',['39','37'])]);
+}
+/* ===== Unité 8 ===== */
+{const C=_C,VF=_VF;
+_RD(8,1,'Ce soir à la télé','Ce soir, sur la chaîne 2, à 21 h 10 : un documentaire sur les jardins de Kyoto. Sur la chaîne 6, à 20 h 50 : la finale du concours de cuisine « Chef en herbe ». Après le journal de 20 h, la météo annonce de la neige en montagne. Notre conseil : le documentaire, pour les amoureux de la nature !',[
+ C('Sur quoi est le documentaire ?','Les jardins de Kyoto',['La cuisine japonaise','La montagne en hiver']),
+ C('À quelle heure commence le documentaire ?','À 21 h 10',['À 20 h 50','À 20 h']),
+ C('Qu’est-ce qu’il y a sur la chaîne 6 ?','La finale d’un concours de cuisine',['Un match de foot','Un film']),
+ C('Que dit la météo ?','Il va neiger en montagne.',['Il va pleuvoir partout.','Il fera beau.']),
+ C('Quel programme le texte conseille-t-il ?','Le documentaire',['Le concours de cuisine','Le journal'])]);
+_OR(8,1,'Comment vous vous informez ?',{Léna:'f',Yann:'m'},[
+ 'Léna: Bonjour monsieur, c’est pour une enquête. Comment vous vous informez ?',
+ 'Yann: Surtout sur mon téléphone, le matin dans le métro.',
+ 'Léna: Vous lisez des journaux papier ?',
+ 'Yann: Le week-end seulement. Je suis abonné à un magazine de sciences.',
+ 'Léna: Et la télévision ?',
+ 'Yann: Je regarde le journal de vingt heures avec mes enfants, deux ou trois fois par semaine.',
+ 'Léna: Vous faites confiance aux réseaux sociaux ?',
+ 'Yann: Pas vraiment. Je vérifie toujours les informations sur un site sérieux.',
+ 'Léna: Merci beaucoup pour vos réponses !'],[
+ C('Comment Yann s’informe-t-il surtout ?','Sur son téléphone',['Avec la radio','Avec le journal papier']),
+ C('Quand s’informe-t-il sur son téléphone ?','Pendant son trajet du matin',['Le soir au lit','À midi au bureau']),
+ C('À quoi est-il abonné ?','À un magazine de sciences',['À un journal quotidien','À une chaîne de sport']),
+ C('Avec qui regarde-t-il le journal télévisé ?','Avec ses enfants',['Avec sa femme','Seul']),
+ C('Que pense-t-il des réseaux sociaux ?','Il ne leur fait pas vraiment confiance.',['Il les adore.','Il ne les connaît pas.'])]);
+
+_RD(8,2,'Le marché déménage','Le marché du dimanche est fermé ce mois-ci à cause des travaux sur la place. Comme beaucoup d’habitants sont déçus, la mairie a trouvé une solution : le marché aura lieu dans le parc. Grâce à cette idée, les commerçants pourront travailler. Mais il y a moins de places, donc il faut arriver tôt !',[
+ C('Pourquoi le marché est-il fermé ?','Il y a un chantier sur la place.',['Il pleut trop.','C’est les vacances.']),
+ C('Comment sont les habitants ?','Déçus',['Contents','Indifférents']),
+ C('Où aura lieu le marché ?','Dans le parc',['Devant la mairie','Dans le gymnase']),
+ C('Grâce à cette idée…','les marchands pourront continuer à vendre',['les travaux seront plus rapides','il y aura plus de places']),
+ C('Pourquoi faut-il arriver tôt ?','Parce qu’il y a moins de places',['Parce que le marché ferme à 9 h','Parce qu’il fera chaud'])]);
+_OR(8,2,'En retard !',{'Mme Durand':'f',Kevin:'m'},[
+ 'Mme Durand: Kevin, vous êtes en retard ! Il est neuf heures et demie.',
+ 'Kevin: Je suis désolé. Il y avait une grève des bus, donc j’ai pris mon vélo.',
+ 'Mme Durand: Et ça vous a pris une heure ?',
+ 'Kevin: Non, mais j’ai eu un pneu crevé à cause du verre sur la route.',
+ 'Mme Durand: Ah, pas de chance !',
+ 'Kevin: Heureusement, un passant m’a aidé. Grâce à lui, j’ai pu réparer.',
+ 'Mme Durand: Bon. Comme la réunion commence à dix heures, vous avez le temps de préparer la salle.',
+ 'Kevin: Tout de suite, madame. Et demain, je partirai plus tôt !'],[
+ C('À quelle heure arrive Kevin ?','À 9 h 30',['À 9 h','À 10 h']),
+ C('Pourquoi a-t-il pris son vélo ?','Les bus ne circulaient pas.',['Sa voiture était en panne.','Il aime le sport.']),
+ C('Pourquoi son pneu a-t-il crevé ?','Il a roulé sur du verre.',['Il a heurté une voiture.','Il est tombé dans un trou.']),
+ C('Qui l’a aidé ?','Un passant',['Un collègue','Un garagiste']),
+ C('Que doit faire Kevin maintenant ?','Préparer la salle de réunion',['Rentrer chez lui','Appeler un client'])]);
+
+_RD(8,3,'Le club de lecture','Au club de lecture, il faut que chaque membre lise le livre avant la réunion. Il est important que tout le monde puisse parler : il ne faut pas que la même personne parle tout le temps ! Il faut aussi qu’on soit à l’heure : on commence à 18 h 30. Enfin, il faut que chacun apporte un petit gâteau !',[
+ C('Que faut-il faire avant la réunion ?','Lire le livre',['Écrire un résumé','Acheter un livre neuf']),
+ C('Qu’est-ce qui est important ?','Que chacun ait la parole',['Que tout le monde soit d’accord','Que le livre soit court']),
+ C('Qu’est-ce qu’il ne faut pas ?','Qu’une personne parle tout le temps',['Qu’on apporte à manger','Qu’on arrive en avance']),
+ C('À quelle heure commence la réunion ?','À 18 h 30',['À 18 h','À 19 h 30']),
+ C('Qu’est-ce que chacun doit apporter ?','Un petit gâteau',['Une boisson','Un livre'])]);
+_OR(8,3,'Avant le DELF',{Rayan:'m','Mme Petit':'f'},[
+ 'Rayan: Madame, le DELF, c’est la semaine prochaine. Qu’est-ce que je dois faire ?',
+ 'Mme Petit: D’abord, il faut que tu dormes bien la veille.',
+ 'Rayan: Et pour la compréhension orale ?',
+ 'Mme Petit: Il faut que tu lises les questions avant d’écouter le document.',
+ 'Rayan: Et si je ne comprends pas tout ?',
+ 'Mme Petit: Ce n’est pas grave. Il est important que tu restes calme.',
+ 'Rayan: Pour la production écrite ?',
+ 'Mme Petit: Il faut que tu comptes tes mots : au moins soixante.',
+ 'Rayan: Merci, madame ! Je suis un peu stressé…',
+ 'Mme Petit: C’est normal ! Il faut que tu aies confiance en toi.'],[
+ C('Quand est le DELF ?','Dans quelques jours',['Demain','Dans plusieurs mois']),
+ C('Que faut-il faire la veille ?','Bien dormir',['Réviser toute la nuit','Faire du sport']),
+ C('Que faut-il faire avant d’écouter le document ?','Lire les questions',['Fermer les yeux','Prendre un café']),
+ C('Combien de mots faut-il écrire au minimum ?','Soixante',['Cent','Quarante']),
+ C('Comment se sent Rayan ?','Un peu nerveux',['Très calme','Fatigué'])]);
+
+_RD(8,4,'Mon podcast préféré','Chaque mardi, j’écoute « Racines », un podcast sur les plantes du monde. Dans chaque épisode de trente minutes, une botaniste raconte l’histoire d’une plante : le thé, le riz, la vanille… Sa voix est douce et elle explique très bien. Je l’écoute dans le bus. J’ai laissé un commentaire sur sa page, et elle m’a répondu !',[
+ C('Quand l’auteur écoute-t-il le podcast ?','Chaque mardi',['Chaque jour','Le week-end']),
+ C('De quoi parle le podcast ?','Des plantes du monde',['De cuisine','De voyages']),
+ C('Combien de temps dure un épisode ?','Trente minutes',['Treize minutes','Une heure']),
+ C('Où écoute-t-il le podcast ?','Dans les transports',['Au lit','En cuisinant']),
+ C('Qu’est-ce qui s’est passé ?','La botaniste a répondu à son commentaire.',['Il a rencontré la botaniste.','Il a créé son propre podcast.'])]);
+_OR(8,4,'Un auditeur au téléphone',{Claire:'f',Jules:'m'},[
+ 'Claire: Bonjour, vous êtes sur Radio Soleil ! Nous avons un auditeur au téléphone. Bonjour, qui êtes-vous ?',
+ 'Jules: Bonjour Claire ! Je m’appelle Jules, j’habite à Nantes et je vous écoute tous les matins.',
+ 'Claire: Merci, Jules ! Notre question du jour : les réseaux sociaux, pour ou contre ?',
+ 'Jules: Plutôt pour. Grâce à eux, je partage mes photos de randonnée avec ma famille en Australie.',
+ 'Claire: Vous y passez beaucoup de temps ?',
+ 'Jules: Une heure par jour, maximum. Le soir, je ne regarde jamais mon téléphone.',
+ 'Claire: Très sage ! Et vous avez un message pour nos auditeurs ?',
+ 'Jules: Oui : allez marcher dehors, c’est mieux qu’un écran !'],[
+ C('Comment s’appelle la radio ?','Radio Soleil',['Radio Nantes','Radio Matin']),
+ C('Où habite Jules ?','À Nantes',['En Australie','À Nice']),
+ C('Pourquoi Jules aime-t-il les réseaux sociaux ?','Pour partager ses photos avec sa famille',['Pour trouver du travail','Pour regarder des vidéos']),
+ C('Combien de temps y passe-t-il par jour ?','Une heure maximum',['Trois heures','Dix minutes']),
+ C('Quel est son message ?','Sortir, c’est mieux que rester devant un écran.',['Il faut acheter un nouveau téléphone.','Il faut écouter plus la radio.'])]);
+
+_RD(8,5,'Les clés de Julie','Ce matin, ma voisine Julie a sonné. Elle a oublié ses clés chez elle et elle ne peut pas rentrer. Je l’ai invitée à prendre un café. Puis, j’ai appelé le serrurier et je lui ai expliqué le problème. Il va venir à midi. Julie m’a remerciée : ce soir, elle va m’apporter un gâteau !',[
+ C('Pourquoi Julie a-t-elle sonné ?','Elle ne pouvait pas rentrer chez elle.',['Elle voulait un café.','Elle a perdu son chat.']),
+ C('Qu’est-ce que la narratrice a fait d’abord ?','Elle l’a invitée à prendre un café.',['Elle a appelé la police.','Elle lui a prêté ses clés.']),
+ C('Qui a-t-elle appelé ?','Le serrurier',['Le gardien','Le mari de Julie']),
+ C('À quelle heure viendra-t-il ?','À midi',['Ce soir','À dix heures']),
+ C('Que va apporter Julie ce soir ?','Un gâteau',['Des fleurs','Une bouteille de jus'])]);
+_OR(8,5,'Où est mon téléphone ?',{Théo:'m',Ana:'f'},[
+ 'Théo: Ana, tu as vu mon téléphone ? Je ne le trouve pas !',
+ 'Ana: Tu l’as laissé dans la cuisine, je crois.',
+ 'Théo: Non, je l’ai cherché partout. Tu peux m’appeler ?',
+ 'Ana: D’accord, je t’appelle… Tu entends ?',
+ 'Théo: Oui ! Il sonne dans le salon… Il est sous le canapé !',
+ 'Ana: Tu le perds tous les jours !',
+ 'Théo: C’est vrai. Au fait, tu as parlé à Max ?',
+ 'Ana: Oui, je lui ai envoyé un message hier. Il ne m’a pas encore répondu.',
+ 'Théo: Je vais l’appeler ce soir. On lui propose le cinéma samedi ?',
+ 'Ana: Bonne idée ! Dis-lui que je viens aussi.'],[
+ C('Que cherche Théo ?','Son téléphone',['Ses clés','Son portefeuille']),
+ C('Où Ana pense-t-elle qu’il l’a laissé ?','Dans la cuisine',['Dans le salon','Dans la voiture']),
+ C('Où est le téléphone ?','Sous le canapé',['Sur la table','Dans la cuisine']),
+ C('Quand Ana a-t-elle envoyé un message à Max ?','Hier',['Ce matin','La semaine dernière']),
+ C('Que veulent-ils proposer à Max ?','Le cinéma samedi',['Un restaurant ce soir','Une randonnée dimanche'])]);
+}
+
+/* ===== Unité 9 ===== */
+{const C=_C,VF=_VF;
+_RD(9,1,'Le vide-grenier','Dimanche, c’est le vide-grenier de la rue des Lilas ! Venez vendre vos vieux objets : vêtements, livres, jouets, meubles. L’emplacement coûte 5 euros. Pour les acheteurs, c’est gratuit ! Vous pourrez négocier les prix et faire de bonnes affaires. C’est une bonne idée pour économiser et pour ne pas jeter. Ouverture de 8 h à 17 h.',[
+ C('Quel jour a lieu le vide-grenier ?','Dimanche',['Samedi','Lundi']),
+ C('Combien coûte un emplacement pour vendre ?','5 euros',['15 euros','Rien, c’est gratuit']),
+ VF('Les acheteurs doivent payer pour entrer.','Faux','Pour les acheteurs, c’est gratuit.'),
+ C('Qu’est-ce qu’on peut faire avec les prix ?','Les négocier',['Les doubler','Les afficher en ligne']),
+ C('Quand le vide-grenier ferme-t-il ?','En fin d’après-midi',['Tôt le matin','Tard le soir'])]);
+_OR(9,1,'Une bonne affaire',{Ali:'m','Mme Martin':'f'},[
+ 'Ali: Bonjour madame, elle est à combien, cette lampe ?',
+ 'Mme Martin: Vingt euros. Elle est ancienne, elle date des années soixante.',
+ 'Ali: Elle est jolie, mais c’est un peu cher. Vous me la faites à douze ?',
+ 'Mme Martin: Douze ? Non… Quinze, c’est mon dernier prix.',
+ 'Ali: D’accord pour quinze. Elle marche bien ?',
+ 'Mme Martin: Oui, je l’ai testée ce matin. Il faut juste changer l’ampoule.',
+ 'Ali: Et ces trois livres ?',
+ 'Mme Martin: Un euro chacun. Pour vous, les trois pour deux euros !',
+ 'Ali: Parfait. Je peux payer par carte ?',
+ 'Mme Martin: Ah non, seulement en espèces.'],[
+ C('Quel est le premier prix de la lampe ?','Vingt euros',['Quinze euros','Douze euros']),
+ C('De quand date la lampe ?','Des années soixante',['Des années vingt','De l’année dernière']),
+ C('À quel prix Ali achète-t-il la lampe ?','Quinze euros',['Douze euros','Vingt euros']),
+ C('Combien paie-t-il les trois livres ?','Deux euros',['Trois euros','Un euro']),
+ C('Comment doit-il payer ?','En espèces',['Par carte','Par chèque'])]);
+
+_RD(9,2,'Le courrier de Docteure Plante','Chère Docteure Plante, mon citronnier perd ses feuilles. Que devrais-je faire ? Réponse : Vous devriez le mettre près d’une fenêtre, car il aimerait plus de lumière. Il faudrait aussi l’arroser moins souvent. À votre place, je changerais le pot au printemps. Il pourrait refleurir dès l’été !',[
+ C('Quel est le problème du lecteur ?','Son citronnier perd ses feuilles.',['Son citronnier ne donne pas de citrons.','Son citronnier est trop grand.']),
+ C('Où faudrait-il mettre l’arbre ?','À un endroit plus lumineux',['Dans le jardin','Dans la salle de bains']),
+ C('Comment faudrait-il l’arroser ?','Moins souvent',['Plus souvent','Chaque jour']),
+ C('Quand changer le pot ?','Au printemps',['En hiver','Tout de suite']),
+ C('Quand pourrait-il refleurir ?','Dès l’été',['Dans deux ans','Au printemps prochain'])]);
+_OR(9,2,'À la réception de l’hôtel',{'Mme Kim':'f','Le réceptionniste':'m'},[
+ 'Mme Kim: Bonsoir, pourriez-vous m’aider ? La climatisation de ma chambre ne marche pas.',
+ 'Le réceptionniste: Je suis désolé, madame. Quel est votre numéro de chambre ?',
+ 'Mme Kim: La 214. J’aimerais changer de chambre, si c’est possible.',
+ 'Le réceptionniste: Je pourrais vous proposer la 305, au troisième étage. Elle est plus calme.',
+ 'Mme Kim: Parfait. Est-ce que vous pourriez aussi me réveiller demain à six heures ?',
+ 'Le réceptionniste: Bien sûr. Vous voudriez un petit-déjeuner dans la chambre ?',
+ 'Mme Kim: Oui, je voudrais un café et des croissants, s’il vous plaît.',
+ 'Le réceptionniste: C’est noté. Voici votre nouvelle clé.'],[
+ C('Quel est le problème de Mme Kim ?','La climatisation ne marche pas.',['La chambre est sale.','Il y a trop de bruit.']),
+ C('Quel est son numéro de chambre au début ?','214',['305','204']),
+ C('Quelle chambre propose le réceptionniste ?','La 305',['La 315','La 205']),
+ C('À quelle heure veut-elle être réveillée ?','À six heures',['À sept heures','À cinq heures']),
+ C('Que veut-elle pour le petit-déjeuner ?','Un café et des croissants',['Un thé et des tartines','Un jus d’orange'])]);
+
+_RD(9,3,'L’atelier du samedi','Envie de créer de vos mains ? Notre atelier de quartier vous propose des cours le samedi matin. Couture : apprenez à réparer vos vêtements. Bois : fabriquez une petite étagère. Jardinage : préparez vos semis de printemps. Les outils et le matériel sont fournis. Cours pour débutants, 10 euros la séance. Inscription à l’accueil de la mairie.',[
+ C('Quand ont lieu les cours ?','Le samedi matin',['Le samedi soir','Le dimanche matin']),
+ C('Qu’apprend-on en couture ?','À réparer ses vêtements',['À créer une robe de mariée','À tricoter un pull']),
+ C('Que fabrique-t-on dans le cours de bois ?','Un petit meuble',['Un jouet','Une boîte à bijoux']),
+ VF('Il faut apporter ses propres outils.','Faux','Les outils et le matériel sont fournis.'),
+ C('Où faut-il s’inscrire ?','À l’accueil de la mairie',['Sur Internet','À la bibliothèque'])]);
+_OR(9,3,'Coudre un bouton',{Hugo:'m',Odile:'f'},[
+ 'Hugo: Odile, tu peux m’apprendre à coudre un bouton ? Ma chemise préférée en a perdu un.',
+ 'Odile: Bien sûr ! D’abord, prends une aiguille et du fil de la même couleur.',
+ 'Hugo: Du fil blanc, alors. Je le coupe comment ?',
+ 'Odile: Environ trente centimètres. Fais un nœud au bout.',
+ 'Hugo: Voilà. Et maintenant ?',
+ 'Odile: Mets le bouton à sa place et passe l’aiguille dans les trous, cinq ou six fois.',
+ 'Hugo: Aïe ! Je me suis piqué le doigt !',
+ 'Odile: C’est normal la première fois. Utilise un dé à coudre, c’est plus prudent.',
+ 'Hugo: Ça y est, c’est fini ! Ce n’est pas si difficile !'],[
+ C('Pourquoi Hugo veut-il apprendre à coudre ?','Sa chemise a perdu un bouton.',['Il veut faire une robe.','Son pantalon est déchiré.']),
+ C('De quelle couleur est le fil ?','Blanc',['Noir','Bleu']),
+ C('Quelle longueur de fil faut-il couper ?','Environ trente centimètres',['Environ trois centimètres','Un mètre']),
+ C('Que s’est-il passé ?','Hugo s’est piqué le doigt.',['Le fil s’est cassé.','Hugo a perdu le bouton.']),
+ C('Qu’est-ce qu’Odile conseille ?','Un dé à coudre',['Des gants','Une machine à coudre'])]);
+
+_RD(9,4,'Économiser autrement','On peut économiser beaucoup d’argent en changeant quelques habitudes. En cuisinant à la maison, on dépense moins qu’au restaurant. En allant au travail à vélo, on fait du sport et on économise l’essence. En réparant ses objets, on évite d’en acheter de nouveaux. Et en échangeant des livres avec ses voisins, on se fait des amis !',[
+ C('Comment dépense-t-on moins qu’au restaurant ?','En préparant ses repas soi-même',['En mangeant moins','En invitant des amis']),
+ C('Quels sont les deux avantages du vélo ?','C’est bon pour la santé et pour le budget.',['On arrive plus vite et on dort mieux.','On rencontre des gens et on se repose.']),
+ C('Pourquoi réparer ses objets ?','Pour ne pas en acheter de nouveaux',['Pour les vendre','Pour apprendre un métier']),
+ C('Que se passe-t-il en échangeant des livres ?','On crée des liens avec ses voisins.',['On lit plus vite.','On gagne de l’argent.']),
+ C('Quel est le message du texte ?','On peut économiser en changeant ses habitudes.',['Il faut arrêter d’acheter.','Le vélo est dangereux.'])]);
+_OR(9,4,'Apprendre une langue',{Noé:'m',Mia:'f'},[
+ 'Noé: Ton français est vraiment bon ! Comment tu as appris ?',
+ 'Mia: En regardant des séries françaises avec les sous-titres.',
+ 'Noé: C’est tout ?',
+ 'Mia: Non ! J’ai aussi appris beaucoup de mots en écoutant des chansons dans la voiture.',
+ 'Noé: Et pour parler ?',
+ 'Mia: En discutant avec mes collègues pendant la pause déjeuner. Au début, j’étais timide.',
+ 'Noé: Moi, j’apprends l’espagnol, mais j’oublie tout.',
+ 'Mia: Essaie d’apprendre en jouant ! Il y a des applications très sympas.',
+ 'Noé: Bonne idée. Je commencerai ce soir, en rentrant du travail.'],[
+ C('Comment Mia a-t-elle appris le français d’abord ?','Avec des séries sous-titrées',['Avec des romans','Avec un professeur']),
+ C('Où écoutait-elle des chansons ?','Dans la voiture',['Dans le métro','Au travail']),
+ C('Avec qui parlait-elle français ?','Avec ses collègues',['Avec ses voisins','Avec ses enfants']),
+ C('Quelle langue apprend Noé ?','L’espagnol',['L’italien','Le français']),
+ C('Quand Noé va-t-il commencer ?','Ce soir, en rentrant du travail',['Demain matin','Le week-end prochain'])]);
+
+_RD(9,5,'Échange de services','Bonjour ! Je m’appelle Patrice, je suis retraité et j’adore bricoler. Je pourrais réparer vos vélos ou monter vos meubles. En échange, j’aimerais prendre des cours d’anglais : je voudrais parler avec ma petite-fille qui habite à Londres. Si vous êtes intéressé, écrivez-moi ! Je suis disponible le mardi et le jeudi.',[
+ C('Qui est Patrice ?','Un retraité qui aime bricoler',['Un professeur d’anglais','Un étudiant']),
+ C('Que propose-t-il ?','Réparer des vélos ou monter des meubles',['Garder des enfants','Faire la cuisine']),
+ C('Que voudrait-il en échange ?','Apprendre l’anglais',['De l’argent','Des légumes']),
+ C('Pourquoi ?','Pour parler avec sa petite-fille',['Pour voyager aux États-Unis','Pour son travail']),
+ C('Quand est-il disponible ?','Deux jours en semaine',['Le week-end','Tous les jours'])]);
+_OR(9,5,'Si on gagnait au loto…',{Zoé:'f',Arthur:'m'},[
+ 'Zoé: Si tu gagnais au loto, qu’est-ce que tu ferais ?',
+ 'Arthur: J’achèterais une maison au bord de la mer, avec un grand jardin.',
+ 'Zoé: Tu arrêterais de travailler ?',
+ 'Arthur: Non, je travaillerais moins. Et toi ?',
+ 'Zoé: Moi, je ferais le tour du monde pendant un an. Je commencerais par le Japon.',
+ 'Arthur: Et après ?',
+ 'Zoé: J’ouvrirais un petit café avec des livres et des plantes.',
+ 'Arthur: Ce serait génial ! Je viendrais tous les jours.',
+ 'Zoé: Mais d’abord, il faudrait jouer au loto !',
+ 'Arthur: Ah oui… On n’a jamais joué !'],[
+ C('Qu’achèterait Arthur ?','Une maison au bord de la mer',['Une voiture de sport','Un appartement à Paris']),
+ C('Arthur arrêterait-il de travailler ?','Non, il travaillerait moins.',['Oui, tout de suite.','Oui, après un an.']),
+ C('Par quel pays Zoé commencerait-elle son voyage ?','Le Japon',['La Chine','Le Canada']),
+ C('Qu’est-ce que Zoé ouvrirait ?','Un café avec des livres et des plantes',['Une librairie','Un restaurant japonais']),
+ C('Quel est le problème ?','Ils n’ont jamais joué au loto.',['Ils n’ont pas d’argent.','Zoé n’aime pas voyager.'])]);
+}
+/* ===== Unité 10 ===== */
+{const C=_C,VF=_VF;
+_RD(10,1,'Circuit découverte du Cambodge','Circuit découverte du Cambodge : 8 jours et 7 nuits. Départ de Phnom Penh, puis visite des temples d’Angkor à Siem Reap. Croisière sur le lac Tonlé Sap et deux nuits au bord de la mer à Kep. Hôtels 3 étoiles, petit-déjeuner compris. Transport en minibus climatisé. Prix : 890 euros par personne, vol non compris.',[
+ C('Combien de jours dure le circuit ?','Huit jours',['Sept jours','Dix jours']),
+ C('D’où part le circuit ?','De Phnom Penh',['De Siem Reap','De Kep']),
+ C('Où fait-on une croisière ?','Sur le lac Tonlé Sap',['Sur le Mékong','En mer à Kep']),
+ C('Qu’est-ce qui est compris ?','Le petit-déjeuner',['Le vol','Tous les repas']),
+ C('Comment voyage-t-on pendant le circuit ?','En minibus climatisé',['En train','En avion'])]);
+_OR(10,1,'Au guichet de la gare',{'M. Garcia':'m','La guichetière':'f'},[
+ 'M. Garcia: Bonjour, je voudrais un aller-retour pour Bordeaux, s’il vous plaît.',
+ 'La guichetière: Pour quand ?',
+ 'M. Garcia: Départ vendredi matin, retour dimanche soir.',
+ 'La guichetière: Il y a un train direct à sept heures douze. Vous arrivez à neuf heures cinquante.',
+ 'M. Garcia: Parfait. Et le retour ?',
+ 'La guichetière: Dimanche, dix-neuf heures trente. En première ou en seconde classe ?',
+ 'M. Garcia: En seconde, côté fenêtre si possible.',
+ 'La guichetière: Ça fait quatre-vingt-quatre euros. Vous avez une carte de réduction ?',
+ 'M. Garcia: Oui, la carte senior.',
+ 'La guichetière: Alors, soixante-trois euros.'],[
+ C('Où va M. Garcia ?','À Bordeaux',['À Bayonne','À Brest']),
+ C('Quand part-il ?','Vendredi matin',['Samedi matin','Vendredi soir']),
+ C('À quelle heure arrive le train à Bordeaux ?','À 9 h 50',['À 7 h 12','À 9 h 15']),
+ C('Quelle place veut-il ?','En seconde, côté fenêtre',['En première, côté couloir','En première, côté fenêtre']),
+ C('Combien paie-t-il avec sa carte ?','63 €',['84 €','73 €'])]);
+
+_RD(10,2,'Une rencontre à la gare','Il était huit heures et il pleuvait. J’attendais mon train sur le quai. Soudain, une femme a fait tomber son sac. J’ai ramassé ses livres et nous avons commencé à parler. Elle s’appelait Lucie et elle allait aussi à Lille. Nous nous sommes assises ensemble dans le train. Aujourd’hui, c’est ma meilleure amie !',[
+ C('Quel temps faisait-il ?','Il pleuvait.',['Il faisait beau.','Il neigeait.']),
+ C('Où était la narratrice ?','Sur le quai de la gare',['Dans le train','Dans un café']),
+ C('Qu’est-ce qui est arrivé soudain ?','Le sac d’une femme est tombé.',['Le train est parti.','Il a commencé à pleuvoir.']),
+ C('Où allait Lucie ?','À Lille',['À Lyon','À Lens']),
+ C('Qui est Lucie aujourd’hui ?','Sa meilleure amie',['Sa collègue','Sa voisine'])]);
+_OR(10,2,'Une drôle d’aventure',{Romain:'m',Inès:'f'},[
+ 'Romain: Alors, ton voyage en Italie, c’était bien ?',
+ 'Inès: Super, mais il nous est arrivé une drôle d’aventure !',
+ 'Romain: Raconte !',
+ 'Inès: On était à Rome, il faisait très chaud. On visitait le Colisée quand mon frère a perdu son passeport.',
+ 'Romain: Oh non ! Qu’est-ce que vous avez fait ?',
+ 'Inès: On est allés au commissariat. Pendant qu’on attendait, un policier est arrivé avec le passeport !',
+ 'Romain: Incroyable ! Qui l’a trouvé ?',
+ 'Inès: Une petite fille. Elle l’a vu par terre et elle l’a donné à un gardien.',
+ 'Romain: Quelle chance !'],[
+ C('Où étaient Inès et son frère ?','À Rome',['À Venise','À Florence']),
+ C('Quel temps faisait-il à Rome ?','Il faisait très chaud.',['Il pleuvait.','Il faisait froid.']),
+ C('Qu’est-ce que le frère a perdu ?','Son passeport',['Son portefeuille','Son téléphone']),
+ C('Où sont-ils allés ?','Au commissariat',['À l’ambassade','À l’hôtel']),
+ C('Qui a trouvé le passeport ?','Une petite fille',['Un policier','Un touriste'])]);
+
+_RD(10,3,'Le château de Chenonceau','Visitez le château de Chenonceau ! Construit au-dessus d’une rivière, c’est l’un des plus beaux châteaux de la Loire. Visite libre ou avec audioguide en 12 langues. Ne manquez pas les jardins et le labyrinthe ! Ouvert tous les jours de 9 h à 19 h en été. Billet adulte : 17 euros, gratuit pour les moins de 7 ans.',[
+ C('Où est construit le château ?','Sur l’eau',['Sur une colline','Au milieu d’une forêt']),
+ C('En combien de langues existe l’audioguide ?','Douze',['Deux','Vingt']),
+ C('Qu’est-ce qu’il ne faut pas manquer ?','Les jardins et le labyrinthe',['Le musée du vin','La boutique']),
+ C('En été, le château est ouvert…','toute la journée',['seulement le matin','seulement l’après-midi']),
+ C('Qui entre gratuitement ?','Les enfants de moins de 7 ans',['Les étudiants','Les personnes âgées'])]);
+_OR(10,3,'À l’office de tourisme',{Kenji:'m',Mathilde:'f'},[
+ 'Kenji: Bonjour, qu’est-ce qu’on peut visiter à Strasbourg en une journée ?',
+ 'Mathilde: Commencez par la cathédrale. Vous pouvez monter en haut de la tour : la vue est magnifique.',
+ 'Kenji: Il y a beaucoup de marches ?',
+ 'Mathilde: Trois cent trente-deux ! Ensuite, promenez-vous dans le quartier de la Petite France.',
+ 'Kenji: Et pour le déjeuner ?',
+ 'Mathilde: Goûtez la tarte flambée, c’est la spécialité de la région.',
+ 'Kenji: Il y a une visite en bateau ?',
+ 'Mathilde: Oui, toutes les demi-heures. Ça dure une heure et dix minutes.',
+ 'Kenji: Merci ! Je peux avoir un plan de la ville ?',
+ 'Mathilde: Bien sûr, le voici. Il est gratuit.'],[
+ C('Dans quelle ville est Kenji ?','À Strasbourg',['À Colmar','À Lyon']),
+ C('Combien de marches y a-t-il dans la tour ?','332',['232','322']),
+ C('Quel quartier Mathilde conseille-t-elle ?','La Petite France',['Le Vieux Port','Le Marais']),
+ C('Quelle est la spécialité de la région ?','La tarte flambée',['La quiche','La fondue']),
+ C('Combien de temps dure la visite en bateau ?','Une heure dix',['Une demi-heure','Deux heures'])]);
+
+_RD(10,4,'Le carnet de voyage de Marie','Mardi, nous sommes arrivées à Lisbonne. Ma sœur et moi, nous sommes montées dans le célèbre tramway jaune. Les pâtisseries que nous avons goûtées étaient délicieuses ! Le soir, nous sommes allées écouter du fado. Les photos que j’ai prises sont magnifiques. Mercredi, nous sommes parties pour Porto en train.',[
+ C('Avec qui Marie voyage-t-elle ?','Avec sa sœur',['Avec son mari','Avec une amie']),
+ C('Quand sont-elles arrivées à Lisbonne ?','Mardi',['Lundi','Mercredi']),
+ C('Qu’est-ce qu’elles ont pris ?','Le tramway jaune',['Le bus rouge','Un bateau']),
+ C('Qu’ont-elles fait le soir ?','Elles ont écouté du fado.',['Elles ont dansé.','Elles sont allées au cinéma.']),
+ C('Comment sont-elles parties à Porto ?','En train',['En avion','En bus'])]);
+_OR(10,4,'Retour de Grèce',{Bastien:'m',Céline:'f'},[
+ 'Bastien: Tu es rentrée quand ?',
+ 'Céline: Hier soir. On est arrivés à minuit, on était épuisés !',
+ 'Bastien: Et la Grèce, c’était comment ?',
+ 'Céline: Magnifique ! Les îles qu’on a visitées étaient superbes. Santorin, surtout.',
+ 'Bastien: Tu as fait de belles photos ?',
+ 'Céline: Oui, regarde celles que j’ai prises au coucher du soleil.',
+ 'Bastien: Waouh ! Et ces olives ?',
+ 'Céline: Je les ai achetées au marché d’Athènes. Elles sont pour toi !',
+ 'Bastien: Merci ! Et ta valise ?',
+ 'Céline: Elle est arrivée avec deux jours de retard ! La compagnie l’a envoyée à Rome par erreur.'],[
+ C('Quand Céline est-elle rentrée ?','Hier soir',['Ce matin','Il y a une semaine']),
+ C('Quelle île a-t-elle préférée ?','Santorin',['Mykonos','La Crète']),
+ C('Quand a-t-elle pris ses photos ?','En fin de journée',['Tôt le matin','À midi']),
+ C('Qu’a-t-elle rapporté pour Bastien ?','Des olives',['Du fromage','Une carte postale']),
+ C('Qu’est-il arrivé à sa valise ?','Elle est arrivée en retard.',['Elle a été volée.','Elle est cassée.'])]);
+
+_RD(10,5,'Un avis très déçu','Je suis vraiment déçue par l’hôtel Bellevue. La chambre n’était pas celle de la photo : pas de vue sur la mer ! Le wifi de la chambre ne marchait pas, et celui du restaurant non plus. Ça m’énerve, car c’était notre voyage d’anniversaire. Seul point positif : le personnel, celui de l’accueil surtout, était très gentil.',[
+ C('Comment est la cliente ?','Déçue',['Ravie','Surprise']),
+ C('Quel était le problème de la chambre ?','Elle n’avait pas de vue sur la mer.',['Elle était sale.','Elle était trop petite.']),
+ VF('Le wifi du restaurant marchait bien.','Faux','« Celui du restaurant non plus. »'),
+ C('Pour quelle occasion était ce voyage ?','Un anniversaire',['Un voyage de noces','Un voyage d’affaires']),
+ C('Quel est le point positif ?','Le personnel de l’accueil',['Le petit-déjeuner','La piscine'])]);
+_OR(10,5,'Encore un retard !',{Laure:'f',Victor:'m'},[
+ 'Laure: Encore un retard ! C’est la troisième fois ce mois-ci, ça m’énerve !',
+ 'Victor: Calme-toi. Quel vol est en retard ? Celui de Nice ?',
+ 'Laure: Non, celui de Madrid. Il part dans deux heures au lieu de trente minutes.',
+ 'Victor: C’est pénible, c’est vrai. On va prendre un café ?',
+ 'Laure: Lequel ? Celui près de la porte douze est toujours plein.',
+ 'Victor: Celui du premier étage, alors. Il est plus calme.',
+ 'Laure: Et j’en ai marre de ces valises trop lourdes !',
+ 'Victor: Donne-moi la tienne, je la porte.',
+ 'Laure: Merci… Pardon, je suis de mauvaise humeur.',
+ 'Victor: Ce n’est pas grave. Un bon croissant, et ça ira mieux !'],[
+ C('Pourquoi Laure est-elle énervée ?','Son vol a du retard.',['Elle a perdu sa valise.','Le café est fermé.']),
+ C('Quel vol est en retard ?','Celui de Madrid',['Celui de Nice','Celui de Rome']),
+ C('Dans combien de temps part l’avion maintenant ?','Dans deux heures',['Dans trente minutes','Dans une heure']),
+ C('Où vont-ils prendre un café ?','Au premier étage',['Près de la porte douze','Dans l’avion']),
+ C('Que fait Victor pour aider Laure ?','Il porte sa valise.',['Il appelle la compagnie.','Il achète un billet.'])]);
+}
+
+/* ===== Unité 11 ===== */
+{const C=_C,VF=_VF;
+_RD(11,1,'Mon parcours scolaire','J’ai grandi à Battambang. À l’école primaire, j’adorais les mathématiques. Au lycée, j’ai commencé le français avec une professeure passionnée. Après le bac, je suis entré à l’université de Phnom Penh pour étudier le tourisme. Pendant mes études, j’ai fait un stage dans un hôtel de Siem Reap. Aujourd’hui, je suis guide !',[
+ C('Où l’auteur a-t-il grandi ?','À Battambang',['À Phnom Penh','À Siem Reap']),
+ C('Quelle matière adorait-il à l’école primaire ?','Les mathématiques',['Le français','L’histoire']),
+ C('Quand a-t-il commencé le français ?','Au lycée',['À l’université','À l’école primaire']),
+ C('Où a-t-il fait un stage ?','Dans un hôtel de Siem Reap',['Dans une école','Dans une agence de Phnom Penh']),
+ C('Quel est son métier aujourd’hui ?','Guide',['Professeur','Réceptionniste'])]);
+_OR(11,1,'Rencontre avec le professeur',{'Mme Sok':'f','M. Lambert':'m'},[
+ 'Mme Sok: Bonjour monsieur Lambert. Comment va mon fils en classe ?',
+ 'M. Lambert: Bonjour madame. Dara est un élève sérieux. Il a de très bonnes notes en sciences.',
+ 'Mme Sok: Et en français ?',
+ 'M. Lambert: Il fait des progrès, mais il doit lire davantage. Sa moyenne est de onze sur vingt.',
+ 'Mme Sok: Qu’est-ce que vous nous conseillez ?',
+ 'M. Lambert: Lisez ensemble le soir, vingt minutes par jour. Et il peut aller à l’aide aux devoirs le mercredi.',
+ 'Mme Sok: Il veut devenir médecin. C’est possible ?',
+ 'M. Lambert: Bien sûr ! Avec ses résultats en sciences, il a toutes ses chances.'],[
+ C('Comment s’appelle le fils ?','Dara',['Lambert','Sophal']),
+ C('Dans quelle matière a-t-il de très bonnes notes ?','En sciences',['En français','En sport']),
+ C('Quelle est sa moyenne en français ?','11 sur 20',['14 sur 20','9 sur 20']),
+ C('Quand a lieu l’aide aux devoirs ?','Le mercredi',['Le samedi','Tous les soirs']),
+ C('Quel métier veut faire Dara ?','Médecin',['Professeur','Ingénieur'])]);
+
+_RD(11,2,'C’est elle qui m’a tout appris','C’est ma grand-mère qui m’a donné l’amour des plantes. C’est dans son jardin que j’ai planté mes premières graines. Ce sont ses conseils que je suis encore aujourd’hui. Et c’est grâce à elle que je suis devenue paysagiste. Ce que j’aime le plus dans mon métier, c’est voir les fleurs pousser.',[
+ C('Qui a donné à l’autrice l’amour des plantes ?','Sa grand-mère',['Sa mère','Son professeur']),
+ C('Où a-t-elle planté ses premières graines ?','Dans le jardin de sa grand-mère',['À l’école','Dans un parc']),
+ C('Quel est son métier ?','Paysagiste',['Fleuriste','Botaniste']),
+ C('Que suit-elle encore aujourd’hui ?','Les conseils de sa grand-mère',['Des cours de jardinage','Un livre de botanique']),
+ C('Qu’aime-t-elle le plus dans son métier ?','Regarder ses plantes grandir',['Vendre des plantes','Travailler seule'])]);
+_OR(11,2,'Qui a cassé le vase ?',{Sandrine:'f',Enzo:'m'},[
+ 'Sandrine: Qui a cassé le vase bleu ? C’est toi, Enzo ?',
+ 'Enzo: Non, ce n’est pas moi ! C’est le chat qui l’a fait tomber.',
+ 'Sandrine: Le chat ? Mais c’est toi qui jouais au ballon dans le salon !',
+ 'Enzo: Oui, mais c’est le chat qui a sauté sur la table.',
+ 'Sandrine: Hmm… Et ça s’est passé quand ?',
+ 'Enzo: Ce matin, pendant que tu étais au marché.',
+ 'Sandrine: Bon. Ce qui m’énerve, c’est que tu ne m’as rien dit.',
+ 'Enzo: Pardon, maman. C’est moi qui vais acheter un nouveau vase, avec mon argent de poche.',
+ 'Sandrine: D’accord. C’est une bonne idée.'],[
+ C('Qu’est-ce qui est cassé ?','Le vase bleu',['La télévision','Une assiette']),
+ C('Selon Enzo, qui a fait tomber le vase ?','Le chat',['Sa sœur','Sa mère']),
+ C('Que faisait Enzo dans le salon ?','Il jouait au ballon.',['Il regardait la télé.','Il faisait ses devoirs.']),
+ C('Où était Sandrine ce matin ?','Au marché',['Au travail','Chez une amie']),
+ C('Comment Enzo va-t-il réparer son erreur ?','Il va acheter un vase avec son argent de poche.',['Il va recoller le vase.','Il va donner le chat.'])]);
+
+_RD(11,3,'Offre d’emploi','La jardinerie « Le Jardin d’Éden », à Lyon, recrute un vendeur ou une vendeuse en CDI, à temps plein. Missions : conseiller les clients, arroser les plantes, ranger les rayons. Profil : vous aimez la nature et le contact avec les clients. Une première expérience est un plus. Salaire : 1 900 euros brut par mois. Envoyez votre CV et une lettre de motivation.',[
+ C('Quel type de magasin recrute ?','Une jardinerie',['Un supermarché','Un fleuriste']),
+ C('Quel est le contrat ?','Un CDI à temps plein',['Un CDD à temps partiel','Un stage']),
+ C('Quelle mission n’est pas dans l’annonce ?','Livrer les plantes',['Arroser les plantes','Conseiller les clients']),
+ VF('L’expérience est obligatoire.','Faux','Une première expérience est « un plus ».'),
+ C('Que faut-il envoyer ?','Un CV et une lettre de motivation',['Une photo','Un diplôme'])]);
+_OR(11,3,'L’entretien d’embauche',{'Mme Bernard':'f',Samir:'m'},[
+ 'Mme Bernard: Bonjour Samir. Parlez-moi de votre expérience.',
+ 'Samir: J’ai travaillé trois ans comme serveur dans un restaurant à Marseille.',
+ 'Mme Bernard: Pourquoi voulez-vous travailler dans notre hôtel ?',
+ 'Samir: J’aime le contact avec les clients, et je voudrais apprendre le métier de réceptionniste.',
+ 'Mme Bernard: Vous parlez des langues étrangères ?',
+ 'Samir: Oui, l’anglais et l’arabe. J’apprends aussi l’espagnol.',
+ 'Mme Bernard: Le poste est le week-end et parfois la nuit. C’est un problème ?',
+ 'Samir: Non, je suis disponible.',
+ 'Mme Bernard: Très bien. Nous vous répondrons avant vendredi.'],[
+ C('Quel était le métier de Samir ?','Serveur',['Cuisinier','Réceptionniste']),
+ C('Combien de temps a-t-il travaillé à Marseille ?','Trois ans',['Trois mois','Un an']),
+ C('Quel métier veut-il apprendre ?','Réceptionniste',['Cuisinier','Directeur']),
+ C('Quelle langue apprend-il en ce moment ?','L’espagnol',['L’anglais','L’arabe']),
+ C('Quand aura-t-il une réponse ?','Avant vendredi',['Demain','Dans un mois'])]);
+
+_RD(11,4,'Un message pour Paul','Paul, ta mère a appelé ce matin. Elle dit qu’elle arrive samedi en train, à 11 h. Elle demande si tu peux venir la chercher à la gare. Elle dit aussi qu’elle apporte ta confiture préférée ! Et ton chef a téléphoné : il veut savoir si tu as fini le rapport. Rappelle-le avant 18 h. Bisous, Emma',[
+ C('Qui a appelé ce matin ?','La mère de Paul',['La sœur de Paul','Un ami de Paul']),
+ C('Quand arrive-t-elle ?','Samedi à 11 h',['Dimanche à 11 h','Samedi à 18 h']),
+ C('Que demande-t-elle ?','Si Paul peut venir la chercher',['Si Paul peut lui prêter de l’argent','Si Paul a fini son rapport']),
+ C('Qu’est-ce qu’elle apporte ?','De la confiture',['Un gâteau','Des fleurs']),
+ C('Que veut savoir le chef ?','Si Paul a fini le rapport',['Si Paul est malade','Si Paul vient samedi'])]);
+_OR(11,4,'Qu’est-ce qu’elle dit ?',{Papi:'m',Clémence:'f'},[
+ 'Papi: C’est ta mère au téléphone ? Qu’est-ce qu’elle dit ?',
+ 'Clémence: Elle dit qu’elle va bien et qu’il fait beau à Montréal.',
+ 'Papi: Et elle rentre quand ?',
+ 'Clémence: Attends, je lui demande… Elle dit qu’elle rentre le quinze juillet.',
+ 'Papi: Demande-lui si elle a reçu ma lettre.',
+ 'Clémence: Elle répond que oui, et elle te remercie pour les photos.',
+ 'Papi: Et le bébé de ta cousine ?',
+ 'Clémence: Elle dit qu’il est né lundi ! C’est une fille, elle s’appelle Rose.',
+ 'Papi: Oh ! Dis-lui que je suis très heureux !'],[
+ C('Où est la mère de Clémence ?','À Montréal',['À Paris','À Québec']),
+ C('Quand rentre-t-elle ?','Le 15 juillet',['Le 5 juillet','Le 15 juin']),
+ C('Qu’est-ce que Papi lui a envoyé ?','Une lettre avec des photos',['Un colis','Des fleurs']),
+ C('Quand le bébé est-il né ?','Lundi',['Mardi','Hier']),
+ C('Comment s’appelle le bébé ?','Rose',['Rosa','Lise'])]);
+
+_RD(11,5,'Mon projet de pépinière','Depuis deux ans, je pense à un projet : ouvrir une pépinière à Kampot. J’y réfléchis tous les jours ! Je m’intéresse surtout aux plantes médicinales et au poivre. Pour réussir, je participe à des formations en gestion et j’y apprends beaucoup. Je crois à mon projet : l’année prochaine, je demanderai un prêt à la banque.',[
+ C('Quel est le projet ?','Créer un commerce de plantes',['Ouvrir un restaurant','Acheter une maison']),
+ C('Où ?','À Kampot',['À Kep','À Phnom Penh']),
+ C('À quoi s’intéresse-t-il surtout ?','Aux plantes qui soignent et aux épices',['Aux fleurs et aux fruits','Aux arbres et aux légumes']),
+ C('À quoi participe-t-il ?','À des cours pour bien gérer une entreprise',['À des concours de jardinage','À des voyages']),
+ C('Que fera-t-il l’année prochaine ?','Il demandera un prêt à la banque.',['Il ouvrira la pépinière.','Il arrêtera son projet.'])]);
+_OR(11,5,'Et après le diplôme ?',{Lina:'f',Yanis:'m'},[
+ 'Lina: Alors, Yanis, tu as réfléchi à l’après-diplôme ?',
+ 'Yanis: Oui, j’y pense beaucoup. Je voudrais partir travailler au Québec.',
+ 'Lina: Super ! Tu t’y intéresses depuis longtemps ?',
+ 'Yanis: Depuis mon voyage là-bas, il y a deux ans. J’ai déjà envoyé trois candidatures.',
+ 'Lina: Tu crois que tu vas réussir ?',
+ 'Yanis: J’y crois, oui ! Et toi, tes projets ?',
+ 'Lina: Moi, je reste en France. Je vais ouvrir un salon de thé avec ma sœur.',
+ 'Yanis: Génial ! Vous y servirez des pâtisseries ?',
+ 'Lina: Oui, ma sœur est pâtissière. On ouvre en septembre !'],[
+ C('Où Yanis voudrait-il travailler ?','Au Québec',['En Belgique','En Suisse']),
+ C('Depuis quand s’intéresse-t-il à ce pays ?','Depuis un voyage il y a deux ans',['Depuis toujours','Depuis le mois dernier']),
+ C('Combien de candidatures a-t-il envoyées ?','Trois',['Deux','Dix']),
+ C('Que va ouvrir Lina ?','Un salon de thé',['Une boulangerie','Une librairie']),
+ C('Quand ouvre-t-elle ?','En septembre',['En décembre','En juin'])]);
+}
+/* ===== Unité 12 ===== */
+{const C=_C,VF=_VF;
+_RD(12,1,'Le parc national de Kirirom','À deux heures de Phnom Penh, le parc national de Kirirom est un endroit magnifique. On y trouve une forêt de pins, des cascades et beaucoup d’oiseaux. Le parc est protégé : il est interdit de couper les arbres et de faire du feu. Les visiteurs peuvent faire des randonnées ou dormir en bungalow. Meilleure saison : de novembre à février.',[
+ C('À quelle distance de Phnom Penh est le parc ?','À deux heures',['À deux jours','À vingt minutes']),
+ C('Quels arbres y a-t-il ?','Des pins',['Des palmiers','Des manguiers']),
+ C('Qu’est-ce qui est interdit ?','Couper les arbres et faire du feu',['Faire des randonnées','Prendre des photos']),
+ C('Où peut-on dormir ?','En bungalow',['Dans un hôtel de luxe','Seulement sous la tente']),
+ C('Quelle est la meilleure saison ?','De novembre à février',['De juin à août','D’avril à mai'])]);
+_OR(12,1,'On nettoie la plage',{Manon:'f',Alex:'m'},[
+ 'Manon: Merci d’être venu, Alex ! Aujourd’hui, on nettoie la plage.',
+ 'Alex: Avec plaisir ! Qu’est-ce que je dois faire ?',
+ 'Manon: Prends ces gants et ce sac. Les plastiques dans le sac jaune, le verre dans le sac vert.',
+ 'Alex: Il y a beaucoup de déchets ?',
+ 'Manon: Oui, surtout après les tempêtes. La semaine dernière, on a ramassé deux cents kilos !',
+ 'Alex: Incroyable ! Et qu’est-ce qu’on trouve le plus ?',
+ 'Manon: Des bouteilles en plastique et des mégots de cigarettes.',
+ 'Alex: C’est triste pour les animaux.',
+ 'Manon: Oui, les tortues mangent les sacs plastiques. On finit à midi, et après, pique-nique zéro déchet !'],[
+ C('Qu’est-ce qu’ils font aujourd’hui ?','Ils nettoient la plage.',['Ils plantent des arbres.','Ils observent les oiseaux.']),
+ C('Dans quel sac met-on le verre ?','Le sac vert',['Le sac jaune','Le sac bleu']),
+ C('Combien de déchets ont-ils ramassés la semaine dernière ?','Deux cents kilos',['Deux kilos','Vingt kilos']),
+ C('Qu’est-ce qu’on trouve le plus ?','Du plastique et des restes de cigarettes',['Des canettes','Des vêtements']),
+ C('Quel animal mange les sacs plastiques ?','Les tortues',['Les mouettes','Les crabes'])]);
+
+_RD(12,2,'Votre orchidée : mode d’emploi','Vous avez reçu une orchidée ? Bravo ! Placez-la près d’une fenêtre, mais ne la mettez pas au soleil direct. Arrosez-la une fois par semaine : trempez le pot dans l’eau dix minutes. Ne lui donnez pas trop d’engrais. Quand les fleurs tombent, ne la jetez pas ! Gardez-la : elle refleurira l’année prochaine.',[
+ C('Où faut-il placer l’orchidée ?','Près d’une fenêtre, sans soleil direct',['En plein soleil','Dans une pièce sombre']),
+ C('Combien de fois faut-il l’arroser ?','Une fois par semaine',['Tous les jours','Une fois par mois']),
+ C('Comment l’arroser ?','En trempant le pot dans l’eau',['Avec un vaporisateur','Avec un verre d’eau chaque jour']),
+ C('Que faut-il faire avec l’engrais ?','Ne pas en donner trop',['En donner beaucoup','Ne jamais en donner']),
+ C('Que faire quand les fleurs tombent ?','Garder la plante',['La jeter','La couper'])]);
+_OR(12,2,'Garde mes plantes !',{Clara:'f',Marius:'m'},[
+ 'Clara: Merci de garder mes plantes, Marius ! Voici les clés.',
+ 'Marius: Pas de problème. Dis-moi ce que je dois faire.',
+ 'Clara: Le cactus, ne l’arrose pas, il n’a besoin de rien.',
+ 'Marius: D’accord. Et la grande plante verte ?',
+ 'Clara: Arrose-la le lundi et le jeudi. Donne-lui un litre d’eau.',
+ 'Marius: Et les tomates sur le balcon ?',
+ 'Clara: Elles, arrose-les tous les soirs, il fait très chaud. Et mange-les si elles sont rouges !',
+ 'Marius: Avec plaisir ! Je t’envoie des photos ?',
+ 'Clara: Oui, envoie-m’en une par semaine, ça me rassurera !',
+ 'Marius: Promis. Bon voyage !'],[
+ C('Que doit faire Marius avec le cactus ?','Ne pas l’arroser',['L’arroser tous les jours','Le mettre au soleil']),
+ C('Quand faut-il arroser la grande plante verte ?','Le lundi et le jeudi',['Tous les soirs','Le dimanche']),
+ C('Combien d’eau faut-il lui donner ?','Un litre',['Un verre','Deux litres']),
+ C('Que peut faire Marius avec les tomates rouges ?','Les manger',['Les vendre','Les envoyer à Clara']),
+ C('Que demande Clara ?','Des nouvelles chaque semaine',['Des nouvelles chaque jour','Aucune nouvelle'])]);
+
+_RD(12,3,'L’éléphant d’Asie','L’éléphant d’Asie vit dans les forêts du Cambodge ou de l’Inde. Il est plus petit que l’éléphant d’Afrique et ses oreilles sont plus petites. Il mange jusqu’à 150 kilos de plantes par jour ! L’espèce est en danger : il reste moins de 50 000 éléphants d’Asie dans le monde. Des associations les protègent.',[
+ C('Où vit l’éléphant d’Asie ?','Dans les forêts d’Asie',['Dans la savane africaine','Dans le désert']),
+ C('Comment sont ses oreilles ?','Plus petites que celles de l’éléphant d’Afrique',['Plus grandes que celles de l’éléphant d’Afrique','Aussi grandes que celles de l’éléphant d’Afrique']),
+ C('Combien mange-t-il par jour ?','Jusqu’à 150 kilos de plantes',['15 kilos de viande','Jusqu’à 50 kilos de fruits']),
+ C('Combien en reste-t-il dans le monde ?','Moins de 50 000',['Plus de 500 000','Moins de 5 000']),
+ C('Qui les protège ?','Des associations',['Les touristes','Personne'])]);
+_OR(12,3,'Adopter un chien',{Simon:'m',Agathe:'f'},[
+ 'Simon: Bonjour, je voudrais adopter un chien.',
+ 'Agathe: Très bien ! Vous habitez dans une maison ou un appartement ?',
+ 'Simon: Dans une maison avec un petit jardin.',
+ 'Agathe: Parfait. Nous avons Filou, un chien de trois ans. Il est très gentil avec les enfants.',
+ 'Simon: Il est grand ?',
+ 'Agathe: Moyen, environ quinze kilos. Il a besoin de deux promenades par jour.',
+ 'Simon: Ça me va, j’adore marcher. Il s’entend bien avec les chats ?',
+ 'Agathe: Hmm, pas vraiment… Vous avez un chat ?',
+ 'Simon: Non, mais mes voisins en ont trois !',
+ 'Agathe: Ce n’est pas grave, gardez-le en laisse. Vous voulez le rencontrer ?'],[
+ C('Que veut adopter Simon ?','Un chien',['Un chat','Un lapin']),
+ C('Où habite Simon ?','Dans une maison avec un petit jardin',['Dans un appartement','Dans une ferme']),
+ C('Quel âge a Filou ?','Trois ans',['Trois mois','Treize ans']),
+ C('Combien de promenades par jour lui faut-il ?','Deux',['Une','Trois']),
+ C('Quel est le problème de Filou ?','Il ne s’entend pas bien avec les chats.',['Il n’aime pas les enfants.','Il mange trop.'])]);
+
+_RD(12,4,'Pourquoi j’ai un potager','J’ai créé un potager pour manger des légumes sains. Je plante des fleurs à côté pour attirer les abeilles. J’arrose le soir pour ne pas gaspiller l’eau. J’ai installé un composteur pour que mes déchets deviennent de l’engrais. Et j’invite mes voisins pour que leurs enfants découvrent la nature. Quel bonheur !',[
+ C('Pourquoi a-t-il créé un potager ?','Pour mieux manger',['Pour vendre des légumes','Pour faire du sport']),
+ C('Pourquoi plante-t-il des fleurs ?','Pour attirer les abeilles',['Pour les offrir','Pour décorer la maison']),
+ C('Pourquoi arrose-t-il le soir ?','Pour économiser l’eau',['Parce qu’il travaille le matin','Pour que les plantes dorment bien']),
+ C('À quoi sert le composteur ?','À transformer les déchets en engrais',['À garder l’eau de pluie','À ranger les outils']),
+ C('Pourquoi invite-t-il ses voisins ?','Pour faire connaître la nature aux enfants',['Pour qu’ils l’aident à arroser','Pour vendre ses légumes'])]);
+_OR(12,4,'Mille arbres',{Élodie:'f','M. Fabre':'m'},[
+ 'Élodie: Monsieur Fabre, votre association organise une course dimanche. Pourquoi ?',
+ 'M. Fabre: Pour récolter de l’argent. Nous voulons planter mille arbres dans la région.',
+ 'Élodie: Mille arbres ! Pour quelle raison ?',
+ 'M. Fabre: Pour que les oiseaux retrouvent leur maison, et pour lutter contre la chaleur en ville.',
+ 'Élodie: Comment participer ?',
+ 'M. Fabre: Il faut s’inscrire sur notre site. L’inscription coûte dix euros.',
+ 'Élodie: Les enfants peuvent courir ?',
+ 'M. Fabre: Oui ! Il y a une course de deux kilomètres pour eux, pour qu’ils s’amusent aussi.',
+ 'Élodie: Merci et bonne chance !'],[
+ C('Qu’organise l’association dimanche ?','Une course',['Un concert','Un marché']),
+ C('Combien d’arbres veulent-ils planter ?','Mille',['Cent','Dix mille']),
+ C('Pourquoi planter ces arbres ?','Pour les oiseaux et contre la chaleur',['Pour vendre du bois','Pour faire un parc d’attractions']),
+ C('Combien coûte l’inscription ?','Dix euros',['Deux euros','Mille euros']),
+ C('Quelle distance courent les enfants ?','Deux kilomètres',['Dix kilomètres','Cinq cents mètres'])]);
+
+_RD(12,5,'Le poivre de Kampot','Le poivre de Kampot est cultivé au Cambodge depuis le XIIIe siècle. Il est récolté à la main, de février à mai. Les grains sont ensuite séchés au soleil. Ce poivre est apprécié par les grands chefs du monde entier. En 2010, il a été reconnu comme produit d’origine protégée. Aujourd’hui, il est vendu dans plus de trente pays.',[
+ C('Depuis quand cultive-t-on le poivre de Kampot ?','Depuis plus de 700 ans',['Depuis une quinzaine d’années','Depuis environ 200 ans']),
+ C('Comment est-il récolté ?','Sans machines',['Avec de grosses machines','Par des robots']),
+ C('Comment les grains sont-ils séchés ?','Au soleil',['Dans un four','À l’ombre']),
+ C('Que s’est-il passé en 2010 ?','Il a été reconnu comme produit protégé.',['Il a été exporté pour la première fois.','Il a gagné un concours.']),
+ C('Dans combien de pays est-il vendu ?','Plus de trente',['Plus de trois cents','Trois'])]);
+_OR(12,5,'Le tisserand de soie',{Justine:'f',Sophal:'m'},[
+ 'Justine: Bonjour ! Qu’est-ce que vous fabriquez ?',
+ 'Sophal: Des écharpes en soie. Elles sont tissées à la main, ici, dans notre atelier.',
+ 'Justine: C’est long ?',
+ 'Sophal: Oui, une écharpe est faite en trois jours. La soie est produite par nos propres vers à soie.',
+ 'Justine: Et les couleurs ?',
+ 'Sophal: Elles sont obtenues avec des plantes : le jaune avec le curcuma, le rouge avec du bois.',
+ 'Justine: C’est magnifique ! Qui vous a appris ce métier ?',
+ 'Sophal: Ma mère. Ce savoir-faire est transmis dans ma famille depuis quatre générations.',
+ 'Justine: Je vais en acheter une pour ma mère !'],[
+ C('Que fabrique Sophal ?','Des écharpes en soie',['Des chapeaux','Des paniers']),
+ C('Combien de temps faut-il pour une écharpe ?','Trois jours',['Trois heures','Trois semaines']),
+ C('Avec quoi obtient-on le jaune ?','Avec le curcuma',['Avec du bois','Avec des fleurs']),
+ C('Qui a appris le métier à Sophal ?','Sa mère',['Son père','Un professeur']),
+ C('Depuis combien de générations ce savoir-faire existe-t-il dans sa famille ?','Quatre',['Deux','Dix'])]);
+}
+
 /* ============ JARDIN v3 : TERRAINS, PLANTES, DÉCOR, VISITEURS ============ */
 const ZONES=[
  {id:'massif',n:'Les massifs de fleurs',km:'សួនផ្កា',start:6,max:21,lvl:0,unlock:0,exp:[80,160,260,400,550],d:'Les fleurs de tous les jours.',kd:'ផ្កាធម្មតា'},
@@ -2606,7 +4028,12 @@ function day(){if(!S.day||S.day.d!==today())S.day=newDay();return S.day}
 let tts=null;(async()=>{try{if(window.claude&&window.claude.use)tts=await window.claude.use('tts')}catch(e){}})();
 const clean=t=>String(t).replace(/\([^)]*\)/g,'').replace(/[«»]/g,'').replace(/[{}]/g,'').replace(/___/g,'…').replace(/\*/g,'').replace(/[\u{1F300}-\u{1FAFF}☀-➿]/gu,'').trim();
 function webSpeak(t,slow){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';try{const v=bestVoice();if(v){u.voice=v;u.lang=v.lang}}catch(e){}u.pitch=1;u.rate=slow?.55:(S.slow?.78:.95);s.speak(u)}catch(e){}}
-function speak(t,slow){t=clean(t);if(!t)return;if(tts){tts.speak(t,{language:'fr',rate:slow?.6:(S.slow?.78:.95)}).catch(()=>webSpeak(t,slow))}else webSpeak(t,slow)}
+function speak(t,slow){t=clean(t);if(!t)return;if(tts){tts.speak(t,{language:'fr',rate:slow?.7:(S.slow?.8:.95)}).catch(e=>{if(!e||e.code!=='not_granted')webSpeak(t,slow)})}else webSpeak(t,slow)}
+const FV=/amélie|amelie|audrey|aurélie|aurelie|marie|julie|denise|vivienne|eloise|hortense|céline|celine|virginie|chantal|sylvie|léa|lea|female|femme/i,MV=/thomas|henri|nicolas|daniel|paul|antoine|claude|guillaume|remy|rémy|jean|yves|olivier|mathieu|male\b|homme/i;
+let dlgVoices=null;function pickDlgVoices(){const L=frVoices().sort((a,b)=>voiceScore(b)-voiceScore(a));const f=L.find(v=>FV.test(v.name))||null,m=L.find(v=>MV.test(v.name))||null;return {f:f||L[0]||null,m:m||(L.find(v=>v!==f)||L[0]||null),same:!f||!m}}
+function speakDlg(d,slow){if(!d)return;const lines=d.l.map(([w,t])=>[d.p[w]||'f',clean(t)]);
+ if(tts){tts.speak(lines.map(([g,t])=>({text:t,voice:g==='m'?'rounded':'airy',language:'fr'})),{rate:slow?.7:(S.slow?.8:.95),language:'fr'}).catch(e=>{if(!e||e.code!=='not_granted')webDlg(lines,slow)});return}webDlg(lines,slow)}
+function webDlg(lines,slow){try{const s=speechSynthesis;s.cancel();const V=pickDlgVoices();lines.forEach(([g,t])=>{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';const v=g==='m'?V.m:V.f;try{if(v){u.voice=v;u.lang=v.lang}}catch(e){}u.pitch=V.same?(g==='m'?.92:1.06):1;u.rate=slow?.6:(S.slow?.78:.95);s.speak(u)})}catch(e){}}
 let ac=null;
 function fx(kind){if(!S.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const seq={ok:[[880,.08],[1320,.14]],ko:[[220,.18],[180,.2]],win:[[660,.1],[880,.1],[1100,.1],[1320,.25]],cash:[[1500,.05],[2000,.05],[2600,.18]],tap:[[600,.04]],grow:[[523,.08],[659,.08],[784,.16]],water:[[1300,.04],[1000,.05],[760,.08]],bloom:[[523,.1],[659,.1],[784,.1],[1047,.32]]}[kind];let t=ac.currentTime;seq.forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=kind==='ko'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.85})}catch(e){}}
 
@@ -2774,6 +4201,7 @@ function carnet(){const n=CARNET.filter(p=>S.lore.pages[p.id]).length;let h=`<bu
   CARNET.filter(p=>p.ch===l.ch).forEach((p,i)=>{h+=S.lore.pages[p.id]?`<div class="card">${pageBody(p)}</div>`:`<div class="card lockp"><b>🔒 ${l.ch<=S.lore.ch?esc(p.t):'Page cachée'}</b><small>${l.ch<=S.lore.ch&&p.hint?esc(p.hint):'Continue ton voyage pour la découvrir.'}</small></div>`})});
  return h}
 
+const docBtns=(ui,li)=>{const d=typeof DOCS!=='undefined'&&DOCS[ui]&&DOCS[ui][li];if(!d)return '';const b=(m,act,lab)=>{if(!d[m])return '';const s=S.stars[ui+'.'+m+li]||0;return `<button class="dbtn ${s?'done':''}" data-act="${act}" data-u="${ui}" data-l="${li}">${lab}<small>${'★'.repeat(s)+'☆'.repeat(3-s)}</small></button>`};return `<div class="docs">${b('r','read','📖 Lire')}${b('o','oral','🎧 Écouter')}</div>`};
 /* ============ RENDU v3 ============ */
 let tab='home',shopTab='graines',lessonOn=false;
 function top(){const st=S.last===today()||S.last===yest()?S.streak:0;$('#top').innerHTML=`<span class="chip money">${coinSVG}${S.coins}</span><span class="chip drop"><i class="dropi"></i>${S.water}</span><span class="chip fire">🔥 ${st}</span><span class="chip lv">Niv. ${level()+1}</span>`}
@@ -2789,7 +4217,7 @@ function home(){const pend=pending(),pw=pendingWater(),rd=allPlants().filter(([,
    if(!firstLock){h+=`<div class="lock mini">${sb.u.map(u=>`<span><svg viewBox="-30 -34 60 80">${flower(UNITS[u].fl,0,-6,.9,30)}</svg>${esc(UNITS[u].t)}</span>`).join('')}</div>`;return}firstLock=false;
    h+=`<div class="lock sub">${sb.u.map(u=>`<div class="lu"><svg viewBox="-30 -34 60 80">${flower(UNITS[u].fl,0,-6,.9,30)}</svg><span>${UNITS[u].s} · <b>${esc(UNITS[u].t)}</b></span></div>`).join('')}<p>${sb.open?`🔒 S’ouvre le ${fmtDay(sb.open)}. Tu peux l’ouvrir avant avec un très beau jardin :`:`🔒 Pour ouvrir ${sb.id}, ton jardin doit être encore plus beau :`}${K(`ដើម្បីបើក ${sb.id} សួនច្បាររបស់អ្នកត្រូវតែស្អាតជាងនេះ`)}</p><div class="bar"><i style="width:${Math.min(100,g/sb.need*100)}%"></i></div><small>✿ ${g}/${sb.need} points de beauté${prev?'':` · ouvre d’abord ${SUBS[si-1].id}`}</small>${ok?`<button class="btn gold" data-act="opensub" data-s="${sb.id}">Ouvrir ${sb.id} !${K('បើក')}</button>`:`<button class="btn ghost small" data-act="tab" data-tab="garden">Embellir mon jardin${K('តុបតែងសួនច្បារ')}</button>`}</div>`;return}
   sb.u.forEach(ui=>{const u=UNITS[ui];const done=u.L.filter((_,li)=>S.stars[ui+'.'+li]).length;h+=`<div class="unit" style="background:linear-gradient(135deg,${u.col},color-mix(in srgb,${u.col} 70%,#3a1530))"><svg class="deco" viewBox="-30 -34 60 80">${flower(u.fl,0,-6,1.1,30)}</svg><p>${u.s} · ${u.lv}</p><h2>${u.t}</h2><div class="prog"><div class="bar"><i style="width:${done/u.L.length*100}%"></i></div>${done}/${u.L.length}</div></div>`;
-  h+='<div class="path">';u.L.forEach((l,li)=>{const st=S.stars[ui+'.'+li]||0,off=[0,60,80,40,-40,-80,-50][li%7];h+=`<div class="node ${st?'done':''}" style="transform:translateX(${off}px)"><button data-act="start" data-u="${ui}" data-l="${li}" aria-label="${esc(l.t)}">${st?flowerIcon(u.fl):bud}</button><div class="lbl">${l.t}</div><div class="k">${l.k}</div><div class="stars">${starsHTML(st)}</div></div>`});
+  h+='<div class="path">';u.L.forEach((l,li)=>{const st=S.stars[ui+'.'+li]||0,off=[0,60,80,40,-40,-80,-50][li%7];h+=`<div class="node ${st?'done':''}" style="transform:translateX(${off}px)"><button data-act="start" data-u="${ui}" data-l="${li}" aria-label="${esc(l.t)}">${st?flowerIcon(u.fl):bud}</button><div class="lbl">${l.t}</div><div class="k">${l.k}</div><div class="stars">${starsHTML(st)}</div>${docBtns(ui,li)}</div>`});
   const bs=S.stars[ui+'.b']||0;h+=`<div class="node boss ${bs?'done':''}"><button data-act="boss" data-u="${ui}" aria-label="Grand défi">${bs?`<svg viewBox="-30 -34 60 80">${flower(u.fl,-9,-2,.8,30)}${flower(u.fl,9,-2,.8,30)}${flower(u.fl,0,-10,.9,36)}</svg>`:'<span style="font-size:40px">👑</span>'}</button><div class="lbl">L’essentiel · Grand défi${K('ការប្រកួតធំ')}</div><div class="k">15 questions · gains ×2 · graine rare</div><div class="stars">${starsHTML(bs)}</div></div></div>`})});
  return h}
 const expIdx=z=>Math.round((S.zones[z].cap-ZN(z).start)/3);
@@ -2851,16 +4279,18 @@ function me(){const tot=UNITS.reduce((a,u)=>a+u.L.length,0),done=Object.keys(S.s
 /* ============ LEÇON ============ */
 let R=null,lastInp=null;
 function itemsOf(ui,li){return UNITS[ui].L[li].I.map((it,ii)=>({...it,key:ui+'.'+li+'.'+ii}))}
-function byKey(k){const [u,l,i]=k.split('.').map(Number);const L=UNITS[u]&&UNITS[u].L[l];return L&&L.I[i]?{...L.I[i],key:k}:null}
+const docItem=(u,l,m,i)=>{const d=DOCS[u]&&DOCS[u][l]&&DOCS[u][l][m];if(!d||!d.q[i])return null;return {...d.q[i],key:u+'.'+m+l+'.'+i,doc:m,...(m==='r'?{ctx:d.txt}:{dlg:d})}};
+function byKey(k){const p=k.split('.');if(/^[ro]\d+$/.test(p[1]||''))return docItem(+p[0],+p[1].slice(1),p[1][0],+p[2]);const [u,l,i]=k.split('.').map(Number);const L=UNITS[u]&&UNITS[u].L[l];return L&&L.I[i]?{...L.I[i],key:k}:null}
 const kindOf=it=>it.ctx?'r':it.t;
 function pick(pool,n){const by={};shuf(pool).forEach(it=>{(by[kindOf(it)]=by[kindOf(it)]||[]).push(it)});const out=[];['x','w','d','e','s','r'].forEach(k=>{if(by[k]&&by[k].length&&out.length<n)out.push(by[k].shift())});const rest=shuf(Object.values(by).flat());while(out.length<n&&rest.length)out.push(rest.shift());return shuf(out)}
 function open(mode,ui,li){let pool,n=12,title,rule='';
  if(mode==='lesson'){pool=itemsOf(ui,li);title=UNITS[ui].L[li].t;rule=UNITS[ui].L[li].r}
+ if(mode==='read'||mode==='oral'){const m=mode==='read'?'r':'o',d=DOCS[ui][li][m];pool=d.q.map((_,i)=>docItem(ui,li,m,i));n=pool.length;title=(m==='r'?'Lire · ':'Écouter · ')+d.t}
  if(mode==='boss'){pool=UNITS[ui].L.flatMap((_,l)=>itemsOf(ui,l));n=15;title='L’essentiel · '+UNITS[ui].t}
  if(mode==='review'){pool=Object.keys(S.errors).map(byKey).filter(Boolean);title='Révision'}
  if(mode==='mix'){pool=UNITS.flatMap((u,u2)=>isOpen(u2)?u.L.flatMap((_,l)=>itemsOf(u2,l)):[]);title='Mélange surprise'}
  if(mode==='mixw'){pool=UNITS.flatMap((u,u2)=>isOpen(u2)?u.L.flatMap((_,l)=>itemsOf(u2,l)):[]).filter(it=>it.t==='d'||it.t==='w');n=8;title='Je m’entraîne à écrire'}
- const q=mode==='review'?shuf(pool).slice(0,10):mode==='mixw'?shuf(pool).slice(0,n):pick(pool,n);
+ const q=(mode==='read'||mode==='oral')?pool:mode==='review'?shuf(pool).slice(0,10):mode==='mixw'?shuf(pool).slice(0,n):pick(pool,n);
  R={mode,ui,li,title,q,i:0,n:q.length,first:0,combo:0,coins:0,water:0,missed:new Set(),requeued:new Set()};lessonOn=true;
  const box=document.createElement('div');box.className='lesson';box.id='lesson';document.body.append(box);try{box.style.backgroundImage=lessonBg(lessonUnit())}catch(e){}$('#nav').classList.add('hide');
  if(rule){box.innerHTML=`<div class="lhead"><button class="x" data-act="quit" aria-label="Quitter">×</button><div style="flex:1;font-weight:900">Le petit rappel${K('រំលឹកមេរៀនខ្លី')}</div></div><div class="ex"><div class="rule">${rule}</div></div><div class="foot"><div><button class="btn" data-act="go">C’est parti !${K('ចាប់ផ្ដើម!')}</button></div></div>`}else if(R.mode!=='lesson')programme();else show()}
@@ -2871,11 +4301,12 @@ const eTok=it=>it.txt.split(' ');
 const eFix=it=>eTok(it).map(t=>/\*.+\*/.test(t)?t.replace(/\*.+\*/,it.fix):t).join(' ');
 const rdS=t=>String(t).split('\n').map(l=>l.trim()).filter(Boolean).map(l=>/[.!?…:;»]$/.test(l)?l:l+'.').join(' ').replace(/\s*\(([^)]*)\)\s*/g,', $1, ').replace(/,\s*([.!?:;])/g,'$1').replace(/\s+,/g,',').replace(/\b1 ?h\b/g,'1 heure').replace(/\b(\d{1,2}) ?h ?(\d{2})\b/g,'$1 heures $2').replace(/\b(\d{1,2}) ?h\b/g,'$1 heures').replace(/\b(\d+) ?km\b/g,'$1 kilomètres').replace(/\s{2,}/g,' ').trim();
 const rdHtml=t=>`<div class="ctx">${String(t).split('\n').map(l=>sents(l).map(x=>`<span class="sent" data-act="say" data-s="${esc(rdS(x))}">${esc(x)}</span>`).join(' ')).join('\n')}</div><div class="rdbar"><button class="say" data-act="say" data-s="${esc(rdS(t))}" aria-label="Écouter le texte">${spk}</button><span>Écoute le texte pour vérifier ta lecture. Tu peux aussi toucher une phrase.${K('ស្ដាប់អត្ថបទ ដើម្បីពិនិត្យការអានរបស់អ្នក។ អ្នកក៏អាចចុចលើប្រយោគមួយបានដែរ។')}</span><button class="slowbtn" data-act="sayslow" data-s="${esc(rdS(t))}">🐢 Plus lentement${K('យឺតៗ')}</button></div>`;
+const dlgHtml=d=>`<div class="dlgbox"><button class="say big" data-act="dlg" aria-label="Écouter le dialogue">${spk}</button><div class="dlgwho">${Object.keys(d.p).map(n=>`<span class="who ${d.p[n]}">${esc(n)}</span>`).join('')}</div><div style="height:8px"></div><button class="slowbtn" data-act="dlgslow">🐢 Plus lentement${K('យឺតៗ')}</button></div>`;
 function sayOf(it){if(it.s)return it.s;if(it.say)return it.say;if(it.t==='g')return it.q.split('→').pop().replace('___',it.a);if(it.t==='t')return it.a[0];if(it.t==='p'||it.t==='s')return '';if(it.t==='x'||it.t==='w')return fillTxt(it.txt).replace(/\([^)]*\)/g,'');if(it.t==='e')return eFix(it);return it.a}
 const ACC=`<div class="accents">${'é è ê à â ç ù û ô î ï œ ’'.split(' ').map(a=>`<button data-act="acc" data-a="${a}">${a}</button>`).join('')}</div>`;
 function show(){const it=R.q[R.i],box=$('#lesson');lastInp=null;
- const KK={c:it.ctx?'អាន ហើយឆ្លើយ':'ជ្រើសរើសចម្លើយត្រឹមត្រូវ',g:'ជ្រើសពាក្យដើម្បីបំពេញប្រយោគ',o:'រៀបពាក្យតាមលំដាប់ត្រឹមត្រូវ',p:'ផ្គូផ្គងពាក្យជាគូៗ',l:'ស្ដាប់ ហើយជ្រើសរើស',t:'សរសេរចម្លើយ',x:'បំពេញចន្លោះ៖ ចុចលើលេខ រួចចុចលើពាក្យ',w:'បំពេញចន្លោះ៖ សរសេរពាក្យ',d:'ស្ដាប់ ហើយសរសេរប្រយោគ',e:'ចុចលើពាក្យដែលខុស',s:'ចុចលើពាក្យ រួចចុចលើប្រអប់ត្រឹមត្រូវ'};const kinds={c:it.say?(it.delf?'Comme au DELF A2 : écoute':'Écoute et réponds'):it.sit?'Que dis-tu ?':it.delf?'Comme au DELF A2 : lis':it.ctx?'Lis et réponds':'Choisis la bonne réponse',g:'Complète la phrase',o:it.sep?'Remets le dialogue dans l’ordre':'Remets les mots dans l’ordre',p:it.q,l:'Écoute et choisis',t:'Écris la réponse',x:'Texte à trous : touche les mots',w:'Texte à trous : écris les mots',d:'Dictée : écoute et écris',e:'Trouve l’erreur',s:it.q};let b='',check=false;
- if(it.t==='c'||it.t==='g'){const q=it.t==='g'?esc(it.q).replace('___','<span class="gap">&nbsp;?&nbsp;</span>'):esc(it.q);b=`${it.say?`<p class="prompt"><button class="say" data-act="say" data-s="${esc(it.say)}" aria-label="Écouter">${spk}</button>${it.delf?'Écoute le document (deux fois si tu veux).':'Écoute bien.'}</p><button class="slowbtn" data-act="sayslow" data-s="${esc(it.say)}">🐢 Plus lentement${K('យឺតៗ')}</button>`:''}${it.ctx?(it.delf?`<div class="ctx">${esc(it.ctx)}</div>`:rdHtml(it.ctx)):''}<p class="prompt">${q}</p><div class="opts">${shuf([it.a,...it.o]).map(o=>`<button class="opt" data-act="pick" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;if(it.say)setTimeout(()=>speak(it.say),350)}
+ const KK={c:it.ctx?'អាន ហើយឆ្លើយ':'ជ្រើសរើសចម្លើយត្រឹមត្រូវ',g:'ជ្រើសពាក្យដើម្បីបំពេញប្រយោគ',o:'រៀបពាក្យតាមលំដាប់ត្រឹមត្រូវ',p:'ផ្គូផ្គងពាក្យជាគូៗ',l:'ស្ដាប់ ហើយជ្រើសរើស',t:'សរសេរចម្លើយ',x:'បំពេញចន្លោះ៖ ចុចលើលេខ រួចចុចលើពាក្យ',w:'បំពេញចន្លោះ៖ សរសេរពាក្យ',d:'ស្ដាប់ ហើយសរសេរប្រយោគ',e:'ចុចលើពាក្យដែលខុស',s:'ចុចលើពាក្យ រួចចុចលើប្រអប់ត្រឹមត្រូវ'};const kinds={c:it.dlg?'Compréhension orale':it.doc==='r'?'Compréhension écrite':it.say?(it.delf?'Comme au DELF A2 : écoute':'Écoute et réponds'):it.sit?'Que dis-tu ?':it.delf?'Comme au DELF A2 : lis':it.ctx?'Lis et réponds':'Choisis la bonne réponse',g:'Complète la phrase',o:it.sep?'Remets le dialogue dans l’ordre':'Remets les mots dans l’ordre',p:it.q,l:'Écoute et choisis',t:'Écris la réponse',x:'Texte à trous : touche les mots',w:'Texte à trous : écris les mots',d:'Dictée : écoute et écris',e:'Trouve l’erreur',s:it.q};let b='',check=false;
+ if(it.t==='c'||it.t==='g'){const q=it.t==='g'?esc(it.q).replace('___','<span class="gap">&nbsp;?&nbsp;</span>'):esc(it.q);b=`${it.say?`<p class="prompt"><button class="say" data-act="say" data-s="${esc(it.say)}" aria-label="Écouter">${spk}</button>${it.delf?'Écoute le document (deux fois si tu veux).':'Écoute bien.'}</p><button class="slowbtn" data-act="sayslow" data-s="${esc(it.say)}">🐢 Plus lentement${K('យឺតៗ')}</button>`:''}${it.dlg?dlgHtml(it.dlg):''}${it.ctx?(it.delf?`<div class="ctx">${esc(it.ctx)}</div>`:rdHtml(it.ctx)):''}<p class="prompt">${q}</p><div class="opts">${shuf([it.a,...it.o]).map(o=>`<button class="opt" data-act="pick" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;if(it.say)setTimeout(()=>speak(it.say),350);if(it.dlg&&!R.heard){R.heard=1;setTimeout(()=>speakDlg(it.dlg),450)}}
  if(it.t==='l'){b=`<button class="say big" data-act="say" data-s="${esc(it.a)}" aria-label="Écouter">${spk}</button><button class="slowbtn" data-act="sayslow" data-s="${esc(it.a)}">🐢 Plus lentement${K('យឺតៗ')}</button><div class="opts">${shuf([it.a,...it.o]).map(o=>`<button class="opt" data-act="pick" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;setTimeout(()=>speak(it.a),350)}
  if(it.t==='o'){R.tiles=shuf(it.a.split(it.sep||' ')).map((w,k)=>({w,k}));R.ans=[];check=true;b=`<p class="prompt"><button class="say" data-act="say" data-s="${esc(it.a)}" aria-label="Écouter">${spk}</button>${it.sep?'Touche les répliques dans l’ordre du dialogue.':'Écoute, puis construis la phrase.'}</p><button class="slowbtn" data-act="sayslow" data-s="${esc(it.a)}">🐢 Plus lentement${K('យឺតៗ')}</button><div class="ans" id="ans"></div><div class="bank" id="bank">${R.tiles.map(t=>`<button class="tile${it.sep?' line':''}" data-act="tile" data-k="${t.k}">${esc(t.w)}</button>`).join('')}</div>`}
  if(it.t==='p'){const ps=it.p.slice(0,5);R.pairs={ps,sel:null,left:0,miss:0};b=`<div class="pairs"><div>${ps.map((p,k)=>`<button class="opt" data-act="pl" data-k="${k}">${esc(p[0])}</button>`).join('')}</div><div>${shuf(ps.map((p,k)=>[p[1],k])).map(([t,k])=>`<button class="opt" data-act="pr" data-k="${k}">${esc(t)}</button>`).join('')}</div></div>`}
@@ -2907,7 +4338,7 @@ function check(val){const it=R.q[R.i];let ok=false,note='';
  if(it.t==='w'){let acc=false;ok=true;document.querySelectorAll('.winp').forEach(x=>{const al=blanks(it.txt)[+x.dataset.w],v=norm(x.value);let g=al.some(a=>norm(a)===v);if(!g&&al.some(a=>noAcc(norm(a))===noAcc(v))){g=true;acc=true}x.disabled=true;x.classList.add(g?'ok':'ko');if(!g){ok=false;const s=document.createElement('span');s.className='fix';s.textContent=al[0];x.after(s)}});if(acc&&ok)note='Attention aux accents !';if(ok)day().wok++}
  feedback(ok,note)}
 function feedback(ok,note){const it=R.q[R.i];let extra='';
- if(ok){if(!R.requeued.has(it.key)){R.first++;day().first++;R.combo++;let c=2;if(['x','w','d'].includes(it.t))c=4;if(R.combo%5===0){c+=5;extra=` · ${R.combo} d’affilée ! +$5`}if(['boss','review'].includes(R.mode))c*=2;R.coins+=c;const wv=(['x','w','d'].includes(it.t)?2:1)*(R.mode==='boss'?2:1);R.water+=wv;pop('+$'+c+' · +'+wv+' 💧')}else R.combo++;
+ if(ok){if(!R.requeued.has(it.key)){R.first++;day().first++;R.combo++;let c=2;if(['x','w','d'].includes(it.t))c=4;if(R.combo%5===0){c+=5;extra=` · ${R.combo} d’affilée ! +$5`}if(['boss','review','read','oral'].includes(R.mode))c*=2;R.coins+=c;const wv=(['x','w','d'].includes(it.t)?2:1)*(['boss','read','oral'].includes(R.mode)?2:1);R.water+=wv;pop('+$'+c+' · +'+wv+' 💧')}else R.combo++;
   const D=day();D.combo=Math.max(D.combo,R.combo);fx('ok');if(R.mode==='review'&&S.errors[it.key]){S.errors[it.key]--;if(S.errors[it.key]<=0)delete S.errors[it.key]}}
  else{fx('ko');R.combo=0;R.missed.add(it.key);S.errors[it.key]=2;if(!['p','s'].includes(it.t)&&!R.requeued.has(it.key)){R.requeued.add(it.key);R.q.push(it)}const ex=$('.ex');ex&&ex.classList.add('shake')}
  const sy=sayOf(it);let ans='';
@@ -2919,9 +4350,9 @@ function next(){R.i++;if(R.i>=R.q.length)finish();else show()}
 
 /* ============ FIN DE LEÇON v3 ============ */
 async function finish(){const pct=R.n?R.first/R.n:1,st=pct>=.9?3:pct>=.7?2:1;let bonus=st*5,msgs=[];const D=day();
- const isL=R.mode==='lesson'||R.mode==='boss';
- if(isL){const k=R.ui+'.'+(R.mode==='boss'?'b':R.li);D.lessons++;if(st>=2)D.s2++;if(st===3)D.s3++;if(R.mode==='boss')D.boss++;
-  if(!S.stars[k]){if(R.mode==='boss'){bonus+=50;const rs=bossSeed(R.ui);S.inv.seeds[rs]=(S.inv.seeds[rs]||0)+1;S.inv.fert.bio++;msgs.push(`Grand défi réussi ! Tu gagnes une graine rare (${PL(rs).n}, à planter dans ${PZ(rs).n.toLowerCase()}) et du compost bio.`)}else{bonus+=10;const sd=lessonSeed(R.ui,k);S.inv.seeds[sd]=(S.inv.seeds[sd]||0)+1;msgs.push(`Nouvelle leçon terminée : tu gagnes une graine (${PL(sd).n}).`)}}
+ const isDoc=R.mode==='read'||R.mode==='oral';const isL=R.mode==='lesson'||R.mode==='boss'||isDoc;
+ if(isL){const k=R.ui+'.'+(R.mode==='boss'?'b':R.mode==='read'?'r'+R.li:R.mode==='oral'?'o'+R.li:R.li);D.lessons++;if(st>=2)D.s2++;if(st===3)D.s3++;if(R.mode==='boss')D.boss++;
+  if(!S.stars[k]){if(isDoc){bonus+=20;const sd=lessonSeed(R.ui,k);S.inv.seeds[sd]=(S.inv.seeds[sd]||0)+1;S.inv.fert.bio++;msgs.push(`${R.mode==='read'?'Lecture':'Écoute'} réussie : tu gagnes +$20, une graine (${PL(sd).n}) et du compost bio.`)}else if(R.mode==='boss'){bonus+=50;const rs=bossSeed(R.ui);S.inv.seeds[rs]=(S.inv.seeds[rs]||0)+1;S.inv.fert.bio++;msgs.push(`Grand défi réussi ! Tu gagnes une graine rare (${PL(rs).n}, à planter dans ${PZ(rs).n.toLowerCase()}) et du compost bio.`)}else{bonus+=10;const sd=lessonSeed(R.ui,k);S.inv.seeds[sd]=(S.inv.seeds[sd]||0)+1;msgs.push(`Nouvelle leçon terminée : tu gagnes une graine (${PL(sd).n}).`)}}
   if(st>(S.stars[k]||0))S.stars[k]=st;S.lessons++}
  else D.rev++;
  const wb=st===3?5:st===2?2:0,wtot=R.water+wb;S.water+=wtot;
@@ -2929,6 +4360,7 @@ async function finish(){const pct=R.n?R.first/R.n:1,st=pct>=.9?3:pct>=.7?2:1;let
  const total=R.coins+bonus;gain(total);const xp=10+R.first;const up=addXP(xp);save();fx('win');petals();
  const th=thirsty().length;
  const box=$('#lesson');box.innerHTML=`<div class="ex res"><h1>${st===3?'Parfait !':st===2?'Très bien !':'C’est fait !'}</h1><div class="bigstars">${starsHTML(st)}</div><p style="font-weight:800">${esc(R.title)} · ${R.first}/${R.n} du premier coup</p><div class="tally"><div><b>${usd(total)}</b><small>gagnés${K('លុយ')}</small></div><div class="wt"><b>+${wtot}</b><small>gouttes${K('ទឹក')}</small></div><div><b>+${xp}</b><small>XP</small></div></div>${msgs.map(m=>`<div class="grew">${esc(m)}</div>`).join('')}${nd&&allPlants().some(([,,p])=>PL(p.id).k==='t')?`<div class="grew">🌳 Nouveau jour de travail : tes arbres ont grandi.${K('ថ្ងៃរៀនថ្មី៖ ដើមឈើរបស់អ្នកបានដុះធំ')}</div>`:''}<div class="grew">💧 Tu as maintenant ${S.water} gouttes.${th?` ${th} plante${th>1?'s':''} attend${th>1?'ent':''} ton arrosoir !`:''}</div></div><div class="foot"><div style="display:grid;gap:10px"><button class="btn green" data-act="togarden">${th?'Arroser mon jardin':'Voir mon jardin'}${K(th?'ស្រោចទឹកសួនច្បារ':'មើលសួនច្បាររបស់ខ្ញុំ')}</button><button class="btn ghost" data-act="close">Retour au parcours${K('ត្រឡប់ទៅមេរៀន')}</button></div></div>`;
+ if(R.mode==='oral'){const d=R.q[0]&&R.q[0].dlg,ex=box.querySelector('.res');if(ex&&d){const det=document.createElement('details');det.className='trans';det.innerHTML='<summary>Lire le dialogue'+K('អានកិច្ចសន្ទនា')+'</summary>'+d.l.map(([w,t])=>`<p><b>${esc(w)} :</b> ${esc(t)}</p>`).join('');ex.append(det)}}
  setTimeout(async()=>{if(up)await modal(`<div style="font-size:60px">🌸</div><h2>Niveau ${level()+1} !</h2>${K('ឡើងកម្រិតថ្មី!')}<p>Tu es maintenant « ${esc(LEVELS[level()][1])} ».</p>${ZONES.filter(z=>z.lvl===level()+1&&landOpen(z.land)).map(z=>`<p style="color:var(--rose)">Nouveau terrain disponible : ${esc(z.n)} !</p>`).join('')}`,[{t:'Merci !'}]);if(mats.length)await celebrate(mats)},900)}
 function close(){const l=$('#lesson');l&&l.remove();lessonOn=false;R=null;$('#nav').classList.remove('hide');render();scrollTo(0,0);checkNewVisitors().then(checkLoreSoon)}
 async function checkLoreSoon(){for(let i=0;i<30;i++){if(!document.querySelector('.modal')&&!lessonOn&&!loreBusy)return checkLore();await new Promise(r=>setTimeout(r,700))}}
@@ -2969,6 +4401,9 @@ document.addEventListener('click',async e=>{const rw=e.target.closest('.rule b,.
  if(a==='say')speak(d.s);
  if(a==='sayslow')speak(d.s,true);
  if(a==='start')open('lesson',+d.u,+d.l);
+ if(a==='read')open('read',+d.u,+d.l);
+ if(a==='oral')open('oral',+d.u,+d.l);
+ if(a==='dlg'||a==='dlgslow'){const it=R&&R.q[R.i];if(it&&it.dlg)speakDlg(it.dlg,a==='dlgslow')}
  if(a==='boss')open('boss',+d.u);
  if(a==='review')open('review');
  if(a==='mix')open('mix');
@@ -3067,7 +4502,7 @@ function srcTag(it){const s=srcOf(it);if(!s)return '';return `<div class="src">U
 function cons(it){const codes=tzCodes(it.txt||it.q);if(codes.length&&(it.t==='w'||it.t==='t')){const leg=codes.map(c=>`${c} = ${TZ[c][0]}`).join(' · ');return [(it.t==='w'?'Texte à trous : conjugue':'Conjugue')+' chaque verbe entre parenthèses au temps de son étiquette ('+leg+').'+(it.t==='w'?' Écris-le dans la case.':''),'សរសេរកិរិយាសព្ទនីមួយៗ តាមកាលដែលបានបង្ហាញលើស្លាក ('+leg+')']}const s=srcOf(it),key=s?s.u+'.'+s.l:'';const txt=it.txt||it.q||'';const hasVerb=/\((?:[a-zàâçéèêëîïôûùüÿœ’-]+)\)/i.test(txt);const cmp=/\((?:\+|−|-|=)/.test(txt);
  let fr,km;
  switch(it.t){
-  case 'c':if(it.say&&it.delf){fr='Comme à l’examen du DELF A2 : écoute le document, puis réponds. Tu peux réécouter.';km='ដូចការប្រឡង DELF A2៖ ស្ដាប់ឯកសារ រួចឆ្លើយ';break}if(it.say){fr='Écoute bien (tu peux réécouter plus lentement), puis choisis la bonne réponse.';km='ស្ដាប់ឲ្យបានល្អ រួចជ្រើសរើសចម្លើយត្រឹមត្រូវ';break}if(it.sit){fr='Lis la situation. Que dis-tu ? Choisis la phrase la plus naturelle.';km='អានស្ថានភាព។ តើអ្នកនិយាយអ្វី? ជ្រើសរើសប្រយោគដែលសមស្របបំផុត';break}if(it.delf){fr='Comme à l’examen du DELF A2 : lis le document, puis réponds.';km='ដូចការប្រឡង DELF A2៖ អានឯកសារ រួចឆ្លើយ';break}fr=it.ctx?'Lis le texte, puis réponds à la question.':'Lis la question et choisis la bonne réponse.';km=it.ctx?'អានអត្ថបទ រួចឆ្លើយសំណួរ':'អានសំណួរ ហើយជ្រើសរើសចម្លើយត្រឹមត្រូវ';break;
+  case 'c':if(it.dlg){fr='Écoute le dialogue (tu peux le réécouter, aussi plus lentement), puis choisis la bonne réponse.';km='ស្ដាប់កិច្ចសន្ទនា (អាចស្ដាប់ម្ដងទៀត ឬយឺតៗ) រួចជ្រើសរើសចម្លើយត្រឹមត្រូវ';break}if(it.doc==='r'){fr='Lis le texte, puis choisis la bonne réponse. Tu peux écouter le texte pour vérifier ta lecture.';km='អានអត្ថបទ រួចជ្រើសរើសចម្លើយត្រឹមត្រូវ។ អ្នកអាចស្ដាប់អត្ថបទ ដើម្បីពិនិត្យការអាន។';break}if(it.say&&it.delf){fr='Comme à l’examen du DELF A2 : écoute le document, puis réponds. Tu peux réécouter.';km='ដូចការប្រឡង DELF A2៖ ស្ដាប់ឯកសារ រួចឆ្លើយ';break}if(it.say){fr='Écoute bien (tu peux réécouter plus lentement), puis choisis la bonne réponse.';km='ស្ដាប់ឲ្យបានល្អ រួចជ្រើសរើសចម្លើយត្រឹមត្រូវ';break}if(it.sit){fr='Lis la situation. Que dis-tu ? Choisis la phrase la plus naturelle.';km='អានស្ថានភាព។ តើអ្នកនិយាយអ្វី? ជ្រើសរើសប្រយោគដែលសមស្របបំផុត';break}if(it.delf){fr='Comme à l’examen du DELF A2 : lis le document, puis réponds.';km='ដូចការប្រឡង DELF A2៖ អានឯកសារ រួចឆ្លើយ';break}fr=it.ctx?'Lis le texte, puis réponds à la question.':'Lis la question et choisis la bonne réponse.';km=it.ctx?'អានអត្ថបទ រួចឆ្លើយសំណួរ':'អានសំណួរ ហើយជ្រើសរើសចម្លើយត្រឹមត្រូវ';break;
   case 'g':fr='Choisis le mot qui complète la phrase.';km='ជ្រើសពាក្យដែលបំពេញប្រយោគ';break;
   case 'o':if(it.sep){fr='Remets le dialogue dans l’ordre : touche les répliques de la première à la dernière.';km='រៀបចំការសន្ទនាតាមលំដាប់ត្រឹមត្រូវ';break}fr='Écoute la phrase, puis touche les mots dans le bon ordre.';km='ស្ដាប់ប្រយោគ រួចចុចលើពាក្យតាមលំដាប់ត្រឹមត្រូវ';break;
   case 'p':fr=`${it.q} : touche un mot à gauche, puis son partenaire à droite.`;km='ចុចពាក្យខាងឆ្វេង រួចចុចគូរបស់វានៅខាងស្ដាំ';break;
@@ -3081,12 +4516,14 @@ function cons(it){const codes=tzCodes(it.txt||it.q);if(codes.length&&(it.t==='w'
   default:fr='';km=''}
  if(cmp){fr+=' (+) = plus · (−) = moins · (=) = pareil.';km+=' (+) = ច្រើនជាង · (−) = តិចជាង · (=) = ស្មើ'}
  return [fr,km]}
-function programme(){const box=$('#lesson');const m={};R.q.forEach(it=>{const s=srcOf(it);if(!s)return;const k=s.u+'.'+s.l;m[k]=m[k]||{s,n:0};m[k].n++});const list=Object.values(m).sort((a,b)=>a.s.u-b.s.u||a.s.l-b.s.l);
+function programme(){const box=$('#lesson');
+ if(R.mode==='read'||R.mode==='oral'){const rd=R.mode==='read',L=UNITS[R.ui].L[R.li],first=!S.stars[R.ui+'.'+(rd?'r':'o')+R.li];
+  box.innerHTML=`<div class="lhead"><button class="x" data-act="quit" aria-label="Quitter">×</button><div style="flex:1;font-weight:900">${rd?'Compréhension écrite'+K('ការយល់ពីការអាន'):'Compréhension orale'+K('ការយល់ពីការស្ដាប់')}</div></div><div class="ex"><div class="rule"><div style="font-size:54px;text-align:center">${rd?'📖':'🎧'}</div><h2>${esc(R.title.replace(/^(Lire|Écouter) · /,''))}</h2><p>Unité ${R.ui+1} · ${esc(L.t)}</p><p>${rd?'Lis le texte, puis réponds à '+R.q.length+' questions. Le texte reste affiché, et tu peux l’écouter pour vérifier ta lecture.':'Écoute le dialogue, puis réponds à '+R.q.length+' questions. Tu peux le réécouter autant que tu veux, aussi plus lentement.'}${K(rd?'អានអត្ថបទ រួចឆ្លើយសំណួរ។ អ្នកអាចស្ដាប់អត្ថបទបាន។':'ស្ដាប់កិច្ចសន្ទនា រួចឆ្លើយសំណួរ។ អ្នកអាចស្ដាប់ម្ដងទៀតបាន។')}</p><p class="intro" style="font-size:14px"><b style="cursor:default;border:0">Récompenses doublées</b> : chaque bonne réponse du premier coup donne +$4 et 2 gouttes d’eau.${first?' Première réussite : +$20, une graine et du compost bio !':''}${K('រង្វាន់ទ្វេដង!')}</p></div></div><div class="foot"><div><button class="btn" data-act="go">C’est parti !${K('ចាប់ផ្ដើម')}</button></div></div>`;return}const m={};R.q.forEach(it=>{const s=srcOf(it);if(!s)return;const k=s.u+'.'+s.l;m[k]=m[k]||{s,n:0};m[k].n++});const list=Object.values(m).sort((a,b)=>a.s.u-b.s.u||a.s.l-b.s.l);
  const intro={boss:'Ce grand défi mélange toutes les leçons de l’unité.',review:'Ces questions viennent des leçons où tu t’es trompée.',mix:'Ces questions sont tirées au hasard dans toutes tes leçons ouvertes.',mixw:'Dictées et textes à écrire, tirés de toutes tes leçons ouvertes.'}[R.mode]||'';
  const ik={boss:'ការប្រកួតធំនេះ លាយមេរៀនទាំងអស់នៃជំពូក។',review:'សំណួរទាំងនេះមកពីមេរៀនដែលអ្នកធ្លាប់ឆ្លើយខុស។',mix:'សំណួរចៃដន្យពីមេរៀនទាំងអស់ដែលបានបើក។',mixw:'លំហាត់សរសេរពីមេរៀនទាំងអស់ដែលបានបើក។'}[R.mode]||'';
  box.innerHTML=`<div class="lhead"><button class="x" data-act="quit" aria-label="Quitter">×</button><div style="flex:1;font-weight:900">Au programme${K('កម្មវិធីសិក្សា')}</div></div><div class="ex"><div class="rule"><h2>${esc(R.title)}</h2><p>${esc(intro)}${K(ik)}</p><p><b style="cursor:default;border:0">${R.q.length} questions</b> sur ${list.length} leçon${list.length>1?'s':''} :</p><ul class="prog">${list.map(x=>`<li><span>Unité ${x.s.u+1} · ${esc(x.s.Ls.t)}</span><small>${esc(x.s.Ls.k)} · ${x.n} question${x.n>1?'s':''}</small></li>`).join('')}</ul><p class="intro" style="font-size:14px">Avant chaque question, tu verras de quelle leçon elle vient.${K('មុនសំណួរនីមួយៗ អ្នកនឹងឃើញថាវាមកពីមេរៀនណា។')}</p></div></div><div class="foot"><div><button class="btn" data-act="go">C’est parti !${K('ចាប់ផ្ដើម!')}</button></div></div>`}
 /* ============ DÉCOR DE FOND DES LEÇONS ============ */
-function lessonUnit(){if(R.mode==='lesson'||R.mode==='boss')return R.ui;const c={};R.q.forEach(it=>{const s=srcOf(it);if(s)c[s.u]=(c[s.u]||0)+1});const k=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];return k===undefined?-1:+k}
+function lessonUnit(){if(['lesson','boss','read','oral'].includes(R.mode))return R.ui;const c={};R.q.forEach(it=>{const s=srcOf(it);if(s)c[s.u]=(c[s.u]||0)+1});const k=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];return k===undefined?-1:+k}
 function lessonBg(u){if(u>=4&&UNITS[u])return lessonBg2(u);const U=UNITS[u],col=U?U.col:'#5fae72',fl=U?U.fl:'marguerite';const night=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
  const rnd=(i,m)=>(hash(u+'·'+i)%1000)/1000*m;
  const mix=[fl,'marguerite',fl,'lavande',fl,'coquelicot'];
