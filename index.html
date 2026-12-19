@@ -12,7 +12,52 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<style>@font-face{font-family:'Nunito';font-weight:500;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-weight:900;font-display:swap;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-weight:700;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Kantumruy Pro';font-weight:500;font-display:swap;src:url(fonts/kantumruy-pro-khmer-500-normal.woff2) format('woff2')}@font-face{font-family:'Kantumruy Pro';font-weight:600;font-display:swap;src:url(fonts/kantumruy-pro-khmer-600-normal.woff2) format('woff2')}</style>
+<style>@font-face{font-family:'Nunito';font-weight:500;font-display:swap;src:url(fonts/nunito-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}@font-face{font-family:'Nunito';font-weight:900;font-display:swap;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-weight:700;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Kantumruy Pro';font-weight:500;font-display:swap;src:url(fonts/kantumruy-pro-khmer-500-normal.woff2) format('woff2')}@font-face{font-family:'Kantumruy Pro';font-weight:600;font-display:swap;src:url(fonts/kantumruy-pro-khmer-600-normal.woff2) format('woff2')}
+/* ===== v19 : jardin vivant, récompenses, objectif ===== */
+.modal>div{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px)}
+.modal .btns{position:sticky;bottom:-22px;margin:16px -22px -22px;padding:10px 22px 22px;background:linear-gradient(transparent,var(--card) 12px)}
+.chip .num{font:inherit}.chip.bump{animation:bump .55s cubic-bezier(.3,1.7,.5,1)}.chip.dip{animation:dip .4s}
+@keyframes bump{40%{transform:scale(1.22)}}@keyframes dip{40%{transform:scale(.9);opacity:.7}}
+.fly{position:fixed;z-index:99;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;pointer-events:none;opacity:0;animation:flyto .85s cubic-bezier(.5,0,.5,1) forwards}
+.fly.coin{background:radial-gradient(circle at 35% 35%,#ffe9a3,#f0b429);box-shadow:inset 0 0 0 1.5px #c98a12}
+.fly.wdrop{width:10px;height:13px;background:#5aa9d6;border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+@keyframes flyto{0%{transform:translate(0,0) scale(.4);opacity:0}18%{transform:translate(var(--sx),-34px) scale(1.15);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.5);opacity:.85}}
+.amb .bf{animation:bf 16s ease-in-out infinite}.bw{animation:bw .26s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes bw{to{transform:scaleX(.25)}}
+@keyframes bf{0%,100%{transform:translate(var(--bx),var(--by))}22%{transform:translate(calc(var(--bx) + 58px),calc(var(--by) - 44px))}48%{transform:translate(calc(var(--bx) + 124px),calc(var(--by) + 8px))}74%{transform:translate(calc(var(--bx) + 46px),calc(var(--by) + 52px))}}
+.amb .bee{animation:bee 9s ease-in-out infinite}
+@keyframes bee{0%,100%{transform:translate(var(--bx),var(--by))}20%{transform:translate(calc(var(--bx) + 40px),calc(var(--by) - 18px))}40%{transform:translate(calc(var(--bx) + 44px),calc(var(--by) - 14px))}60%{transform:translate(calc(var(--bx) - 46px),calc(var(--by) + 30px))}80%{transform:translate(calc(var(--bx) - 40px),calc(var(--by) + 26px))}}
+.amb .bird{animation:bird 34s linear infinite;animation-delay:-6s}.amb .bird path{animation:flap .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes bird{0%{transform:translate(-20px,var(--by))}45%{transform:translate(440px,calc(var(--by) - 30px))}100%{transform:translate(440px,calc(var(--by) - 30px))}}
+@keyframes flap{to{transform:scaleY(.35)}}
+.vb{animation:vb 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}.vb.slow{animation-duration:4.5s}
+@keyframes vb{from{transform:scale(1,1)}to{transform:scale(1.03,.96) translateY(.5px)}}
+.flit{animation:flit 7s ease-in-out infinite}.flit.fast{animation-duration:4s}.flit.slow{animation-duration:12s}
+@keyframes flit{0%,100%{transform:translate(0,0)}25%{transform:translate(9px,-7px)}50%{transform:translate(-4px,-12px)}75%{transform:translate(-10px,-3px)}}
+.hop{animation:hop 5s ease-in-out infinite}
+@keyframes hop{0%,78%,100%{transform:translate(0,0)}86%{transform:translate(5px,-11px)}93%{transform:translate(9px,0)}}
+.growin{animation:growin .75s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+@keyframes growin{0%{transform:scale(.55)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.nod{animation:nod .6s ease-in-out;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes nod{30%{transform:rotate(-5deg) scale(1.04)}65%{transform:rotate(4deg)}}
+.plot.boing{animation:nodc .5s ease-out}.plot.grewup{animation:grewup .8s cubic-bezier(.3,1.6,.5,1)}
+@keyframes nodc{35%{transform:scale(1.05)}}@keyframes grewup{0%{transform:scale(.9)}45%{transform:scale(1.1);box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 35%,transparent)}100%{transform:scale(1)}}
+.canfx{position:fixed;z-index:98;width:58px;pointer-events:none;transform-origin:25% 85%;animation:canfx .9s ease-in-out forwards}.canfx svg{display:block;width:100%}
+@keyframes canfx{0%{opacity:0;transform:translateY(8px) rotate(0)}22%{opacity:1;transform:rotate(30deg)}72%{opacity:1;transform:rotate(30deg)}100%{opacity:0;transform:translateY(-4px) rotate(8deg)}}
+.spark{position:fixed;z-index:98;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;animation:spark .7s ease-out forwards}
+.spark.gold{background:#ffd36b;box-shadow:0 0 6px #ffd36b}.spark.blue{background:#8fd0ef}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.res.juicy .bigstars span{display:inline-block;animation:starpop .55s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes starpop{from{transform:scale(0) rotate(-50deg);opacity:0}}
+.res.juicy .tally div{animation:popin .4s both}.res.juicy .tally div:nth-child(2){animation-delay:.15s}.res.juicy .tally div:nth-child(3){animation-delay:.3s}
+.res.juicy .grew{animation:popin .4s 1.2s both}.grew.streak{color:#e8622a;font-weight:900}
+.goal{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:18px;padding:10px 12px;margin-top:12px}
+.goal .gi{font-size:26px;flex:none}.goal .gt{flex:1;min-width:0}.goal .gt>small{display:block;font-weight:900;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--goldInk)}
+.goal .gt>b{display:block;font-size:15px;line-height:1.25}.goal .bar{height:8px;margin-top:6px}.goal .gs{font-weight:800;color:var(--soft);font-size:12px}.goal .btn{flex:none}
+.qdots{display:flex;align-items:center;gap:7px;width:100%;margin-top:8px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:800;font-size:13px;cursor:pointer;text-align:left}
+.qdots span{flex:1}.qdots i{width:13px;height:13px;border-radius:50%;border:2px solid var(--line)}.qdots i.ok{background:var(--gold);border-color:var(--gold);animation:glow 1.2s ease-in-out infinite alternate}.qdots i.cl{background:var(--leaf);border-color:var(--leaf)}.qdots b{color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 <style>
 /* VOICE: tendre, joueur, gratifiant — on apprend le français et le jardin pousse.
    IDEA: un carnet de jardinière : chaque leçon est un soin, chaque bonne réponse rapporte des dollars.
@@ -3846,9 +3891,9 @@ function sceneSVG(){const night=document.documentElement.dataset.theme==='dark'|
  if(Z.verger.on)S.gz.verger.forEach((_,i)=>{const [x,y,s]=SLOTS.verger[i];if(i>=4)o+=slotG('verger',i,s,x,y)});
  if(S.dec.banc)o+=`<g transform="translate(62,218)">${DECSVG.banc}</g>`;
  const V={voisine:[56,214],herisson:[384,222],touristes:[230,226],photographe:[132,228],mesange:[392,130]};
- ['voisine','herisson','touristes','photographe','mesange'].forEach(id=>{if(u.includes(id)){const [x,y]=V[id];o+=`<g transform="translate(${x},${y})">${VISSVG[id]}</g>`}});
+ ['voisine','herisson','touristes','photographe','mesange'].forEach(id=>{if(u.includes(id)){const [x,y]=V[id];o+=`<g transform="translate(${x},${y})"><g class="vb" style="animation-delay:-2.1s">${VISSVG[id]}</g></g>`}});
  /* jardin d'eau */
- if(Z.eau.on){o+=`<ellipse cx="300" cy="274" rx="92" ry="36" fill="#9c8c7a"/><ellipse cx="300" cy="272" rx="86" ry="32" fill="#7cc3e6"/><ellipse cx="270" cy="262" rx="26" ry="4" fill="#fff" opacity=".4" class="rip"/><ellipse cx="330" cy="284" rx="18" ry="3" fill="#fff" opacity=".35" class="rip" style="animation-delay:-1.5s"/>`;S.gz.eau.forEach((_,i)=>{const [x,y,s]=SLOTS.eau[i];o+=slotG('eau',i,s,x,y)});if(u.includes('grenouille'))o+=`<g transform="translate(232,278)">${VISSVG.grenouille}</g>`}
+ if(Z.eau.on){o+=`<ellipse cx="300" cy="274" rx="92" ry="36" fill="#9c8c7a"/><ellipse cx="300" cy="272" rx="86" ry="32" fill="#7cc3e6"/><ellipse cx="270" cy="262" rx="26" ry="4" fill="#fff" opacity=".4" class="rip"/><ellipse cx="330" cy="284" rx="18" ry="3" fill="#fff" opacity=".35" class="rip" style="animation-delay:-1.5s"/>`;S.gz.eau.forEach((_,i)=>{const [x,y,s]=SLOTS.eau[i];o+=slotG('eau',i,s,x,y)});if(u.includes('grenouille'))o+=`<g transform="translate(232,278)"><g class="hop" style="animation-delay:-4.2s">${VISSVG.grenouille}</g></g>`}
  else o+=`<ellipse cx="300" cy="272" rx="86" ry="32" fill="none" stroke="#7fae8e" stroke-width="2" stroke-dasharray="6 6"/>`+sign(300,268,'Le jardin d’eau','Niveau '+ZN('eau').lvl+' · '+usd(ZN('eau').unlock));
  /* massifs */
  const ms=S.gz.massif.map((_,i)=>[i,...SLOTS.massif[i]]).sort((a,b)=>a[2]-b[2]);
@@ -3859,8 +3904,8 @@ function sceneSVG(){const night=document.documentElement.dataset.theme==='dark'|
  if(S.dec.puits)o+=`<g transform="translate(22,354)">${DECSVG.puits}</g>`;
  if(S.dec.epouvantail)o+=`<g transform="translate(22,410)">${DECSVG.epouvantail}</g>`;
  if(S.dec.arche)o+=`<g transform="translate(198,446)">${DECSVG.arche}</g>`;
- if(u.includes('papillons'))o+=`<g transform="translate(150,236)">${VISSVG.papillons}</g><g transform="translate(300,330)">${VISSVG.papillons}</g>`;
- if(u.includes('abeilles'))o+=`<g transform="translate(48,286)">${VISSVG.abeilles}</g>`;
+ if(u.includes('papillons'))o+=`<g transform="translate(150,236)"><g class="flit" style="animation-delay:-1.3s">${VISSVG.papillons}</g></g><g transform="translate(300,330)"><g class="flit" style="animation-delay:-3.4s">${VISSVG.papillons}</g></g>`;
+ if(u.includes('abeilles'))o+=`<g transform="translate(48,286)"><g class="flit fast" style="animation-delay:-0.5s">${VISSVG.abeilles}</g></g>`;
  if(night)o+=Array.from({length:12},(_,i)=>`<circle cx="${(i*67+30)%380+10}" cy="${(i*53)%200+220}" r="1.8" fill="#fff59d" class="ff" style="animation-delay:-${i*.37}s"/>`).join('');
  return o+'</svg>'}
 
@@ -3924,19 +3969,19 @@ function jungleSVG(){const night=isNight(),u=unlocked().map(v=>v.id),Z=S.zones;l
  if(S.lore.travel==='pirogue')o+=`<g transform="translate(120,306)"><path d="M-26,-4 Q0,6 26,-4 L22,2 Q0,10 -22,2Z" fill="#8a5a3c"/><path d="M-10,-4 L-10,-16 L4,-6Z" fill="#f2e2c9"/></g>`;
  if(S.dec.pont)o+=`<g transform="translate(180,300)">${DECSVG.pont}</g>`;
  if(S.dec.cascade)o+=`<g transform="translate(40,296)">${DECSVG.cascade}</g>`;
- if(u.includes('tortue'))o+=`<g transform="translate(84,306)">${VISSVG.tortue}</g>`;
+ if(u.includes('tortue'))o+=`<g transform="translate(84,306)"><g class="vb slow" style="animation-delay:-2.1s">${VISSVG.tortue}</g></g>`;
  /* grands arbres */
  const bigTree=(x,f)=>`<g transform="translate(${x},0)"><path d="M-12,446 L-8,120 L8,120 L12,446Z" fill="${night?'#3a2a1e':'#6d4630'}"/><path d="M-8,180 Q-30,210 -40,250 M8,160 Q30,190 34,230" stroke="${night?'#3a2a1e':'#6d4630'}" stroke-width="5" fill="none"/>${[[-30,110,40],[18,96,44],[-4,70,40],[40,130,30],[-46,140,28]].map(([cx,cy,r])=>`<circle cx="${cx*f}" cy="${cy}" r="${r}" fill="${night?'#1f4a2c':'#3f8f57'}"/>`).join('')}<path d="M${-20*f},130 Q${-28*f},200 ${-18*f},260" stroke="${night?'#2f5f3a':'#5f9f62'}" stroke-width="2.4" fill="none"/></g>`;
  o+=bigTree(-6,1)+bigTree(408,-1);
  if(S.dec.hamac)o+=`<g transform="translate(360,318)">${DECSVG.hamac}</g>`;
- if(u.includes('calao'))o+=`<g transform="translate(46,118)">${VISSVG.calao}</g>`;
- if(u.includes('gibbon'))o+=`<g transform="translate(364,170)">${VISSVG.gibbon}</g>`;
- if(u.includes('morpho'))o+=`<g transform="translate(150,250)">${VISSVG.morpho}</g>`;
+ if(u.includes('calao'))o+=`<g transform="translate(46,118)"><g class="vb" style="animation-delay:-4.2s">${VISSVG.calao}</g></g>`;
+ if(u.includes('gibbon'))o+=`<g transform="translate(364,170)"><g class="vb" style="animation-delay:-1.3s">${VISSVG.gibbon}</g></g>`;
+ if(u.includes('morpho'))o+=`<g transform="translate(150,250)"><g class="flit" style="animation-delay:-3.4s">${VISSVG.morpho}</g></g>`;
  /* sous-bois */
  o+=`<path d="M0,322 Q200,310 400,324 V446 H0Z" fill="${night?'#1d3a26':'#5fa06c'}"/>`;
  if(Z.sousbois.on)o+=zoneSlots('sousbois');
- if(u.includes('domrei'))o+=`<g transform="translate(376,444)">${VISSVG.domrei}</g>`;
- if(u.includes('sokha'))o+=`<g transform="translate(30,444)">${VISSVG.sokha}</g>`;
+ if(u.includes('domrei'))o+=`<g transform="translate(376,444)"><g class="vb" style="animation-delay:-0.5s">${VISSVG.domrei}</g></g>`;
+ if(u.includes('sokha'))o+=`<g transform="translate(30,444)"><g class="vb" style="animation-delay:-2.6s">${VISSVG.sokha}</g></g>`;
  [[20,440],[386,430],[140,444],[270,446]].forEach(([x,y],i)=>o+=`<g transform="translate(${x},${y})"><path d="M0,0 Q-14,-20 -20,-36 M0,0 Q4,-24 2,-40 M0,0 Q14,-18 22,-30" stroke="${night?'#2f5f3a':'#3f8f57'}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`);
  if(night)o+=Array.from({length:16},(_,i)=>`<circle cx="${(i*67)%400}" cy="${200+(i*53)%220}" r="1.8" fill="#f6f08a" class="glow" style="animation-delay:-${i%5}s"/>`).join('');
  return o+'</svg>'}
@@ -3952,14 +3997,14 @@ function spaceSVG(){const u=unlocked().map(v=>v.id),Z=S.zones;let o=`<svg viewBo
  const dz=Z.dome.on;o+=`<rect x="96" y="268" width="208" height="12" rx="4" fill="#cfc9c0"/><path d="M100,270 A100,100 0 0 1 300,270 Z" fill="#bfe6ff" opacity="${dz?.12:.06}"/>`;if(dz)o+=zoneSlots('dome');
  o+=`<path d="M100,270 A100,100 0 0 1 300,270" fill="none" stroke="#dff3ff" stroke-width="2.5" opacity=".8"/><path d="M130,220 Q160,190 200,184" stroke="#fff" stroke-width="3" opacity=".35" fill="none"/>`;
  if(!dz)o+=sign(200,236,'Le dôme de verre',usd(ZN('dome').unlock));
- if(u.includes('meduse'))o+=`<g transform="translate(110,196)">${VISSVG.meduse}</g>`;
+ if(u.includes('meduse'))o+=`<g transform="translate(110,196)"><g class="flit slow" style="animation-delay:-1.8s">${VISSVG.meduse}</g></g>`;
  if(S.dec.antenne)o+=`<g transform="translate(372,262)">${DECSVG.antenne}</g>`;
  if(S.dec.telescope)o+=`<g transform="translate(326,282)">${DECSVG.telescope}</g>`;
  if(S.dec.fusee)o+=`<g transform="translate(40,300)">${DECSVG.fusee}</g>`;
  if(Z.cratere.on)o+=zoneSlots('cratere');
- if(u.includes('lea'))o+=`<g transform="translate(206,440)">${VISSVG.lea}</g>`;
- if(u.includes('robot'))o+=`<g transform="translate(350,442)">${VISSVG.robot}</g>`;
- if(u.includes('bloup'))o+=`<g transform="translate(30,440)">${VISSVG.bloup}</g>`;
+ if(u.includes('lea'))o+=`<g transform="translate(206,440)"><g class="vb" style="animation-delay:-3.9s">${VISSVG.lea}</g></g>`;
+ if(u.includes('robot'))o+=`<g transform="translate(350,442)"><g class="vb" style="animation-delay:-0.0s">${VISSVG.robot}</g></g>`;
+ if(u.includes('bloup'))o+=`<g transform="translate(30,440)"><g class="vb" style="animation-delay:-2.1s">${VISSVG.bloup}</g></g>`;
  return o+'</svg>'}
 const sceneFor=l=>l==='jungle'?jungleSVG():l==='espace'?spaceSVG():sceneSVG();
 /* fonds des leçons : jungle et espace */
@@ -3992,7 +4037,7 @@ const yest=()=>addDays(today(),-1);
 const PL=id=>PLANTS.find(p=>p.id===id);
 const ZN=id=>ZONES.find(z=>z.id===id);
 const newDay=()=>({d:today(),xp:0,lessons:0,first:0,s2:0,s3:0,boss:0,rev:0,xok:0,wok:0,dok:0,combo:0,cl:[0,0,0]});
-const fresh=()=>({v:3,name:DEFNAME,coins:40,water:20,earned:0,xp:0,streak:0,last:'',stars:{},errors:{},sound:true,slow:false,early:{},lessons:0,bkAt:0,lastBackup:'',updated:0,
+const fresh=()=>({v:3,name:DEFNAME,coins:40,water:20,earned:0,xp:0,streak:0,last:'',stars:{},errors:{},sound:true,music:true,slow:false,early:{},lessons:0,bkAt:0,lastBackup:'',updated:0,
  zones:Object.fromEntries(ZONES.map(z=>[z.id,{on:z.id==='massif'?1:0,cap:z.start}])),
  gz:Object.fromEntries(ZONES.map(z=>[z.id,Array(z.start).fill(null)])),subOpen:{},land:'jardin',lore:{ch:1,pages:{},comp:{jungle:'',espace:''},travel:'',fin:0},
  inv:{seeds:{marguerite:1,tulipe:1},fert:{simple:1,bio:0,miracle:0}},dec:{},act:{days:0,last:''},vis:{last:'',seen:{},wlast:''},day:newDay(),harvests:0,herb:{},herbDone:{},offer:{d:'',bought:0},welcome3:0,km:true,intro:1});
@@ -4207,12 +4252,13 @@ function carnet(){const n=CARNET.filter(p=>S.lore.pages[p.id]).length;let h=`<bu
 const docBtns=(ui,li)=>{const d=typeof DOCS!=='undefined'&&DOCS[ui]&&DOCS[ui][li];if(!d)return '';const b=(m,act,lab)=>{if(!d[m])return '';const s=S.stars[ui+'.'+m+li]||0;return `<button class="dbtn ${s?'done':''}" data-act="${act}" data-u="${ui}" data-l="${li}">${lab}<small>${'★'.repeat(s)+'☆'.repeat(3-s)}</small></button>`};return `<div class="docs">${b('r','read','📖 Lire')}${b('o','oral','🎧 Écouter')}</div>`};
 /* ============ RENDU v3 ============ */
 let tab='home',shopTab='graines',lessonOn=false;
-function top(){const st=S.last===today()||S.last===yest()?S.streak:0;$('#top').innerHTML=`<span class="chip money">${coinSVG}${S.coins}</span><span class="chip drop"><i class="dropi"></i>${S.water}</span><span class="chip fire">🔥 ${st}</span><span class="chip lv">Niv. ${level()+1}</span>`}
+function top(){const st=S.last===today()||S.last===yest()?S.streak:0;$('#top').innerHTML=`<span class="chip money">${coinSVG}${S.coins}</span><span class="chip drop"><i class="dropi"></i>${S.water}</span><span class="chip fire">🔥 ${st}</span><span class="chip lv">Niv. ${level()+1}</span>`;juiceTop()}
 function questsHTML(){const D=day();return quests().map((q,i)=>{const [,lab,col,cash,item,lk,wat]=TIERS[i];const v=Math.min(q.g,D[q.k]||0),done=v>=q.g,cl=D.cl[i];const rw=`${usd(cash)} + ${wat} gouttes + ${item==='simple'?'un sac d’engrais':item==='bio'?'du compost bio':'une graine rare'}`;
  return `<div class="quest"><div class="tier" style="background:${col}">${lab}${K(lk)}</div><b>${esc(q.t)}${K(q.km)}</b><div style="display:flex;gap:10px;align-items:center"><div class="bar"><i style="width:${v/q.g*100}%"></i></div><small>${v}/${q.g}</small></div><div>${cl?`<span class="done">✓ Récompense récupérée${K('បានទទួលរង្វាន់ហើយ')}</span>`:done?`<button class="btn gold small" data-act="claim" data-i="${i}">Récupérer ${esc(rw)}${K('ទទួលរង្វាន់')}</button>`:`<small>Récompense : ${esc(rw)}${K('រង្វាន់')}</small>`}</div></div>`}).join('')}
 function home(){const pend=pending(),pw=pendingWater(),rd=allPlants().filter(([,,p])=>ready(p)).length,th=thirsty().length;let h=`<div class="hello"><h1>Bonjour ${esc(S.name)} !</h1><p>${S.lessons?`${S.lessons} leçons terminées · ${usd(S.earned)} gagnés au total`:'Chaque bonne réponse donne de l’eau à ton jardin.'}</p></div>`;
  const bits=[S.water&&th?`${S.water} gouttes à verser`:'',rd?`${rd} récolte${rd>1?'s':''} prête${rd>1?'s':''}`:'',pend?`${usd(pend)} laissés par tes visiteurs`:'',pw?`${pw} gouttes dans le puits`:''].filter(Boolean);
  if(bits.length)h+=`<div class="banner"><div>🌿 ${bits.join(' · ')}${K('សួនច្បាររបស់អ្នកកំពុងរង់ចាំ!')}</div><button class="btn green small" data-act="tab" data-tab="garden">Au jardin${K('ទៅសួនច្បារ')}</button></div>`;
+ else h+=goalCard('home');
  h+=`<h2 class="sec">Défis du jour${K('បេសកកម្មប្រចាំថ្ងៃ')}</h2>${questsHTML()}`;
  h+=storyCard();let firstLock=true;
  SUBS.forEach((sb,si)=>{const ld=LD(sb.land),open=subIsOpen(sb);h+=`<div class="subh ${sb.land}"><span>${sb.id}</span><b>${esc(ld.sh)}</b><small>${sb.u.map(u=>UNITS[u].s).join(' · ')}</small>${open?'':'<i>🔒</i>'}</div>`;
@@ -4232,9 +4278,11 @@ function plotCard(z,pl,i){if(!pl)return `<div class="plot empty" role="button" t
  return `<div class="plot ${rd?'ready':''} ${!m&&(pl.w||0)<d.w?'thirsty':''}" role="button" tabindex="0" data-act="plot" data-z="${z}" data-i="${i}"><span class="pi" data-act="pinfo" data-z="${z}" data-i="${i}" aria-label="Infos">i</span><svg viewBox="-36 -74 72 80">${plantG(pl,z)}</svg><b>${esc(nm1(d.n))}</b><small>${esc(s)}</small>${bar}</div>`}
 function garden(){if(!landOpen(S.land))S.land='jardin';const L=S.land,g=gstats(),pend=pending(),pw=pendingWater(),u=unlocked().filter(v=>v.land===L),next=VISITORS.find(v=>v.land===L&&!v.comp&&!v.ok(g)),th=thirsty().length,nh=Object.keys(S.herb).length,np=CARNET.filter(p=>S.lore.pages[p.id]).length;
  let h=`<div class="tabs lands">${LANDS.map(l=>landOpen(l.id)?`<button class="${L===l.id?'on':''}" data-act="land" data-l="${l.id}">${esc(l.sh)}${K(l.km)}</button>`:`<button disabled>🔒 ${esc(l.sh)}</button>`).join('')}</div><h1 class="page">${esc(LD(L).n)}</h1><p class="intro">Touche une plante pour l’arroser.${K('ចុចលើរុក្ខជាតិ ដើម្បីស្រោចទឹក')}</p>
+ ${goalCard('garden')}
+ <div class="scene ${L}" style="margin-top:12px">${sceneFor(L)}</div>
  <div class="water"><div class="can">${canSVG}</div><div><div><b class="wn">${S.water}</b> gouttes d’eau${K('ដំណក់ទឹក')}</div><small>Chaque bonne réponse du premier coup = 1 goutte. Dictée et texte à trous = 2.${K('ចម្លើយត្រូវលើកទីមួយ = ១ ដំណក់ · សរសេរតាមការស្ដាប់ និងបំពេញចន្លោះ = ២ ដំណក់')}</small></div></div>
  ${S.water&&th?`<button class="btn" style="margin-top:10px" data-act="waterall">Arroser tout (${th} plante${th>1?'s':''})${K('ស្រោចទឹកទាំងអស់')}</button>`:!S.water&&th?`<button class="btn ghost" style="margin-top:10px" data-act="tab" data-tab="home">Plus d’eau : fais une leçon !${K('អស់ទឹកហើយ៖ រៀនមេរៀនដើម្បីបានទឹក')}</button>`:''}
- <div class="scene ${L}" style="margin-top:12px">${sceneFor(L)}</div>
+ ${questDots()}
  <div class="stats"><span>✿ ${g.b} points de beauté${L!=='jardin'?` (ici ${g.bl[L]})`:''}</span><button data-act="herb">📖 Herbier ${nh}/${PLANTS.length}</button><button data-act="tab" data-tab="carnet">📓 Carnet ${np}/${CARNET.length}</button><span>${S.act.days} jour${S.act.days>1?'s':''} de travail</span></div>
  <h2 class="sec">Visiteurs${K('ភ្ញៀវមកលេងសួន ហើយទុកលុយឲ្យអ្នករាល់ថ្ងៃ')}</h2><div class="card">${u.map(v=>`<div class="vis"><div class="ic"><svg viewBox="-24 -30 48 36">${VISSVG[v.id]}</svg></div><div><b>${esc(nm1(v.n))}${v.inc?` · +${usd(v.inc)}/jour`:''}${v.wat?` · +${v.wat} gouttes/jour`:''}</b><small data-act="say" data-s="${esc(vsay(v))}" style="cursor:pointer">🔊 « ${esc(vsay(v))} »</small></div></div>`).join('')||'<p class="intro" style="margin:0">Pas encore de visiteurs. Fais fleurir ton jardin !</p>'}
  ${next?`<div class="vis locked"><div class="ic"><svg viewBox="-24 -30 48 36">${VISSVG[next.id]}</svg></div><div><b>Prochain : ${esc(next.n)}</b><small>Il faut ${esc(next.req)}.${K('លក្ខខណ្ឌដើម្បីឲ្យភ្ញៀវថ្មីមក')}</small></div></div>`:''}
@@ -4273,7 +4321,7 @@ function review(){const n=Object.keys(S.errors).length;return `<h1 class="page">
  <div class="card"><b>Spécial dictées</b><p class="intro" style="margin-bottom:12px">8 dictées et textes à trous à écrire.</p><button class="btn ghost" data-act="mixw">Je m’entraîne à écrire${K('ហាត់សរសេរ')}</button></div>`}
 function me(){const tot=UNITS.reduce((a,u)=>a+u.L.length,0),done=Object.keys(S.stars).filter(k=>!k.endsWith('.b')).length;const nx=LEVELS[level()+1];return `<h1 class="page">${esc(S.name)}</h1><p class="intro">Niveau ${level()+1} · ${LEVELS[level()][1]}${nx?` — encore ${nx[0]-S.xp} XP pour « ${nx[1]} »`:''}</p>
  <div class="tally"><div><b>${S.xp}</b><small>XP</small></div><div><b>${done}/${tot}</b><small>leçons</small></div><div><b>${usd(S.earned)}</b><small>gagnés</small></div></div>
- <div class="card"><div class="row"><span>Effets sonores${K('សំឡេង')}</span><button class="toggle ${S.sound?'on':''}" data-act="tg" data-k="sound" aria-label="Sons"></button></div><div class="row"><span>Voix plus lente${K('សំឡេងនិយាយយឺត')}</span><button class="toggle ${S.slow?'on':''}" data-act="tg" data-k="slow" aria-label="Voix lente"></button></div><div class="row"><span>Aide en khmer<span class="kmalways" lang="km">ជំនួយជាភាសាខ្មែរ</span></span><button class="toggle ${S.km?'on':''}" data-act="tg" data-k="km" aria-label="Aide en khmer"></button></div><div class="row"><label for="nm">Prénom</label><input id="nm" class="inp" style="max-width:180px;padding:8px 12px" value="${esc(S.name)}"></div></div>
+ <div class="card"><div class="row"><span>Effets sonores${K('សំឡេង')}</span><button class="toggle ${S.sound?'on':''}" data-act="tg" data-k="sound" aria-label="Sons"></button></div><div class="row"><span>Musique du jardin${K('តន្ត្រីក្នុងសួន')}</span><button class="toggle ${S.music!==false?'on':''}" data-act="tg" data-k="music" aria-label="Musique"></button></div><div class="row"><span>Voix plus lente${K('សំឡេងនិយាយយឺត')}</span><button class="toggle ${S.slow?'on':''}" data-act="tg" data-k="slow" aria-label="Voix lente"></button></div><div class="row"><span>Aide en khmer<span class="kmalways" lang="km">ជំនួយជាភាសាខ្មែរ</span></span><button class="toggle ${S.km?'on':''}" data-act="tg" data-k="km" aria-label="Aide en khmer"></button></div><div class="row"><label for="nm">Prénom</label><input id="nm" class="inp" style="max-width:180px;padding:8px 12px" value="${esc(S.name)}"></div></div>
  ${voiceCard()}
  <div class="card"><b>Ma sauvegarde</b><p class="intro" style="font-size:14px;margin-bottom:12px">Copie ton code et garde-le dans tes notes (ou envoie-le à ton professeur). Si ton téléphone change, colle-le ici pour tout retrouver.${K('ចម្លងលេខកូដ ហើយរក្សាទុកក្នុងកំណត់ត្រារបស់អ្នក។ បើប្ដូរទូរស័ព្ទ បិទភ្ជាប់លេខកូដនៅទីនេះ ដើម្បីយកការលេងរបស់អ្នកមកវិញ។')}${S.lastBackup?` Dernière copie : ${esc(S.lastBackup)}.`:''}</p><div style="display:grid;gap:10px"><button class="btn" data-act="bk">Copier mon code de sauvegarde${K('ចម្លងលេខកូដរក្សាទុក')}</button><button class="btn ghost" data-act="rs">Restaurer une sauvegarde${K('យកការរក្សាទុកមកវិញ')}</button></div><div id="bkbox"></div></div>
  <div class="card"><b>Réinitialiser la partie</b><p class="intro" style="font-size:14px;margin-bottom:12px">Efface tout : dollars, jardin, étoiles, défis. La partie recommence au début.${K('លុបទាំងអស់ ហើយចាប់ផ្ដើមលេងឡើងវិញ')}</p><button class="btn bad" data-act="reset">Réinitialiser la partie${K('ចាប់ផ្ដើមឡើងវិញ')}</button></div>
@@ -4306,7 +4354,7 @@ const rdS=t=>String(t).split('\n').map(l=>l.trim()).filter(Boolean).map(l=>/[.!?
 const rdHtml=t=>`<div class="ctx">${String(t).split('\n').map(l=>sents(l).map(x=>`<span class="sent" data-act="say" data-s="${esc(rdS(x))}">${esc(x)}</span>`).join(' ')).join('\n')}</div><div class="rdbar"><button class="say" data-act="say" data-s="${esc(rdS(t))}" aria-label="Écouter le texte">${spk}</button><span>Écoute le texte pour vérifier ta lecture. Tu peux aussi toucher une phrase.${K('ស្ដាប់អត្ថបទ ដើម្បីពិនិត្យការអានរបស់អ្នក។ អ្នកក៏អាចចុចលើប្រយោគមួយបានដែរ។')}</span><button class="slowbtn" data-act="sayslow" data-s="${esc(rdS(t))}">🐢 Plus lentement${K('យឺតៗ')}</button></div>`;
 const dlgHtml=d=>`<div class="dlgbox"><button class="say big" data-act="dlg" aria-label="Écouter le dialogue">${spk}</button><div class="dlgwho">${Object.keys(d.p).map(n=>`<span class="who ${d.p[n]}">${esc(n)}</span>`).join('')}</div><div style="height:8px"></div><button class="slowbtn" data-act="dlgslow">🐢 Plus lentement${K('យឺតៗ')}</button></div>`;
 function docPreview(){const box=$('#lesson');R.q.forEach(it=>{it._o=it._o||shuf([it.a,...it.o])});
- box.innerHTML=head()+`<div class="ex"><div class="kind">D’abord, lis toutes les questions et les réponses.${K('ជាដំបូង អានសំណួរ និងចម្លើយទាំងអស់។')}</div><p style="margin:0 0 10px">Comme ça, tu sauras quoi chercher dans le texte.${K('ដូច្នេះ អ្នកនឹងដឹងថាត្រូវរកអ្វីក្នុងអត្ថបទ។')}</p>${R.q.map((it,i)=>`<div class="oq prev"><h3>${i+1}. ${esc(it.q)}</h3><div class="ch">${it._o.map(o=>`<span>${esc(o)}</span>`).join('')}</div></div>`).join('')}</div><div class="foot" id="foot"><div><button class="btn" data-act="go">J’ai lu les questions : je lis le texte${K('ខ្ញុំបានអានសំណួរហើយ')}</button></div></div>`;box.scrollTop=0}
+ box.innerHTML=head()+`<div class="ex"><div class="kind">D’abord, lis toutes les questions et les réponses.${K('ជាដំបូង អានសំណួរ និងចម្លើយទាំងអស់។')}</div><p style="margin:0 0 10px">Comme ça, tu sauras quoi chercher dans le texte.${K('ដូច្នេះ អ្នកនឹងដឹងថាត្រូវរកអ្វីក្នុងអត្ថបទ។')}</p>${R.q.map((it,i)=>`<div class="oq prev"><h3>${i+1}. ${esc(it.q)}</h3><div class="ch">${it._o.map(o=>`<span>${esc(o)}</span>`).join('')}</div></div>`).join('')}</div><div class="foot" id="foot"><div><button class="btn" data-act="go">J’ai lu les questions : je lis le texte${K('ខ្ញុំបានអានសំណួរហើយ៖ ចូលទៅអានអត្ថបទឥឡូវនេះ')}</button></div></div>`;box.scrollTop=0}
 function oralForm(){const box=$('#lesson'),d=R.q[0].dlg;R.ans={};R.i=0;R.q.forEach(it=>{it._o=it._o||shuf([it.a,...it.o])});
  box.innerHTML=head()+`<div class="ex"><div class="kind">Lis d’abord les questions et les réponses. Puis lance le dialogue : tu peux répondre pendant l’écoute.${K('អានសំណួរ និងចម្លើយជាមុនសិន។ បន្ទាប់មកចាក់កិច្ចសន្ទនា៖ អ្នកអាចឆ្លើយពេលកំពុងស្ដាប់។')}</div><div class="dlgbox sticky">${dlgBar(d)}</div>${R.q.map((it,i)=>`<div class="oq" data-i="${i}"><h3>${i+1}. ${esc(it.q)}</h3><div class="ch">${it._o.map(o=>`<button data-act="oq" data-i="${i}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><div class="oqx"></div></div>`).join('')}</div><div class="foot" id="foot"><div><button class="btn" data-act="oralcheck">Valider mes réponses${K('ផ្ទៀងផ្ទាត់')}</button></div></div>`;box.scrollTop=0}
 const dlgBar=d=>`<div class="dlgrow"><button class="say" data-act="dlg" aria-label="Écouter le dialogue">${spk}</button><div class="dlgwho">${Object.keys(d.p).map(n=>`<span class="who ${d.p[n]}">${esc(n)}</span>`).join('')}</div><button class="slowbtn" data-act="dlgslow">🐢${K('យឺតៗ')}</button></div>`;
@@ -4364,6 +4412,107 @@ function feedback(ok,note){const it=R.q[R.i];let extra='';
  const c=$('.combo');if(c)c.textContent=R.combo>=2?'🔥'+R.combo:''}
 function next(){R.i++;if(R.i>=R.q.length)finish();else show()}
 
+/* ============ VIE DU JARDIN, RÉCOMPENSES, MUSIQUE (v19) ============ */
+/* Rien ici ne change les règles du jeu : seulement ce qu'on voit et ce qu'on entend.
+   Placé avant g3_actions.js dans build3.py (ses variables doivent exister au premier render()). */
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastPt=[innerWidth/2,innerHeight/2];
+addEventListener('pointerdown',e=>{lastPt=[e.clientX,e.clientY];musicKick()},{passive:true});
+
+/* ---------- Sons : petites cloches douces à la place des bips ---------- */
+let sfxBus=null;
+function actx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(!sfxBus){sfxBus=ac.createGain();sfxBus.gain.value=.9;sfxBus.connect(ac.destination)}return ac}
+function bell(f,t,d,v=.16,type='sine',out=sfxBus){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain();o.type=type;o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.01;g2.gain.value=.28;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);o2.connect(g2).connect(g);g.connect(out);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)}
+const SFX={ok:[[880,0,.16],[1320,.07,.3]],ko:[[233,0,.22,.14,'triangle'],[185,.12,.3,.12,'triangle']],win:[[660,0,.2],[880,.1,.2],[1100,.2,.22],[1320,.3,.5]],
+ cash:[[1568,0,.09],[2093,.06,.1],[2637,.12,.32]],tap:[[620,0,.06,.09]],grow:[[523,0,.14],[659,.08,.14],[784,.16,.3]],water:[[1318,0,.07,.1],[988,.05,.09,.1],[784,.11,.16,.1]],
+ bloom:[[523,0,.2],[659,.1,.2],[784,.2,.2],[1047,.3,.6],[1319,.42,.7,.1]],star:[[1175,0,.14,.14],[1760,.06,.4,.12]],coin:[[1976,0,.06,.08],[2637,.04,.16,.08]],drop:[[1400,0,.05,.07],[900,.04,.1,.07]]};
+function fx(kind){if(!S.sound)return;try{actx();const t=ac.currentTime+.01;(SFX[kind]||SFX.tap).forEach(([f,dt,d,v,ty])=>bell(f,t+dt,d,v,ty))}catch(e){}}
+
+/* ---------- Musique du jardin : générée en direct, douce, entre Mékong et Seine ----------
+   Gamme pentatonique (do ré mi sol la) jouée comme un roneat, sur une valse lente à l'accordéon.
+   Seulement dans le jardin (jardin, herbier, carnet) ; coupée pendant les leçons et quand l'appli passe en arrière-plan. */
+const MUS={g:null,on:false,next:0,bar:0,deg:5,id:null};
+const PENT=[0,2,4,7,9],CHORDS=[[0,4,7],[9,0,4],[5,9,0],[7,11,2],[0,4,7],[4,7,11],[5,9,0],[7,11,2]],BEAT=.92;
+const mf=n=>261.63*Math.pow(2,n/12);
+const musicWanted=()=>S.music!==false&&['garden','herb','carnet'].includes(tab)&&!lessonOn&&!document.hidden;
+function roneat(f,t,v){const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain();o.type='sine';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*3.93;g2.gain.value=.22;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0006,t+.9);o.connect(g);o2.connect(g2).connect(g);g.connect(MUS.g);o.start(t);o2.start(t);o.stop(t+1);o2.stop(t+1)}
+function accordion(f,t,d,v){const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1300;const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.09);g.gain.setValueAtTime(v,t+d*.6);g.gain.linearRampToValueAtTime(.0001,t+d);
+ [-6,6].forEach(c=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=c;o.connect(lp);o.start(t);o.stop(t+d+.05)});lp.connect(g).connect(MUS.g)}
+function musBar(t){const ch=CHORDS[MUS.bar%CHORDS.length],quiet=MUS.bar%16>=12;
+ accordion(mf(ch[0]-12),t,BEAT*2.7,.05);                                         // la basse, sur le premier temps
+ if(!quiet)[1,2].forEach(b=>ch.forEach(p=>accordion(mf(p),t+b*BEAT,BEAT*.62,.011)));   // « pom, tchi, tchi » très discret
+ for(let k=0;k<6;k++){if(Math.random()<(quiet?.7:.36))continue;                    // le roneat se promène sur la gamme
+  MUS.deg=Math.max(2,Math.min(11,MUS.deg+[-2,-1,-1,1,1,2][Math.random()*6|0]));roneat(mf(PENT[MUS.deg%5]+12*Math.floor(MUS.deg/5)),t+k*BEAT/2,k%2?.035:.05)}
+ if(MUS.bar%8===7){const d=MUS.deg;[0,1,2].forEach(k=>roneat(mf(PENT[(d+k)%5]+12*Math.floor((d+k)/5)+12),t+BEAT*1.5+k*.16,.03))}   // petite envolée de fin de phrase
+ MUS.bar++}
+function musTick(){if(!MUS.on||!ac)return;while(MUS.next<ac.currentTime+.6){musBar(MUS.next);MUS.next+=BEAT*3}}
+function musicSync(){try{const want=musicWanted();if(want===MUS.on)return;if(want){if(!ac||ac.state!=='running')return;   // démarre au premier geste (règle des navigateurs)
+   if(!MUS.g){MUS.g=ac.createGain();MUS.g.gain.value=0;MUS.g.connect(ac.destination)}MUS.on=true;MUS.next=ac.currentTime+.15;
+   MUS.g.gain.cancelScheduledValues(ac.currentTime);MUS.g.gain.setTargetAtTime(.5,ac.currentTime,.9);MUS.id=MUS.id||setInterval(musTick,200);musTick()}
+  else{MUS.on=false;if(MUS.g){MUS.g.gain.cancelScheduledValues(ac.currentTime);MUS.g.gain.setTargetAtTime(0,ac.currentTime,.25)}}}catch(e){}}
+function musicKick(){if(S.music===false)return;try{actx();if(ac.state!=='running')ac.resume().then(musicSync).catch(()=>{});else musicSync()}catch(e){}}
+setInterval(musicSync,500);document.addEventListener('visibilitychange',musicSync);
+
+/* ---------- Compteurs du haut : ils montent, ils rebondissent, les pièces et les gouttes volent vers eux ---------- */
+const PREV={coins:null,water:null},HOT={};
+function tween(el,from,to,ms=700,pre='',t0=performance.now()){if(!el)return;if(calm()||from===to){el.textContent=pre+to;return}const step=now=>{const p=Math.min(1,Math.max(0,(now-t0)/ms)),e=1-Math.pow(1-p,3);el.textContent=pre+Math.round(from+(to-from)*e);if(p<1&&el.isConnected)requestAnimationFrame(step)};step(performance.now())}
+function flyTo(chip,cls,n){if(calm()||!chip)return;const r=chip.getBoundingClientRect(),[x0,y0]=lastPt;for(let k=0;k<n;k++){const d=document.createElement('i');d.className='fly '+cls;d.style.left=x0+'px';d.style.top=y0+'px';
+  d.style.setProperty('--dx',(r.left+r.width/2-x0)+'px');d.style.setProperty('--dy',(r.top+r.height/2-y0)+'px');d.style.setProperty('--sx',(Math.random()*90-45)+'px');d.style.animationDelay=(k*.06)+'s';document.body.append(d);setTimeout(()=>d.remove(),1100+k*60)}}
+function juiceTop(){try{[['coins','.chip.money','coin'],['water','.chip.drop','wdrop']].forEach(([k,sel,cls])=>{const chip=$(sel),was=PREV[k],now=S[k];PREV[k]=now;if(!chip)return;
+  if(was!==null&&was!==now){HOT[k]={from:was,to:now,t0:performance.now()};if(now>was){flyTo(chip,cls,Math.min(8,Math.max(3,Math.round((now-was)/6))));setTimeout(()=>fx(k==='coins'?'coin':'drop'),420)}}
+  const h=HOT[k],el=h?performance.now()-h.t0:9e9;if(el>750||calm())return;   // un second render() juste après ne coupe pas l'effet
+  const tn=[...chip.childNodes].reverse().find(n=>n.nodeType===3);if(tn){const sp=document.createElement('b');sp.className='num';tn.replaceWith(sp);tween(sp,h.from,h.to,700,'',h.t0)}
+  chip.classList.add(h.to>h.from?'bump':'dip');chip.style.animationDelay=(-el)+'ms'})}catch(e){}}
+
+/* ---------- Jardin vivant : papillons, abeille, oiseau, lumière de l'heure ---------- */
+const bfly=(x,y,c,d,dl)=>`<g class="bf" style="animation-duration:${d}s;animation-delay:-${dl}s;--bx:${x}px;--by:${y}px"><g transform="scale(1.4)"><g class="bw"><path d="M0,0 q-7,-9 -11,-3 q-2,6 11,3z" fill="${c}"/><path d="M0,0 q7,-9 11,-3 q2,6 -11,3z" fill="${c}"/><path d="M0,0 q-5,5 -7,2z M0,0 q5,5 7,2z" fill="${c}" opacity=".7"/></g><path d="M0,-2 v6" stroke="#5a3b2a" stroke-width="1.4" stroke-linecap="round"/></g></g>`;
+function ambient(svg,L){if(calm()||svg.querySelector('.amb'))return;const g=gstats(),h=new Date().getHours(),night=isNight();let o='';
+ if(L==='jardin'){const n=Math.min(4,Math.ceil((g.bf||0)/2));const cols=['#f28aad','#f6c21c','#8fb8ff','#ffffff'];
+  if(!night)for(let k=0;k<n;k++)o+=bfly(50+k*80,286+(k%2)*64,cols[k%4],13+k*3,k*4);
+  if(!night&&g.bf>=3)o+=`<g class="bee" style="--bx:130px;--by:330px"><ellipse rx="4" ry="3" fill="#f6c21c"/><path d="M-1.5,-3 v6 M1.5,-3 v6" stroke="#4a3320" stroke-width="1.2"/><ellipse cx="0" cy="-4" rx="3" ry="2" fill="#fff" opacity=".8" class="bw"/></g>`;
+  if(!night&&g.at>=1)o+=`<g class="bird" style="--bx:-20px;--by:96px"><path d="M-7,0 q3.5,-5 7,0 q3.5,-5 7,0" fill="none" stroke="#6b4a5a" stroke-width="1.6" stroke-linecap="round"/></g>`;
+  if(!night&&h>=17&&h<19)o+=`<rect width="400" height="446" fill="#ff8f4a" opacity=".16" pointer-events="none" style="mix-blend-mode:multiply"/>`;
+  if(!night&&h>=5&&h<8)o+=`<rect width="400" height="446" fill="#ffe2ec" opacity=".22" pointer-events="none"/>`}
+ if(o)svg.insertAdjacentHTML('beforeend',`<g class="amb" pointer-events="none">${o}</g>`)}
+
+/* ---------- Arrosage et croissance ---------- */
+let JQ=[];
+const juiceQ=(z,i,up)=>JQ.push({z,i,up});
+function canPour(el){if(!el||calm())return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='canfx';d.innerHTML=canSVG;d.style.left=(r.left+r.width/2-58)+'px';d.style.top=(r.top-34)+'px';document.body.append(d);setTimeout(()=>d.remove(),900)}
+function burst(el,up){if(!el||calm())return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.45,n=up?12:6;
+ for(let k=0;k<n;k++){const a=Math.PI*2*k/n,s=document.createElement('i');s.className='spark '+(up?'gold':'blue');s.style.left=cx+'px';s.style.top=cy+'px';s.style.setProperty('--dx',Math.cos(a)*(up?46:26)+'px');s.style.setProperty('--dy',Math.sin(a)*(up?46:26)+'px');document.body.append(s);setTimeout(()=>s.remove(),750)}}
+function juiceRender(){try{const sc=$('.scene svg');if(sc)ambient(sc,S.land);
+  const q=JQ;JQ=[];q.forEach(({z,i,up})=>{document.querySelectorAll(z==='*'?'.plot:not(.empty)':`[data-act="plot"][data-z="${z}"][data-i="${i}"]`).forEach(el=>{
+   if(el.classList&&el.classList.contains('plot')){el.classList.add(up?'grewup':'boing')}else{burst(el,up);if(!calm()){const w=document.createElementNS('http://www.w3.org/2000/svg','g');w.setAttribute('class',up?'growin':'nod');while(el.firstChild)w.appendChild(el.firstChild);el.appendChild(w)}}})});
+  musicSync()}catch(e){}}
+
+/* ---------- Fin de leçon : les étoiles tombent une à une, les gains montent ---------- */
+function juiceFinish(st){try{const box=$('#lesson .res');if(!box)return;box.classList.add('juicy');
+  box.querySelectorAll('.bigstars span').forEach((s,k)=>{s.style.animationDelay=(.25+k*.32)+'s';if(!s.classList.contains('off'))setTimeout(()=>fx('star'),250+k*320)});
+  box.querySelectorAll('.tally b').forEach((b,k)=>{const m=b.textContent.match(/^(\D*)(\d+)$/);if(m){b.textContent=m[1]+'0';setTimeout(()=>tween(b,0,+m[2],800,m[1]),700+k*180)}});
+  if(R&&R.combo>=5){const c=document.createElement('div');c.className='grew streak';c.textContent=`🔥 Série de ${R.combo} bonnes réponses !`;box.querySelector('.tally').after(c)}
+  if(st===3&&!calm())setTimeout(()=>petals(30),1100)}catch(e){}}
+
+/* ---------- Objectif du moment : toujours une chose claire à faire ---------- */
+function goalCard(where){try{const g=gstats(),th=thirsty().length,rd=allPlants().filter(([,,p])=>ready(p)).length,seeds=Object.values(S.inv.seeds).reduce((a,n)=>a+(n>0?n:0),0);
+  const free=ZONES.some(z=>S.zones[z.id].on&&S.gz[z.id].some(p=>!p));
+  const sb=SUBS.find(s=>!subIsOpen(s)&&s.need>0),nv=VISITORS.find(v=>v.land===S.land&&!v.comp&&!v.ok(g));
+  let t,km,sub='',pc=null,act='',lab='';
+  const D=day(),qs=quests(),won=qs.filter((q,i)=>!D.cl[i]&&(D[q.k]||0)>=q.g).length;
+  if(won){t=`Défi réussi : viens chercher ta récompense !`;km='បេសកកម្មជោគជ័យ៖ មកទទួលរង្វាន់!';act='home';lab='Récupérer'}
+  else if(rd){t=`${rd} récolte${rd>1?'s':''} prête${rd>1?'s':''} : touche l’arbre qui brille.`;km='មានផ្លែឈើទុំហើយ៖ ចុចលើដើមឈើដែលភ្លឺ';act='garden';lab='Au jardin'}
+  else if(th&&S.water>0){t=`Arrose tes ${th} plante${th>1?'s':''} : il te reste ${S.water} gouttes.`;km='ស្រោចទឹករុក្ខជាតិរបស់អ្នក';act='garden';lab='Au jardin'}
+  else if(th){t=`Tes plantes ont soif : une leçon te donne de l’eau.`;km='រុក្ខជាតិរបស់អ្នកស្រេកទឹក៖ រៀនមេរៀនមួយ ដើម្បីបានទឹក';act='home';lab='Faire une leçon'}
+  else if(seeds&&free){t=`Tu as ${seeds} graine${seeds>1?'s':''} dans ta remise : plante-${seeds>1?'les':'la'} !`;km='អ្នកមានគ្រាប់ពូជ៖ ដាំវាទៅ!';act='garden';lab='Planter'}
+  else if(sb&&g.b<sb.need){t=`Encore ${sb.need-g.b} points de beauté pour ouvrir ${sb.id}.`;km='ត្រូវការពិន្ទុសម្រស់បន្ថែម ដើម្បីបើកកម្រិតថ្មី';pc=g.b/sb.need;sub=`${g.b}/${sb.need} ✿`;act='shop';lab='Boutique'}
+  else if(nv){t=`Prochain visiteur : ${nv.n}. Il faut ${nv.req}.`;km='ភ្ញៀវបន្ទាប់';act='shop';lab='Boutique'}
+  else{t='Ton jardin est en pleine forme. Une leçon pour gagner des gouttes ?';km='សួនច្បាររបស់អ្នកល្អណាស់។ រៀនមេរៀនមួយទៀតទេ?';act='home';lab='Faire une leçon'}
+  if(act===where)lab='';
+  return `<div class="goal"><div class="gi">🎯</div><div class="gt"><small>Objectif${K('គោលដៅ')}</small><b>${esc(t)}</b>${K(km)}${pc!==null?`<div class="bar"><i style="width:${Math.min(100,pc*100)}%"></i></div><small class="gs">${sub}</small>`:''}</div>${lab?`<button class="btn green small" data-act="tab" data-tab="${act}">${lab}</button>`:''}</div>`}catch(e){return ''}}
+function questDots(){try{const D=day(),qs=quests(),dn=qs.filter((q,i)=>D.cl[i]).length;return `<button class="qdots" data-act="tab" data-tab="home"><span>Défis du jour${K('បេសកកម្មប្រចាំថ្ងៃ')}</span>${qs.map((q,i)=>`<i class="${D.cl[i]?'cl':(D[q.k]||0)>=q.g?'ok':''}"></i>`).join('')}<b>${dn}/${qs.length}</b></button>`}catch(e){return ''}}
+
 /* ============ FIN DE LEÇON v3 ============ */
 async function finish(){const pct=R.n?R.first/R.n:1,st=pct>=.9?3:pct>=.7?2:1;let bonus=st*5,msgs=[];const D=day();
  const isDoc=R.mode==='read'||R.mode==='oral';const isL=R.mode==='lesson'||R.mode==='boss'||isDoc;
@@ -4377,6 +4526,7 @@ async function finish(){const pct=R.n?R.first/R.n:1,st=pct>=.9?3:pct>=.7?2:1;let
  const th=thirsty().length;
  const box=$('#lesson');box.innerHTML=`<div class="ex res"><h1>${st===3?'Parfait !':st===2?'Très bien !':'C’est fait !'}</h1><div class="bigstars">${starsHTML(st)}</div><p style="font-weight:800">${esc(R.title)} · ${R.first}/${R.n} du premier coup</p><div class="tally"><div><b>${usd(total)}</b><small>gagnés${K('លុយ')}</small></div><div class="wt"><b>+${wtot}</b><small>gouttes${K('ទឹក')}</small></div><div><b>+${xp}</b><small>XP</small></div></div>${msgs.map(m=>`<div class="grew">${esc(m)}</div>`).join('')}${nd&&allPlants().some(([,,p])=>PL(p.id).k==='t')?`<div class="grew">🌳 Nouveau jour de travail : tes arbres ont grandi.${K('ថ្ងៃរៀនថ្មី៖ ដើមឈើរបស់អ្នកបានដុះធំ')}</div>`:''}<div class="grew">💧 Tu as maintenant ${S.water} gouttes.${th?` ${th} plante${th>1?'s':''} attend${th>1?'ent':''} ton arrosoir !`:''}</div></div><div class="foot"><div style="display:grid;gap:10px"><button class="btn green" data-act="togarden">${th?'Arroser mon jardin':'Voir mon jardin'}${K(th?'ស្រោចទឹកសួនច្បារ':'មើលសួនច្បាររបស់ខ្ញុំ')}</button><button class="btn ghost" data-act="close">Retour au parcours${K('ត្រឡប់ទៅមេរៀន')}</button></div></div>`;
  if(R.mode==='oral'){const d=R.q[0]&&R.q[0].dlg,ex=box.querySelector('.res');if(ex&&d){const det=document.createElement('details');det.className='trans';det.innerHTML='<summary>Lire le dialogue'+K('អានកិច្ចសន្ទនា')+'</summary>'+d.l.map(([w,t])=>`<p><b>${esc(w)} :</b> ${esc(t)}</p>`).join('');ex.append(det)}}
+ juiceFinish(st);
  setTimeout(async()=>{if(up)await modal(`<div style="font-size:60px">🌸</div><h2>Niveau ${level()+1} !</h2>${K('ឡើងកម្រិតថ្មី!')}<p>Tu es maintenant « ${esc(LEVELS[level()][1])} ».</p>${ZONES.filter(z=>z.lvl===level()+1&&landOpen(z.land)).map(z=>`<p style="color:var(--rose)">Nouveau terrain disponible : ${esc(z.n)} !</p>`).join('')}`,[{t:'Merci !'}]);if(mats.length)await celebrate(mats)},900)}
 function close(){const l=$('#lesson');l&&l.remove();lessonOn=false;R=null;$('#nav').classList.remove('hide');render();scrollTo(0,0);checkNewVisitors().then(checkLoreSoon)}
 async function checkLoreSoon(){for(let i=0;i<30;i++){if(!document.querySelector('.modal')&&!lessonOn&&!loreBusy)return checkLore();await new Promise(r=>setTimeout(r,700))}}
@@ -4392,7 +4542,7 @@ async function plotAction(z,i,el){const pl=S.gz[z][i];if(!pl)return plantFlow(z,
  if(isMat(pl))return plantInfo2(z,i);
  if((pl.w||0)>=d.w){toast(`Assez d’eau ! Il faut encore ${d.days-(pl.d||0)} jour(s) de travail.`+KT('ត្រូវការថ្ងៃរៀនបន្ថែម'));return}
  if(S.water<=0){const r=await modal(`<div style="width:90px;margin:0 auto">${canSVG}</div><h2>Ton arrosoir est vide</h2><p>Fais une leçon : chaque bonne réponse du premier coup te donne une goutte d’eau.${K('អស់ទឹកហើយ។ រៀនមេរៀន ដើម្បីបានទឹក។')}</p>`,[{t:'Faire une leçon'+K('រៀនមេរៀន'),c:'green'},{t:'Fermer'+K('បិទ'),c:'ghost'}]);if(r===0){tab='home';render();scrollTo(0,0)}return}
- const res=pourOn(z,i,5);drops(el);fx(res.up?'grow':'water');save();render();
+ const res=pourOn(z,i,5);canPour(el);drops(el);fx(res.up?'grow':'water');save();juiceQ(z,i,res.up);render();
  if(res.m){await celebrate([res.m]);render();checkNewVisitors()}}
 async function plantInfo2(z,i){const pl=S.gz[z][i];if(!pl)return;const d=PL(pl.id),m=isMat(pl);
  const kn=n=>String(n).replace(/\d/g,c=>'០១២៣៤៥៦៧៨៩'[c]);
@@ -4405,7 +4555,7 @@ async function plantInfo2(z,i){const pl=S.gz[z][i];if(!pl)return;const d=PL(pl.i
  if(r===ferts.length){const c=await modal(`<h2>Arracher ${esc(d.n)} ?</h2><p>La parcelle sera libre. La plante est perdue (mais elle reste dans ton herbier).</p>`,[{t:'Annuler'},{t:'Arracher',c:'bad'}]);if(c===1){S.gz[z][i]=null;save();render()}}}
 async function waterAll(){const list=thirsty().sort((a,b)=>(PL(a[2].id).w-(a[2].w||0))-(PL(b[2].id).w-(b[2].w||0)));let tot=0;const mats=[];
  for(const [z,i,pl] of list){if(S.water<=0)break;const r=pourOn(z,i,PL(pl.id).w);tot+=r.g;if(r.m)mats.push(r.m)}
- if(!tot)return;fx('water');drops($('.scene'));save();render();if(mats.length){await celebrate(mats);render();checkNewVisitors()}else toast(`Tu as versé ${tot} gouttes d’eau.`+KT('អ្នកបានស្រោចទឹក'))}
+ if(!tot)return;fx('water');drops($('.scene'));save();juiceQ('*',0,false);render();if(mats.length){await celebrate(mats);render();checkNewVisitors()}else toast(`Tu as versé ${tot} gouttes d’eau.`+KT('អ្នកបានស្រោចទឹក'))}
 
 /* ============ ÉVÉNEMENTS ============ */
 document.addEventListener('click',async e=>{const rw=e.target.closest('.rule b,.rule i');if(rw){const t=rw.textContent.replace(/\s+/g,' ').trim();if(t){speak(t);document.querySelectorAll('.rule .speaking').forEach(x=>x.classList.remove('speaking'));rw.classList.add('speaking');setTimeout(()=>rw.classList.remove('speaking'),1500)}return}const sy=e.target.closest('#view [data-say]');if(sy){speak(sy.dataset.say);return}const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,d=b.dataset;
@@ -4464,7 +4614,7 @@ document.addEventListener('click',async e=>{const rw=e.target.closest('.rule b,.
   if(item==='rare'){if(hash(today())%2){const rp=rarePool(),r=rp[hash(today()+'r')%rp.length];S.inv.seeds[r]=(S.inv.seeds[r]||0)+1;msg+=` et une graine rare : ${PL(r).n} !`}else{S.inv.fert.miracle++;msg+=' et l’engrais miracle !'}}else{S.inv.fert[item]++;msg+=item==='simple'?' et un sac d’engrais':' et du compost bio'}
   save();fx('cash');petals(20);toast(msg);render()}
  if(a==='early'){const r=await modal('<h2>Ouvrir en avance ?</h2><p>Cette unité correspond au cours A2.2 (à partir du 11 janvier 2027).</p>',[{t:'Oui, ouvrir'},{t:'Attendre',c:'ghost'}]);if(r===0){S.early[+d.u]=1;save();render()}}
- if(a==='tg'){S[d.k]=!S[d.k];document.body.classList.toggle('nokm',!S.km);save();render()}
+ if(a==='tg'){S[d.k]=d.k==='music'?S.music===false:!S[d.k];document.body.classList.toggle('nokm',!S.km);save();render()}
  if(a==='bk'){S.lastBackup=new Date().toLocaleDateString('fr-FR');S.bkAt=S.lessons;save();const b64=btoa(unescape(encodeURIComponent(JSON.stringify(S))));const code='JARDIN2:'+b64.length+':'+b64;let ok=false;try{await navigator.clipboard.writeText(code);ok=true}catch(err){}
   if(tab!=='me')tab='me';render();$('#bkbox').innerHTML=`<p style="font-weight:800;margin:14px 0 6px">${ok?'Code copié ! Colle-le dans tes notes ou dans un message.':'Sélectionne tout le code ci-dessous et copie-le :'}</p><textarea class="inp" readonly rows="4" style="font-size:12px">${esc(code)}</textarea>`;const ta=$('#bkbox textarea');ta.addEventListener('focus',()=>ta.select());if(!ok){ta.focus();ta.select()}else toast('Code de sauvegarde copié !')}
  if(a==='rs'){$('#bkbox').innerHTML=`<p style="font-weight:800;margin:14px 0 6px">Colle ton code ici :</p><textarea class="inp" id="rsin" rows="4" style="font-size:16px" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="JARDIN…"></textarea><div style="display:grid;gap:10px;margin-top:10px"><button class="btn ghost" data-act="rspaste">Coller le code${K('បិទភ្ជាប់លេខកូដ')}</button><button class="btn" data-act="rsgo">Restaurer${K('យកមកវិញ')}</button></div>`;$('#rsin').focus()}
@@ -4491,7 +4641,7 @@ async function intro(){if(!S.intro||S.welcome3)return;S.intro=0;save();
  ${step(4,'Un beau jardin attire des visiteurs et ouvre de nouveaux terrains.','សួនច្បារស្អាត នាំភ្ញៀវមកលេង ហើយបើកដីថ្មី។')}
  ${step(5,'Chaque jour, 3 défis te donnent des cadeaux.','រៀងរាល់ថ្ងៃ មានបេសកកម្ម ៣ ដែលផ្ដល់រង្វាន់។')}
  <p class="intro" style="font-size:13px">Tu peux cacher le khmer dans l’onglet « Moi ».<span class="kmalways" lang="km">អ្នកអាចបិទភាសាខ្មែរនៅក្នុងផ្ទាំង « Moi »។</span></p>`,[{t:'C’est parti !<span class="kmalways" lang="km">ចាប់ផ្ដើម!</span>',c:'green'}])}
-function render(){top();const nt=tab==='herb'||tab==='carnet'?'garden':tab;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===nt));$('#view').innerHTML=perso({home,garden,shop,review,me,herb,carnet}[tab]());if(tab==='me'){const i=$('#nm');i.addEventListener('change',()=>{S.name=i.value.trim()||DEFNAME||'toi';save();top()});const vx=$('#voix');vx&&vx.addEventListener('change',()=>{S.voice=vx.value;save();speak('Bonjour ! Voici ma voix.')})}}
+function render(){top();const nt=tab==='herb'||tab==='carnet'?'garden':tab;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===nt));$('#view').innerHTML=perso({home,garden,shop,review,me,herb,carnet}[tab]());if(tab==='me'){const i=$('#nm');i.addEventListener('change',()=>{S.name=i.value.trim()||DEFNAME||'toi';save();top()});const vx=$('#voix');vx&&vx.addEventListener('change',()=>{S.voice=vx.value;save();speak('Bonjour ! Voici ma voix.')})}juiceRender()}
 document.body.classList.toggle('nokm',!S.km);day();save();render();welcome3().then(askName).then(intro).then(welcome4).then(checkLoreSoon);
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}}catch(e){}
 
