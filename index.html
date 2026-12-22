@@ -56,6 +56,10 @@
 .goal .gt>b{display:block;font-size:15px;line-height:1.25}.goal .bar{height:8px;margin-top:6px}.goal .gs{font-weight:800;color:var(--soft);font-size:12px}.goal .btn{flex:none}
 .qdots{display:flex;align-items:center;gap:7px;width:100%;margin-top:8px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:800;font-size:13px;cursor:pointer;text-align:left}
 .qdots span{flex:1}.qdots i{width:13px;height:13px;border-radius:50%;border:2px solid var(--line)}.qdots i.ok{background:var(--gold);border-color:var(--gold);animation:glow 1.2s ease-in-out infinite alternate}.qdots i.cl{background:var(--leaf);border-color:var(--leaf)}.qdots b{color:var(--soft)}
+/* ===== v20 : aménager le jardin ===== */
+.scene.arr{outline:3px dashed var(--gold);outline-offset:3px}.scene.arr svg{touch-action:none;user-select:none;-webkit-user-select:none}.scene.arr svg *{animation:none!important;pointer-events:none}.scene.arr .amb{display:none}
+.scene.arr g[data-mv]{cursor:grab;outline:none}.scene.arr g[data-mv]:focus-visible,.scene.arr g.drag{cursor:grabbing;filter:drop-shadow(0 0 5px #ffb400) drop-shadow(0 0 2px #fff)}
+.arrn{text-align:center;font-weight:800;margin:12px 0;min-height:44px}.arrb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.arrb .btn{font-size:15px;padding:10px 8px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -3870,40 +3874,41 @@ const SLOTS=(()=>{const xp=y=>110+(y-200)/240*90+12*Math.sin((y-200)/240*Math.PI
 function sign(x,y,txt,sub){return `<g transform="translate(${x},${y})"><rect x="-1.5" y="0" width="3" height="14" fill="#8a5a3c"/><rect x="-46" y="-22" width="92" height="${sub?26:18}" rx="4" fill="#fff6e8" stroke="#8a5a3c"/><text x="0" y="-9" text-anchor="middle" font-size="8.5" font-weight="900" fill="#8a4a5c" font-family="Nunito">${esc(txt)}</text>${sub?`<text x="0" y="1" text-anchor="middle" font-size="7.5" font-weight="800" fill="#8a5a78" font-family="Nunito">${esc(sub)}</text>`:''}</g>`}
 function slotG(z,i,s,x,y){const pl=S.gz[z][i];const inner=pl?plantG(pl,z,true):(z==='eau'?`<circle r="3" fill="#fff" opacity=".5" class="rip"/>`:`<g opacity=".55">${mound}</g><path d="M-3,-6 h6 M0,-9 v6" stroke="#8a5a3c" stroke-width="1.5"/>`);
  const glow=pl&&ready(pl)?`<circle cx="0" cy="-34" r="26" fill="#ffd36b" opacity=".35" class="glow"/>`:'';
- return `<g transform="translate(${x},${y}) scale(${s})" data-act="plot" data-z="${z}" data-i="${i}" style="cursor:pointer">${glow}<rect x="-18" y="-60" width="36" height="66" fill="transparent"/>${inner}</g>`}
+ return `<g transform="translate(${x},${y}) scale(${s})" data-act="plot" data-mv="${z}.${i}" data-z="${z}" data-i="${i}" style="cursor:pointer">${glow}<rect x="-18" y="-60" width="36" height="66" fill="transparent"/>${inner}</g>`}
 function sceneSVG(){const night=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
  const Z=S.zones,u=unlocked().map(v=>v.id);let o=`<svg viewBox="0 0 400 446" role="img" aria-label="Le jardin de ${esc(S.name)}">`;
  o+=night?Array.from({length:22},(_,i)=>`<circle cx="${(i*73)%400}" cy="${(i*37)%90+8}" r="${i%3?1:1.6}" fill="#fff" opacity=".7"/>`).join('')+'<circle cx="350" cy="36" r="15" fill="#fbe7b0"/><circle cx="357" cy="31" r="13" fill="#2a1636"/>':'<circle cx="350" cy="38" r="20" fill="#ffd36b"/><circle cx="350" cy="38" r="32" fill="#ffd36b" opacity=".22" class="glow"/>';
  o+=`<g class="cl" style="animation-duration:70s"><path d="M0,40 q8,-14 22,-6 q10,-12 24,0 q12,0 10,10 h-56z" fill="#fff" opacity="${night?.15:.85}"/></g><g class="cl" style="animation-duration:95s;animation-delay:-40s"><path d="M0,70 q6,-10 18,-5 q8,-9 19,0 q9,0 8,8 h-45z" fill="#fff" opacity="${night?.12:.7}"/></g>`;
- if(S.dec.lanternes)o+=`<g transform="translate(200,166)">${DECSVG.lanternes}</g>`;
+ if(S.dec.lanternes)mv('d.lanternes',200,166,DECSVG.lanternes);
  o+=`<path d="M0,128 Q100,98 200,118 T400,108 V446 H0Z" fill="${night?'#2e4a35':'#bfe3c4'}"/><path d="M0,168 Q120,146 260,162 T400,156 V446 H0Z" fill="${night?'#25402c':'#a6d8ae'}"/><path d="M0,230 Q200,212 400,226 V446 H0Z" fill="${night?'#20382a':'#93cc9d'}"/>`;
  o+=`<path d="${Array.from({length:25},(_,k)=>{const y=446-k*10;return (k?'L':'M')+(SLOTS.xp(y)-14).toFixed(1)+','+y}).join(' ')} ${Array.from({length:25},(_,k)=>{const y=206+k*10;return 'L'+(SLOTS.xp(y)+14).toFixed(1)+','+y}).join(' ')}Z" fill="${night?'#5b5140':'#ead7ae'}" opacity=".9"/>`;
- if(S.dec.nichoir)o+=`<g transform="translate(390,176)">${DECSVG.nichoir}</g>`;
+ if(S.dec.nichoir)mv('d.nichoir',390,176,DECSVG.nichoir);
  /* serre */
  const so=Z.serre.on;o+=`<g opacity="${so?1:.4}"><rect x="16" y="160" width="180" height="40" fill="#c9a27e"/><path d="M16,160 h180" stroke="#a5793f" stroke-width="2"/>`;
- if(so)S.gz.serre.forEach((_,i)=>{const [x,y,s]=SLOTS.serre[i];o+=slotG('serre',i,s,x,y)});
+ if(so)S.gz.serre.forEach((_,i)=>{const [x,y,s]=slotAt('serre',i,SLOTS.serre[i]);o+=slotG('serre',i,s,x,y)});
  o+=`<path d="M16,160 L16,120 L106,92 L196,120 L196,160Z" fill="#d8f0f7" opacity=".35" stroke="#fff" stroke-width="2"/>${[46,76,106,136,166].map(x=>`<path d="M${x},${x<106?120-(x-16)*28/90:92+(x-106)*28/90} V200" stroke="#fff" stroke-width="1.4" opacity=".8"/>`).join('')}<path d="M16,140 L196,140" stroke="#fff" stroke-width="1.2" opacity=".7"/><rect x="96" y="168" width="20" height="32" fill="#d8f0f7" opacity=".6" stroke="#fff"/></g>`;
  if(!so)o+=sign(106,150,'La serre','Niveau '+ZN('serre').lvl+' · '+usd(ZN('serre').unlock));
  /* verger */
- if(Z.verger.on){S.gz.verger.forEach((_,i)=>{const [x,y,s]=SLOTS.verger[i];if(i<4)o+=slotG('verger',i,s,x,y)})}
+ if(Z.verger.on){S.gz.verger.forEach((_,i)=>mvSlot('verger',i,SLOTS.verger[i]))}
  else o+=`<g opacity=".7">${[220,260,300,340,380].map(x=>`<rect x="${x-1.5}" y="176" width="3" height="18" fill="#a5793f"/>`).join('')}<path d="M210,182 H392 M210,189 H392" stroke="#a5793f" stroke-width="2"/></g>`+sign(300,166,'Le verger','Niveau '+ZN('verger').lvl+' · '+usd(ZN('verger').unlock));
- if(S.dec.fontaine)o+=`<g transform="translate(204,220)">${DECSVG.fontaine}</g>`;
- if(Z.verger.on)S.gz.verger.forEach((_,i)=>{const [x,y,s]=SLOTS.verger[i];if(i>=4)o+=slotG('verger',i,s,x,y)});
- if(S.dec.banc)o+=`<g transform="translate(62,218)">${DECSVG.banc}</g>`;
+ if(S.dec.fontaine)mv('d.fontaine',204,220,DECSVG.fontaine);
+ if(S.dec.banc)mv('d.banc',62,218,DECSVG.banc);
  const V={voisine:[56,214],herisson:[384,222],touristes:[230,226],photographe:[132,228],mesange:[392,130]};
- ['voisine','herisson','touristes','photographe','mesange'].forEach(id=>{if(u.includes(id)){const [x,y]=V[id];o+=`<g transform="translate(${x},${y})"><g class="vb" style="animation-delay:-2.1s">${VISSVG[id]}</g></g>`}});
+ ['voisine','herisson','touristes','photographe','mesange'].forEach(id=>{if(u.includes(id)){const [x,y]=V[id];mv('v.'+id,x,y,`<g class="vb" style="animation-delay:-2.1s">${VISSVG[id]}</g>`)}});
  /* jardin d'eau */
- if(Z.eau.on){o+=`<ellipse cx="300" cy="274" rx="92" ry="36" fill="#9c8c7a"/><ellipse cx="300" cy="272" rx="86" ry="32" fill="#7cc3e6"/><ellipse cx="270" cy="262" rx="26" ry="4" fill="#fff" opacity=".4" class="rip"/><ellipse cx="330" cy="284" rx="18" ry="3" fill="#fff" opacity=".35" class="rip" style="animation-delay:-1.5s"/>`;S.gz.eau.forEach((_,i)=>{const [x,y,s]=SLOTS.eau[i];o+=slotG('eau',i,s,x,y)});if(u.includes('grenouille'))o+=`<g transform="translate(232,278)"><g class="hop" style="animation-delay:-4.2s">${VISSVG.grenouille}</g></g>`}
+ if(Z.eau.on){o+=`<ellipse cx="300" cy="274" rx="92" ry="36" fill="#9c8c7a"/><ellipse cx="300" cy="272" rx="86" ry="32" fill="#7cc3e6"/><ellipse cx="270" cy="262" rx="26" ry="4" fill="#fff" opacity=".4" class="rip"/><ellipse cx="330" cy="284" rx="18" ry="3" fill="#fff" opacity=".35" class="rip" style="animation-delay:-1.5s"/>`;S.gz.eau.forEach((_,i)=>mvSlot('eau',i,SLOTS.eau[i]));if(u.includes('grenouille'))mv('v.grenouille',232,278,`<g class="hop" style="animation-delay:-4.2s">${VISSVG.grenouille}</g>`)}
  else o+=`<ellipse cx="300" cy="272" rx="86" ry="32" fill="none" stroke="#7fae8e" stroke-width="2" stroke-dasharray="6 6"/>`+sign(300,268,'Le jardin d’eau','Niveau '+ZN('eau').lvl+' · '+usd(ZN('eau').unlock));
  /* massifs */
- const ms=S.gz.massif.map((_,i)=>[i,...SLOTS.massif[i]]).sort((a,b)=>a[2]-b[2]);
- let lastRow=null;ms.forEach(([i,x,y,s])=>{if(y!==lastRow){lastRow=y;const xs=ms.filter(m=>m[2]===y).map(m=>m[1]);o+=`<rect x="${Math.min(...xs)-20}" y="${y-5}" width="${Math.max(...xs)-Math.min(...xs)+40}" height="10" rx="5" fill="${night?'#4a3324':'#8a5a3c'}" opacity=".55"/>`}o+=slotG('massif',i,s,x,y)});
- if(S.dec.nain)o+=`<g transform="translate(200,302)">${DECSVG.nain}</g>`;
+ const ms=S.gz.massif.map((_,i)=>[i,...SLOTS.massif[i]]).sort((a,b)=>a[2]-b[2]),fixe=ms.filter(m=>!posOf('massif.'+m[0])),moved=fixe.length<ms.length;
+ [...new Set(fixe.map(m=>m[2]))].forEach(y=>{const xs=fixe.filter(m=>m[2]===y).map(m=>m[1]).sort((a,b)=>a-b),runs=[];xs.forEach(x=>{const r=runs[runs.length-1];if(r&&(!moved||x-r[1]<=40))r[1]=x;else runs.push([x,x])});runs.forEach(([a,b])=>o+=`<rect x="${a-20}" y="${y-5}" width="${b-a+40}" height="10" rx="5" fill="${night?'#4a3324':'#8a5a3c'}" opacity=".55"/>`)});
+ ms.forEach(([i,...d])=>mvSlot('massif',i,d));
+ if(S.dec.nain)mv('d.nain',200,302,DECSVG.nain);
  o+=`<g transform="translate(24,246)"><rect x="-2" y="0" width="4" height="18" fill="#8a5a3c"/><rect x="-22" y="-16" width="44" height="18" rx="4" fill="#fff6e8" stroke="#8a5a3c"/><text x="0" y="-3" text-anchor="middle" font-size="8.5" font-weight="900" fill="#8a4a5c" font-family="Nunito">${esc(S.name)}</text></g>`;
- if(S.dec.ruche)o+=`<g transform="translate(22,300)">${DECSVG.ruche}</g>`;
- if(S.dec.puits)o+=`<g transform="translate(22,354)">${DECSVG.puits}</g>`;
- if(S.dec.epouvantail)o+=`<g transform="translate(22,410)">${DECSVG.epouvantail}</g>`;
- if(S.dec.arche)o+=`<g transform="translate(198,446)">${DECSVG.arche}</g>`;
+ if(S.dec.ruche)mv('d.ruche',22,300,DECSVG.ruche);
+ if(S.dec.puits)mv('d.puits',22,354,DECSVG.puits);
+ if(S.dec.epouvantail)mv('d.epouvantail',22,410,DECSVG.epouvantail);
+ if(S.dec.arche)mv('d.arche',198,446,DECSVG.arche);
+ o+=flushScene();
  if(u.includes('papillons'))o+=`<g transform="translate(150,236)"><g class="flit" style="animation-delay:-1.3s">${VISSVG.papillons}</g></g><g transform="translate(300,330)"><g class="flit" style="animation-delay:-3.4s">${VISSVG.papillons}</g></g>`;
  if(u.includes('abeilles'))o+=`<g transform="translate(48,286)"><g class="flit fast" style="animation-delay:-0.5s">${VISSVG.abeilles}</g></g>`;
  if(night)o+=Array.from({length:12},(_,i)=>`<circle cx="${(i*67+30)%380+10}" cy="${(i*53)%200+220}" r="1.8" fill="#fff59d" class="ff" style="animation-delay:-${i*.37}s"/>`).join('');
@@ -3954,7 +3959,7 @@ const SLOTS2={sousbois:[[56,360,.8],[116,356,.8],[176,362,.8],[236,358,.8],[296,
  temple:[[232,232,.66],[278,236,.66],[324,232,.66],[256,268,.72],[302,272,.72],[348,266,.72]],
  cratere:[[60,336,.8],[124,340,.8],[188,334,.8],[252,340,.8],[316,336,.8],[92,392,.9],[162,396,.9],[232,392,.9],[302,398,.9],[368,374,.85]],
  dome:[[150,236,.62],[200,230,.62],[250,236,.62],[170,266,.7],[220,268,.7],[270,262,.7]]};
-const zoneSlots=(z,from=0,to=99)=>S.zones[z].on?S.gz[z].map((_,i)=>i).filter(i=>i>=from&&i<to).map(i=>{const [x,y,s]=SLOTS2[z][i];return slotG(z,i,s,x,y)}).join(''):'';
+const zoneSlots=z=>S.zones[z].on&&S.gz[z].forEach((_,i)=>mvSlot(z,i,SLOTS2[z][i]));
 function jungleSVG(){const night=isNight(),u=unlocked().map(v=>v.id),Z=S.zones;let o=`<svg viewBox="0 0 400 446" role="img" aria-label="La jungle de ${esc(S.name)}">`;
  o+=`<defs><linearGradient id="jg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night?'#12261c':'#cfeedd'}"/><stop offset="1" stop-color="${night?'#1d3a28':'#a9dcb8'}"/></linearGradient></defs><rect width="400" height="446" fill="url(#jg)"/>`;
  o+=night?'<circle cx="330" cy="44" r="14" fill="#fbe7b0"/>':'<circle cx="330" cy="48" r="22" fill="#fff3b0" opacity=".9"/>';
@@ -3962,26 +3967,27 @@ function jungleSVG(){const night=isNight(),u=unlocked().map(v=>v.id),Z=S.zones;l
  o+=`<path d="M0,150 L50,96 L95,132 L150,80 L210,128 L262,86 L320,124 L370,92 L400,112 V446 H0Z" fill="${night?'#1f4a30':'#7fbf8f'}" opacity=".8"/><path d="M0,176 Q80,140 170,166 T400,150 V446 H0Z" fill="${night?'#22422c':'#6aae7a'}"/>`;
  /* temple */
  const to=Z.temple.on;o+=`<g opacity="${to?1:.55}"><rect x="226" y="150" width="150" height="62" fill="${night?'#5a5448':'#a89f94'}"/><path d="M226,150 L250,120 L352,120 L376,150Z" fill="${night?'#6a6356':'#b8b0a4'}"/><path d="M282,120 L292,92 L310,92 L320,120Z" fill="${night?'#6a6356':'#c2bab0'}"/>${[244,268,292,316,340,358].map(x=>`<rect x="${x}" y="160" width="10" height="16" fill="${night?'#3a362e':'#7f776c'}"/>`).join('')}<rect x="290" y="180" width="22" height="32" fill="${night?'#2a2620':'#5f574c'}"/><path d="M226,150 Q214,182 222,214 M376,150 Q392,182 380,214 M300,92 Q330,110 340,150" stroke="${night?'#3f6f42':'#5f9f62'}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
- if(S.dec.statue)o+=`<g transform="translate(206,222)">${DECSVG.statue}</g>`;
- if(to)o+=zoneSlots('temple');else o+=sign(300,190,'Le temple perdu',usd(ZN('temple').unlock));
+ if(S.dec.statue)mv('d.statue',206,222,DECSVG.statue);
+ if(to)zoneSlots('temple');else o+=sign(300,190,'Le temple perdu',usd(ZN('temple').unlock));
  /* rivière */
  o+=`<path d="M0,286 Q90,272 160,294 T400,280 L400,314 Q300,328 200,312 T0,324Z" fill="${night?'#2f5f7f':'#7cc3e6'}"/><path d="M30,298 q20,-4 40,0 M210,304 q24,-5 46,0" stroke="#fff" stroke-width="2" opacity=".5" class="rip"/>`;
  if(S.lore.travel==='pirogue')o+=`<g transform="translate(120,306)"><path d="M-26,-4 Q0,6 26,-4 L22,2 Q0,10 -22,2Z" fill="#8a5a3c"/><path d="M-10,-4 L-10,-16 L4,-6Z" fill="#f2e2c9"/></g>`;
- if(S.dec.pont)o+=`<g transform="translate(180,300)">${DECSVG.pont}</g>`;
- if(S.dec.cascade)o+=`<g transform="translate(40,296)">${DECSVG.cascade}</g>`;
- if(u.includes('tortue'))o+=`<g transform="translate(84,306)"><g class="vb slow" style="animation-delay:-2.1s">${VISSVG.tortue}</g></g>`;
+ if(S.dec.pont)mv('d.pont',180,300,DECSVG.pont);
+ if(S.dec.cascade)mv('d.cascade',40,296,DECSVG.cascade);
+ if(u.includes('tortue'))mv('v.tortue',84,306,`<g class="vb slow" style="animation-delay:-2.1s">${VISSVG.tortue}</g>`);
  /* grands arbres */
  const bigTree=(x,f)=>`<g transform="translate(${x},0)"><path d="M-12,446 L-8,120 L8,120 L12,446Z" fill="${night?'#3a2a1e':'#6d4630'}"/><path d="M-8,180 Q-30,210 -40,250 M8,160 Q30,190 34,230" stroke="${night?'#3a2a1e':'#6d4630'}" stroke-width="5" fill="none"/>${[[-30,110,40],[18,96,44],[-4,70,40],[40,130,30],[-46,140,28]].map(([cx,cy,r])=>`<circle cx="${cx*f}" cy="${cy}" r="${r}" fill="${night?'#1f4a2c':'#3f8f57'}"/>`).join('')}<path d="M${-20*f},130 Q${-28*f},200 ${-18*f},260" stroke="${night?'#2f5f3a':'#5f9f62'}" stroke-width="2.4" fill="none"/></g>`;
  o+=bigTree(-6,1)+bigTree(408,-1);
- if(S.dec.hamac)o+=`<g transform="translate(360,318)">${DECSVG.hamac}</g>`;
- if(u.includes('calao'))o+=`<g transform="translate(46,118)"><g class="vb" style="animation-delay:-4.2s">${VISSVG.calao}</g></g>`;
- if(u.includes('gibbon'))o+=`<g transform="translate(364,170)"><g class="vb" style="animation-delay:-1.3s">${VISSVG.gibbon}</g></g>`;
- if(u.includes('morpho'))o+=`<g transform="translate(150,250)"><g class="flit" style="animation-delay:-3.4s">${VISSVG.morpho}</g></g>`;
+ if(S.dec.hamac)mv('d.hamac',360,318,DECSVG.hamac);
+ if(u.includes('calao'))mv('v.calao',46,118,`<g class="vb" style="animation-delay:-4.2s">${VISSVG.calao}</g>`);
+ if(u.includes('gibbon'))mv('v.gibbon',364,170,`<g class="vb" style="animation-delay:-1.3s">${VISSVG.gibbon}</g>`);
+ if(u.includes('morpho'))mv('v.morpho',150,250,`<g class="flit" style="animation-delay:-3.4s">${VISSVG.morpho}</g>`);
  /* sous-bois */
  o+=`<path d="M0,322 Q200,310 400,324 V446 H0Z" fill="${night?'#1d3a26':'#5fa06c'}"/>`;
- if(Z.sousbois.on)o+=zoneSlots('sousbois');
- if(u.includes('domrei'))o+=`<g transform="translate(376,444)"><g class="vb" style="animation-delay:-0.5s">${VISSVG.domrei}</g></g>`;
- if(u.includes('sokha'))o+=`<g transform="translate(30,444)"><g class="vb" style="animation-delay:-2.6s">${VISSVG.sokha}</g></g>`;
+ if(Z.sousbois.on)zoneSlots('sousbois');
+ if(u.includes('domrei'))mv('v.domrei',376,444,`<g class="vb" style="animation-delay:-0.5s">${VISSVG.domrei}</g>`);
+ if(u.includes('sokha'))mv('v.sokha',30,444,`<g class="vb" style="animation-delay:-2.6s">${VISSVG.sokha}</g>`);
+ o+=flushScene();
  [[20,440],[386,430],[140,444],[270,446]].forEach(([x,y],i)=>o+=`<g transform="translate(${x},${y})"><path d="M0,0 Q-14,-20 -20,-36 M0,0 Q4,-24 2,-40 M0,0 Q14,-18 22,-30" stroke="${night?'#2f5f3a':'#3f8f57'}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`);
  if(night)o+=Array.from({length:16},(_,i)=>`<circle cx="${(i*67)%400}" cy="${200+(i*53)%220}" r="1.8" fill="#f6f08a" class="glow" style="animation-delay:-${i%5}s"/>`).join('');
  return o+'</svg>'}
@@ -3989,22 +3995,23 @@ function spaceSVG(){const u=unlocked().map(v=>v.id),Z=S.zones;let o=`<svg viewBo
  o+=`<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0b2a"/><stop offset="1" stop-color="#2b2060"/></linearGradient><radialGradient id="ea" cx=".35" cy=".35"><stop offset="0" stop-color="#8fd0ef"/><stop offset="1" stop-color="#2f6fb8"/></radialGradient></defs><rect width="400" height="446" fill="url(#sg)"/>`;
  o+=Array.from({length:60},(_,i)=>`<circle cx="${(i*97)%400}" cy="${(i*41)%300}" r="${i%7?.8:1.6}" fill="#fff" opacity="${.4+(i%4)*.15}"${i%9?'':' class="glow"'}/>`).join('');
  o+=`<circle cx="336" cy="70" r="40" fill="url(#ea)"/><path d="M308,58 q14,-10 26,0 q6,12 -6,18 q-14,4 -20,-18Z M340,84 q10,-6 18,4 q-4,10 -16,6Z" fill="#7fcf93" opacity=".85"/><circle cx="336" cy="70" r="46" fill="none" stroke="#8fd0ef" stroke-width="3" opacity=".25"/>`;
- if(S.dec.anneaux)o+=`<g transform="translate(70,84)">${DECSVG.anneaux}</g>`;
+ if(S.dec.anneaux)mv('d.anneaux',70,84,DECSVG.anneaux);
  if(u.includes('filantes'))o+=`<g transform="translate(200,50)">${VISSVG.filantes}</g>`;
  /* sol lunaire */
  o+=`<path d="M0,250 Q100,232 200,246 T400,240 V446 H0Z" fill="#8a8698"/><path d="M0,300 Q200,284 400,298 V446 H0Z" fill="#a19dad"/>${[[60,270,22],[330,276,18],[200,430,30],[360,420,16]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.35}" fill="#77738a"/><ellipse cx="${x}" cy="${y-1.5}" rx="${r*.8}" ry="${r*.25}" fill="#6a667c"/>`).join('')}`;
  /* dôme */
- const dz=Z.dome.on;o+=`<rect x="96" y="268" width="208" height="12" rx="4" fill="#cfc9c0"/><path d="M100,270 A100,100 0 0 1 300,270 Z" fill="#bfe6ff" opacity="${dz?.12:.06}"/>`;if(dz)o+=zoneSlots('dome');
+ const dz=Z.dome.on;o+=`<rect x="96" y="268" width="208" height="12" rx="4" fill="#cfc9c0"/><path d="M100,270 A100,100 0 0 1 300,270 Z" fill="#bfe6ff" opacity="${dz?.12:.06}"/>`;if(dz)o+=S.gz.dome.map((_,i)=>[i,slotAt('dome',i,SLOTS2.dome[i])]).sort((a,b)=>a[1][1]-b[1][1]).map(([i,[x,y,s]])=>slotG('dome',i,s,x,y)).join('');
  o+=`<path d="M100,270 A100,100 0 0 1 300,270" fill="none" stroke="#dff3ff" stroke-width="2.5" opacity=".8"/><path d="M130,220 Q160,190 200,184" stroke="#fff" stroke-width="3" opacity=".35" fill="none"/>`;
  if(!dz)o+=sign(200,236,'Le dôme de verre',usd(ZN('dome').unlock));
- if(u.includes('meduse'))o+=`<g transform="translate(110,196)"><g class="flit slow" style="animation-delay:-1.8s">${VISSVG.meduse}</g></g>`;
- if(S.dec.antenne)o+=`<g transform="translate(372,262)">${DECSVG.antenne}</g>`;
- if(S.dec.telescope)o+=`<g transform="translate(326,282)">${DECSVG.telescope}</g>`;
- if(S.dec.fusee)o+=`<g transform="translate(40,300)">${DECSVG.fusee}</g>`;
- if(Z.cratere.on)o+=zoneSlots('cratere');
- if(u.includes('lea'))o+=`<g transform="translate(206,440)"><g class="vb" style="animation-delay:-3.9s">${VISSVG.lea}</g></g>`;
- if(u.includes('robot'))o+=`<g transform="translate(350,442)"><g class="vb" style="animation-delay:-0.0s">${VISSVG.robot}</g></g>`;
- if(u.includes('bloup'))o+=`<g transform="translate(30,440)"><g class="vb" style="animation-delay:-2.1s">${VISSVG.bloup}</g></g>`;
+ if(u.includes('meduse'))mv('v.meduse',110,196,`<g class="flit slow" style="animation-delay:-1.8s">${VISSVG.meduse}</g>`);
+ if(S.dec.antenne)mv('d.antenne',372,262,DECSVG.antenne);
+ if(S.dec.telescope)mv('d.telescope',326,282,DECSVG.telescope);
+ if(S.dec.fusee)mv('d.fusee',40,300,DECSVG.fusee);
+ if(Z.cratere.on)zoneSlots('cratere');
+ if(u.includes('lea'))mv('v.lea',206,440,`<g class="vb" style="animation-delay:-3.9s">${VISSVG.lea}</g>`);
+ if(u.includes('robot'))mv('v.robot',350,442,`<g class="vb" style="animation-delay:-0.0s">${VISSVG.robot}</g>`);
+ if(u.includes('bloup'))mv('v.bloup',30,440,`<g class="vb" style="animation-delay:-2.1s">${VISSVG.bloup}</g>`);
+ o+=flushScene();
  return o+'</svg>'}
 const sceneFor=l=>l==='jungle'?jungleSVG():l==='espace'?spaceSVG():sceneSVG();
 /* fonds des leçons : jungle et espace */
@@ -4040,12 +4047,13 @@ const newDay=()=>({d:today(),xp:0,lessons:0,first:0,s2:0,s3:0,boss:0,rev:0,xok:0
 const fresh=()=>({v:3,name:DEFNAME,coins:40,water:20,earned:0,xp:0,streak:0,last:'',stars:{},errors:{},sound:true,music:true,slow:false,early:{},lessons:0,bkAt:0,lastBackup:'',updated:0,
  zones:Object.fromEntries(ZONES.map(z=>[z.id,{on:z.id==='massif'?1:0,cap:z.start}])),
  gz:Object.fromEntries(ZONES.map(z=>[z.id,Array(z.start).fill(null)])),subOpen:{},land:'jardin',lore:{ch:1,pages:{},comp:{jungle:'',espace:''},travel:'',fin:0},
- inv:{seeds:{marguerite:1,tulipe:1},fert:{simple:1,bio:0,miracle:0}},dec:{},act:{days:0,last:''},vis:{last:'',seen:{},wlast:''},day:newDay(),harvests:0,herb:{},herbDone:{},offer:{d:'',bought:0},welcome3:0,km:true,intro:1});
+ inv:{seeds:{marguerite:1,tulipe:1},fert:{simple:1,bio:0,miracle:0}},dec:{},act:{days:0,last:''},vis:{last:'',seen:{},wlast:''},day:newDay(),harvests:0,herb:{},herbDone:{},pos:{},offer:{d:'',bought:0},welcome3:0,km:true,intro:1});
 function normalize(o){const n=Object.assign(fresh(),o);const f=fresh();
  n.zones=Object.assign({},f.zones,o.zones||{});ZONES.forEach(z=>{n.zones[z.id]=Object.assign({},f.zones[z.id],(o.zones||{})[z.id]||{})});
  n.gz=Object.assign({},f.gz,o.gz||{});ZONES.forEach(z=>{let a=Array.isArray(n.gz[z.id])?n.gz[z.id].slice():[];a=a.map(p=>p&&PL(p.id)?p:null);while(a.length<n.zones[z.id].cap)a.push(null);n.gz[z.id]=a});
  n.inv={seeds:Object.assign({},(o.inv||{}).seeds||{}),fert:Object.assign({simple:0,bio:0,miracle:0},(o.inv||{}).fert||{})};
  n.act=Object.assign({days:0,last:''},o.act||{});n.vis=Object.assign({last:'',seen:{},wlast:''},o.vis||{});n.dec=Object.assign({},o.dec||{});n.herb=Object.assign({},o.herb||{});n.herbDone=Object.assign({},o.herbDone||{});n.offer=Object.assign({d:'',bought:0},o.offer||{});n.subOpen=Object.assign({},o.subOpen||{});const lo=o.lore||{};n.lore=Object.assign({ch:1,pages:{},comp:{},travel:'',fin:0},lo);n.lore.pages=Object.assign({},lo.pages||{});n.lore.comp=Object.assign({jungle:'',espace:''},lo.comp||{});if(!LANDS.some(l=>l.id===n.land))n.land='jardin';
+ n.pos={};Object.entries(o.pos||{}).forEach(([k,p])=>{if(Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1]))n.pos[k]=[p[0],p[1]]});
  if(typeof n.water!=='number')n.water=0;return n}
 function toV3(o){const n=fresh();['name','coins','earned','xp','streak','last','stars','errors','sound','slow','early','lessons','bkAt','lastBackup','km','day','harvests','refund'].forEach(k=>{if(o[k]!==undefined)n[k]=o[k]});
  n.intro=o.intro!==undefined?o.intro:0;n.act=Object.assign({days:0,last:''},o.act||{});n.vis=Object.assign({last:'',seen:{},wlast:''},o.vis||{});
@@ -4276,10 +4284,11 @@ function plotCard(z,pl,i){if(!pl)return `<div class="plot empty" role="button" t
  if(!m){const wr=Math.min(1,(pl.w||0)/d.w),dr=d.k==='t'?Math.min(1,(pl.d||0)/d.days):1;s=`💧 ${pl.w||0}/${d.w}`+(d.k==='t'?` · ${pl.d||0}/${d.days} j`:'');bar=`<div class="bar water"><i style="width:${Math.min(wr,dr)*100}%"></i></div>`}
  else if(d.k==='f')s='Épanouie ✿';else if(d.deco)s='Arbre adulte';else s=rd?`Récolte : +${usd(d.fp)}`:`Récolte dans ${Math.max(1,2-daysBetween(pl.last,today()))} j`;
  return `<div class="plot ${rd?'ready':''} ${!m&&(pl.w||0)<d.w?'thirsty':''}" role="button" tabindex="0" data-act="plot" data-z="${z}" data-i="${i}"><span class="pi" data-act="pinfo" data-z="${z}" data-i="${i}" aria-label="Infos">i</span><svg viewBox="-36 -74 72 80">${plantG(pl,z)}</svg><b>${esc(nm1(d.n))}</b><small>${esc(s)}</small>${bar}</div>`}
-function garden(){if(!landOpen(S.land))S.land='jardin';const L=S.land,g=gstats(),pend=pending(),pw=pendingWater(),u=unlocked().filter(v=>v.land===L),next=VISITORS.find(v=>v.land===L&&!v.comp&&!v.ok(g)),th=thirsty().length,nh=Object.keys(S.herb).length,np=CARNET.filter(p=>S.lore.pages[p.id]).length;
+function garden(){if(!landOpen(S.land))S.land='jardin';if(ARR)return arrangeView();const L=S.land,g=gstats(),pend=pending(),pw=pendingWater(),u=unlocked().filter(v=>v.land===L),next=VISITORS.find(v=>v.land===L&&!v.comp&&!v.ok(g)),th=thirsty().length,nh=Object.keys(S.herb).length,np=CARNET.filter(p=>S.lore.pages[p.id]).length;
  let h=`<div class="tabs lands">${LANDS.map(l=>landOpen(l.id)?`<button class="${L===l.id?'on':''}" data-act="land" data-l="${l.id}">${esc(l.sh)}${K(l.km)}</button>`:`<button disabled>🔒 ${esc(l.sh)}</button>`).join('')}</div><h1 class="page">${esc(LD(L).n)}</h1><p class="intro">Touche une plante pour l’arroser.${K('ចុចលើរុក្ខជាតិ ដើម្បីស្រោចទឹក')}</p>
  ${goalCard('garden')}
  <div class="scene ${L}" style="margin-top:12px">${sceneFor(L)}</div>
+ <button class="btn ghost" style="margin-top:10px" data-act="arr">🪴 Aménager mon jardin${K('រៀបចំសួនច្បាររបស់ខ្ញុំ')}</button>
  <div class="water"><div class="can">${canSVG}</div><div><div><b class="wn">${S.water}</b> gouttes d’eau${K('ដំណក់ទឹក')}</div><small>Chaque bonne réponse du premier coup = 1 goutte. Dictée et texte à trous = 2.${K('ចម្លើយត្រូវលើកទីមួយ = ១ ដំណក់ · សរសេរតាមការស្ដាប់ និងបំពេញចន្លោះ = ២ ដំណក់')}</small></div></div>
  ${S.water&&th?`<button class="btn" style="margin-top:10px" data-act="waterall">Arroser tout (${th} plante${th>1?'s':''})${K('ស្រោចទឹកទាំងអស់')}</button>`:!S.water&&th?`<button class="btn ghost" style="margin-top:10px" data-act="tab" data-tab="home">Plus d’eau : fais une leçon !${K('អស់ទឹកហើយ៖ រៀនមេរៀនដើម្បីបានទឹក')}</button>`:''}
  ${questDots()}
@@ -4513,6 +4522,70 @@ function goalCard(where){try{const g=gstats(),th=thirsty().length,rd=allPlants()
   return `<div class="goal"><div class="gi">🎯</div><div class="gt"><small>Objectif${K('គោលដៅ')}</small><b>${esc(t)}</b>${K(km)}${pc!==null?`<div class="bar"><i style="width:${Math.min(100,pc*100)}%"></i></div><small class="gs">${sub}</small>`:''}</div>${lab?`<button class="btn green small" data-act="tab" data-tab="${act}">${lab}</button>`:''}</div>`}catch(e){return ''}}
 function questDots(){try{const D=day(),qs=quests(),dn=qs.filter((q,i)=>D.cl[i]).length;return `<button class="qdots" data-act="tab" data-tab="home"><span>Défis du jour${K('បេសកកម្មប្រចាំថ្ងៃ')}</span>${qs.map((q,i)=>`<i class="${D.cl[i]?'cl':(D[q.k]||0)>=q.g?'ok':''}"></i>`).join('')}<b>${dn}/${qs.length}</b></button>`}catch(e){return ''}}
 
+/* ============ AMÉNAGER LE JARDIN (v20) ============ */
+/* Chaque emplacement de plante, décoration ou visiteur a une clé : « massif.3 », « d.banc », « v.voisine ».
+   S.pos[clé]=[x,y] remplace sa place d'origine (repère du dessin : 400 × 446). Rien d'autre ne change :
+   une plante garde son terrain, son eau et sa récolte. */
+let ARR=false,ARRU=[],SCN=[];
+const lerpT=(T,y)=>{if(y<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(y<=T[i][0]){const [a,p]=T[i-1],[b,q]=T[i];return p+(q-p)*(y-a)/(b-a)}return T[T.length-1][1]};
+/* plus c'est bas dans l'image, plus c'est proche, donc plus c'est grand */
+const PERSP={massif:[[168,.5],[262,.66],[322,.74],[380,.84],[432,.92]],verger:[[168,.72],[206,.82],[440,1.12]],eau:[[0,.72]],serre:[[0,.55]],sousbois:[[214,.62],[272,.72],[358,.8],[420,.9]],temple:[[214,.62],[272,.72],[358,.8],[420,.9]],cratere:[[252,.68],[336,.8],[398,.9]],dome:[[222,.6],[270,.7]]};
+const DPERSP=[[150,.72],[220,.86],[300,1],[446,1.2]];
+const FLOAT=['d.lanternes','d.anneaux','v.mesange','v.calao','v.gibbon','v.morpho','v.meduse'];
+const posOf=k=>{const p=S.pos&&S.pos[k];return Array.isArray(p)?p:null};
+const slotAt=(z,i,def)=>{const p=posOf(z+'.'+i);return p?[p[0],p[1],lerpT(PERSP[z],p[1])]:def};
+const scaleOf=(k,y,y0)=>{const z=k.split('.')[0];return PERSP[z]?lerpT(PERSP[z],y):FLOAT.includes(k)?1:lerpT(DPERSP,y)/lerpT(DPERSP,y0)};
+/* mv : décoration ou visiteur ; mvSlot : emplacement de plante. Ils attendent dans SCN, puis flushScene les dessine du fond vers l'avant. */
+function mv(k,x0,y0,inner){const p=posOf(k),x=p?p[0]:x0,y=p?p[1]:y0,s=p?scaleOf(k,y,y0):1;SCN.push([y,`<g transform="translate(${x},${y})${s!==1?` scale(${s.toFixed(3)})`:''}" data-mv="${k}" data-y0="${y0}">${inner}</g>`])}
+function mvSlot(z,i,def){const [x,y,s]=slotAt(z,i,def);SCN.push([y,slotG(z,i,s,x,y)])}
+function flushScene(){const o=SCN.map((v,i)=>[v[0],i,v[1]]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(v=>v[2]).join('');SCN=[];return o}
+
+const keyLand=k=>{const [a,b]=k.split('.');const o=a==='d'?DECOR.find(d=>d.id===b):a==='v'?VISITORS.find(v=>v.id===b):ZN(a);return o?o.land:''};
+const keyName=k=>{const [a,b]=k.split('.');if(a==='d')return nm1((DECOR.find(d=>d.id===b)||{n:''}).n);if(a==='v')return nm1((VISITORS.find(v=>v.id===b)||{n:''}).n);const pl=S.gz[a]&&S.gz[a][+b];return pl?nm1(PL(pl.id).n):'Une parcelle libre'};
+const inEl=(x,y,cx,cy,rx,ry)=>((x-cx)/rx)**2+((y-cy)/ry)**2<=1;
+/* où a-t-on le droit de poser ? */
+function placeOk(k,x,y){const [a]=k.split('.'),L=keyLand(k);if(x<12||x>388)return false;
+ if(a==='eau')return inEl(x,y,300,274,76,24);
+ if(a==='serre')return x>=26&&x<=186&&y>=186&&y<=198;
+ if(a==='dome')return y>=222&&y<=270&&inEl(x,y,200,272,84,72);
+ if(a==='d'||a==='v'){if(k==='d.lanternes')return x>=170&&x<=230&&y>=160&&y<=430;return y<=446&&y>=(FLOAT.includes(k)?40:L==='jardin'?150:L==='jungle'?205:250)}
+ if(y>440)return false;
+ if(L==='jardin')return y>=168&&!(x<206&&y<214)&&!(y<214&&!S.zones.verger.on)&&!inEl(x,y,300,273,98,42);
+ if(L==='jungle')return y>=330||(!!S.zones.temple.on&&y>=216&&y<=274);
+ return y>=292||(y>=254&&(x<88||x>312))}
+function nearest(k,x,y){x=Math.round(x);y=Math.round(y);if(placeOk(k,x,y))return [x,y];for(let r=3;r<460;r+=3)for(let a=0;a<32;a++){const X=Math.round(x+r*Math.cos(a*Math.PI/16)),Y=Math.round(y+r*Math.sin(a*Math.PI/16));if(placeOk(k,X,Y))return [X,Y]}return null}
+
+function arrangeView(){const L=S.land,n=Object.keys(S.pos).filter(k=>keyLand(k)===L).length;
+ return `<h1 class="page">Aménager</h1><p class="intro">Fais glisser les plantes, les décorations et les visiteurs où tu veux.${K('អូសរុក្ខជាតិ គ្រឿងតុបតែង និងភ្ញៀវ ទៅកន្លែងដែលអ្នកចង់ដាក់')}</p>
+ <div class="scene ${L} arr" style="margin-top:12px">${sceneFor(L)}</div><div class="arrn" id="arrn" aria-live="polite">Touche un objet et déplace-le.${K('ចុចលើវត្ថុមួយ ហើយអូសវា')}</div>
+ <div class="arrb"><button class="btn ghost" data-act="arrundo" ${ARRU.length?'':'disabled'}><span>↶ Annuler${K('ត្រឡប់ក្រោយ')}</span></button><button class="btn green" data-act="arrdone"><span>Terminé${K('រួចរាល់')}</span></button></div>
+ <button class="btn ghost" style="margin-top:12px" data-act="arrreset" ${n?'':'disabled'}>Tout remettre en place${K('ដាក់នៅកន្លែងដើមវិញ')}</button>`}
+function arrangePrep(){document.querySelectorAll('.scene.arr [data-mv]').forEach(g=>{g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',keyName(g.dataset.mv));g.removeAttribute('data-act')})}
+/* les objets se chevauchent souvent : on prend celui dont le dessin est centré au plus près du doigt */
+function pickMv(svg,X,Y){let best=null,bd=1.35;svg.querySelectorAll('[data-mv]').forEach(g=>{let l=1e9,t=1e9,r=-1e9,b=-1e9;[...g.children].forEach(c=>{if(c.getAttribute('fill')==='transparent'||c.classList.contains('glow'))return;const q=c.getBoundingClientRect();if(!q.width&&!q.height)return;l=Math.min(l,q.left);t=Math.min(t,q.top);r=Math.max(r,q.right);b=Math.max(b,q.bottom)});
+  if(r<l)return;const d=Math.hypot((X-(l+r)/2)/((r-l)/2+9),(Y-(t+b)/2)/((b-t)/2+9));if(d<=bd){bd=d;best=g}});return best}
+function arrangeSet(k,p){const was=posOf(k);ARRU.push([k,was?was.slice():null]);if(ARRU.length>60)ARRU.shift();S.pos[k]=p;save()}
+function arrangeRedraw(focus){render();if(focus){const g=document.querySelector(`.scene.arr [data-mv="${focus}"]`);g&&g.focus({preventScroll:true});const n=$('#arrn');if(n)n.textContent=keyName(focus)}}
+const xyOf=g=>g.getAttribute('transform').match(/translate\(([-\d.]+),([-\d.]+)\)/).slice(1).map(Number);
+let DRG=null;
+const svgPt=(svg,e)=>{const m=svg.getScreenCTM().inverse();return [e.clientX*m.a+m.e,e.clientY*m.d+m.f]};
+document.addEventListener('pointerdown',e=>{if(!ARR||DRG||e.button>0)return;const svg=e.target.closest&&e.target.closest('.scene.arr svg');if(!svg)return;const g=pickMv(svg,e.clientX,e.clientY);if(!g)return;e.preventDefault();
+ const [px,py]=svgPt(svg,e),[x,y]=xyOf(g);DRG={g,svg,k:g.dataset.mv,dx:x-px,dy:y-py,y0:+g.dataset.y0||y,p:null,id:e.pointerId};
+ try{svg.setPointerCapture(e.pointerId)}catch(_){}g.classList.add('drag');const n=$('#arrn');if(n)n.textContent=keyName(DRG.k);fx('tap')});
+document.addEventListener('pointermove',e=>{if(!DRG||e.pointerId!==DRG.id)return;const [px,py]=svgPt(DRG.svg,e),x=px+DRG.dx,y=py+DRG.dy,[x0,y0]=xyOf(DRG.g);
+ if(!DRG.p&&Math.hypot(x-x0,y-y0)<4)return;const p=nearest(DRG.k,x,y);if(!p)return;DRG.p=p;
+ DRG.g.setAttribute('transform',`translate(${p[0]},${p[1]}) scale(${scaleOf(DRG.k,p[1],DRG.y0).toFixed(3)})`)});
+const dragEnd=ok=>e=>{if(!DRG||e.pointerId!==DRG.id)return;const d=DRG;DRG=null;d.g.classList.remove('drag');if(ok&&d.p){arrangeSet(d.k,d.p);fx('drop')}if(d.p)setTimeout(()=>{if(!DRG&&ARR)arrangeRedraw(d.k)},60)};  // on redessine une fois le doigt levé, sinon le toucher suivant est perdu
+document.addEventListener('pointerup',dragEnd(true));document.addEventListener('pointercancel',dragEnd(false));
+document.addEventListener('keydown',e=>{const D={ArrowLeft:[-6,0],ArrowRight:[6,0],ArrowUp:[0,-6],ArrowDown:[0,6]}[e.key];if(!ARR||!D)return;const g=e.target.closest&&e.target.closest('.scene.arr [data-mv]');if(!g)return;e.preventDefault();
+ const [x,y]=xyOf(g),k=g.dataset.mv;if(placeOk(k,Math.round(x+D[0]),Math.round(y+D[1]))){arrangeSet(k,[Math.round(x+D[0]),Math.round(y+D[1])]);arrangeRedraw(k)}});
+async function arrangeAct(a){
+ if(a==='arr'){ARR=true;ARRU=[];render();scrollTo(0,0)}
+ if(a==='arrdone'){ARR=false;ARRU=[];fx('bloom');render();toast('Ton jardin est comme tu l’aimes !'+KT('សួនច្បារស្អាតណាស់'))}
+ if(a==='arrundo'){const u=ARRU.pop();if(!u)return;if(u[1])S.pos[u[0]]=u[1];else delete S.pos[u[0]];save();arrangeRedraw(u[0])}
+ if(a==='arrreset'){const r=await modal(`<h2>Tout remettre en place ?</h2><p>Les plantes et les décorations de ce terrain retournent à leur place de départ. Tu ne perds rien.${K('អ្វីៗទាំងអស់ត្រឡប់ទៅកន្លែងដើមវិញ។ អ្នកមិនបាត់បង់អ្វីទេ។')}</p>`,[{t:'Annuler'+K('បោះបង់'),c:'ghost'},{t:'Oui, remettre'+K('យល់ព្រម')}]);
+  if(r===1){Object.keys(S.pos).forEach(k=>{if(keyLand(k)===S.land)delete S.pos[k]});ARRU=[];save();render()}}}
+
 /* ============ FIN DE LEÇON v3 ============ */
 async function finish(){const pct=R.n?R.first/R.n:1,st=pct>=.9?3:pct>=.7?2:1;let bonus=st*5,msgs=[];const D=day();
  const isDoc=R.mode==='read'||R.mode==='oral';const isL=R.mode==='lesson'||R.mode==='boss'||isDoc;
@@ -4597,6 +4670,7 @@ document.addEventListener('click',async e=>{const rw=e.target.closest('.rule b,.
  if(a==='cword'){const C=R.cz,k=+d.k;if(C.fill.includes(k))return;let s=C.fill[C.sel]===null?C.sel:C.fill.indexOf(null);if(s<0)return;C.fill[s]=k;const nx=C.fill.indexOf(null);C.sel=nx<0?s:nx;fx('tap');drawCloze()}
  if(a==='acc'){const i=lastInp;if(!i||i.disabled)return;const p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+d.a+i.value.slice(i.selectionEnd??p);i.focus();try{i.setSelectionRange(p+1,p+1)}catch(err){}i.dispatchEvent(new Event('input'))}
  if(a==='stab'){shopTab=d.t;render()}
+ if(a.startsWith('arr'))arrangeAct(a);
  if(a==='plot'){e.stopPropagation();plotAction(d.z,+d.i,b)}
  if(a==='pinfo'){e.stopPropagation();plantInfo2(d.z,+d.i)}
  if(a==='waterall')waterAll();
@@ -4641,7 +4715,7 @@ async function intro(){if(!S.intro||S.welcome3)return;S.intro=0;save();
  ${step(4,'Un beau jardin attire des visiteurs et ouvre de nouveaux terrains.','សួនច្បារស្អាត នាំភ្ញៀវមកលេង ហើយបើកដីថ្មី។')}
  ${step(5,'Chaque jour, 3 défis te donnent des cadeaux.','រៀងរាល់ថ្ងៃ មានបេសកកម្ម ៣ ដែលផ្ដល់រង្វាន់។')}
  <p class="intro" style="font-size:13px">Tu peux cacher le khmer dans l’onglet « Moi ».<span class="kmalways" lang="km">អ្នកអាចបិទភាសាខ្មែរនៅក្នុងផ្ទាំង « Moi »។</span></p>`,[{t:'C’est parti !<span class="kmalways" lang="km">ចាប់ផ្ដើម!</span>',c:'green'}])}
-function render(){top();const nt=tab==='herb'||tab==='carnet'?'garden':tab;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===nt));$('#view').innerHTML=perso({home,garden,shop,review,me,herb,carnet}[tab]());if(tab==='me'){const i=$('#nm');i.addEventListener('change',()=>{S.name=i.value.trim()||DEFNAME||'toi';save();top()});const vx=$('#voix');vx&&vx.addEventListener('change',()=>{S.voice=vx.value;save();speak('Bonjour ! Voici ma voix.')})}juiceRender()}
+function render(){if(tab!=='garden')ARR=false;top();const nt=tab==='herb'||tab==='carnet'?'garden':tab;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===nt));$('#view').innerHTML=perso({home,garden,shop,review,me,herb,carnet}[tab]());if(tab==='me'){const i=$('#nm');i.addEventListener('change',()=>{S.name=i.value.trim()||DEFNAME||'toi';save();top()});const vx=$('#voix');vx&&vx.addEventListener('change',()=>{S.voice=vx.value;save();speak('Bonjour ! Voici ma voix.')})}juiceRender();if(ARR)arrangePrep()}
 document.body.classList.toggle('nokm',!S.km);day();save();render();welcome3().then(askName).then(intro).then(welcome4).then(checkLoreSoon);
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}}catch(e){}
 
