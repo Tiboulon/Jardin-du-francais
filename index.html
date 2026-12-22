@@ -91,6 +91,7 @@ html.gon,html.gon body{overflow:hidden;overscroll-behavior:none}
 @keyframes wig{0%,86%,100%{transform:none}90%{transform:rotate(-1.2deg) scale(1.02)}95%{transform:rotate(1.2deg) scale(1.02)}}
 .dots{display:flex;gap:5px}.dots i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}.dots .ok{background:#fff;box-shadow:inset 0 0 0 3px #ff4f86}.dots .cl{background:var(--leaf);box-shadow:none}
 .sbar{background:linear-gradient(120deg,#fff6e8,#fbe2c6);box-shadow:inset 0 0 0 1.5px #e9c98f,0 3px 0 #e9c98f;color:#5a3412;margin-top:14px}.sbar small,.sbar .km,.sbar>b{color:#8a5a2a}.sbar.jungle{background:linear-gradient(120deg,#e2f5e6,#bfe8cb);box-shadow:inset 0 0 0 1.5px #7fbf8f,0 3px 0 #7fbf8f;color:#1f4a2c}.sbar.espace{background:linear-gradient(120deg,#e6e0ff,#c9bdff);box-shadow:inset 0 0 0 1.5px #9a8af0,0 3px 0 #9a8af0;color:#2b2060}.sbar .bar{display:block;height:7px;margin-top:5px;background:rgba(0,0,0,.1)}
+.gbar{display:flex;align-items:center;margin-top:10px;border-radius:18px;color:#0c3d63;background:linear-gradient(120deg,#e0f4ff,#a9ddff);box-shadow:inset 0 0 0 1.5px #6fbdf0,0 3px 0 #6fbdf0}.gbar>button:first-child{flex:1;display:flex;align-items:center;gap:11px;min-height:50px;padding:6px 0 6px 14px}.gbar small,.gbar .km{color:#2a628c}.gno{flex:none;width:46px;height:50px;font-size:23px;font-weight:900;color:#2a628c}
 /* bande des unités */
 .ustrip{display:flex;gap:9px;overflow-x:auto;margin:12px -14px 0;padding:2px 14px 6px;scrollbar-width:none;overscroll-behavior-x:contain}.ustrip::-webkit-scrollbar{display:none}
 .ug{flex:none;padding:2px 8px 7px;border-radius:18px;background:color-mix(in srgb,#5cc84a 20%,var(--card))}.ug.jungle{background:color-mix(in srgb,#1fae7a 26%,var(--card))}.ug.espace{background:color-mix(in srgb,#7a5ce0 26%,var(--card))}.ug>small{display:block;text-align:center;font-weight:900;font-size:12px;line-height:1.35;margin-bottom:4px}.ug>div{display:flex;gap:9px}
@@ -4186,7 +4187,7 @@ function normalize(o){const n=Object.assign(fresh(),o);const f=fresh();
  n.act=Object.assign({days:0,last:''},o.act||{});n.vis=Object.assign({last:'',seen:{},wlast:''},o.vis||{});n.dec=Object.assign({},o.dec||{});n.herb=Object.assign({},o.herb||{});n.herbDone=Object.assign({},o.herbDone||{});n.offer=Object.assign({d:'',bought:0},o.offer||{});n.subOpen=Object.assign({},o.subOpen||{});const lo=o.lore||{};n.lore=Object.assign({ch:1,pages:{},comp:{},travel:'',fin:0},lo);n.lore.pages=Object.assign({},lo.pages||{});n.lore.comp=Object.assign({jungle:'',espace:''},lo.comp||{});if(!LANDS.some(l=>l.id===n.land))n.land='jardin';
  const op={};Object.entries(o.pos||{}).forEach(([k,p])=>{if(Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1]))op[k]=[p[0],p[1]]});n.pos=op;n.posv=o.posv===21?21:20;
  n.look={};Object.entries(o.look||{}).forEach(([k,l])=>{if(l&&typeof l==='object'){const q={};if(Number.isFinite(l.s))q.s=Math.max(.6,Math.min(1.8,l.s));if(l.f)q.f=1;if(l.h)q.h=1;n.look[k]=q}});if(!['auto','jour','soir','nuit'].includes(n.amb))n.amb='auto';
- if(typeof n.water!=='number')n.water=0;return n}
+ if(typeof n.water!=='number')n.water=0;['stars','errors','early'].forEach(k=>{if(!n[k]||typeof n[k]!=='object')n[k]={}});return n}
 function toV3(o){const n=fresh();['name','coins','earned','xp','streak','last','stars','errors','sound','slow','early','lessons','bkAt','lastBackup','km','day','harvests','refund'].forEach(k=>{if(o[k]!==undefined)n[k]=o[k]});
  n.intro=o.intro!==undefined?o.intro:0;n.act=Object.assign({days:0,last:''},o.act||{});n.vis=Object.assign({last:'',seen:{},wlast:''},o.vis||{});
  n.inv={seeds:Object.assign({},(o.inv||{}).seeds||{}),fert:Object.assign({simple:0,bio:0,miracle:0},(o.inv||{}).fert||{})};
@@ -4208,8 +4209,8 @@ function migrate(o){if(!o||typeof o!=='object')return fresh();
  v2.coins=(o.coins||0)+refund;v2.refund=refund;v2.intro=0;v2.plots=(o.garden||[]).filter(id=>PL(id)).map(id=>({id,p:OLD_NEED[id]||1,last:addDays(today(),-2)}));v2.inv={seeds:{},fert:{simple:3,bio:0,miracle:0}};
  return normalize(toV3(v2))}
 let S=fresh();
-let RAW0=null;try{RAW0=localStorage.getItem(KEY);if(RAW0)S=migrate(JSON.parse(RAW0))}catch(e){S=fresh();try{if(RAW0)localStorage.setItem(KEY+'-secours',RAW0)}catch(_){}}  // en cas d'erreur, la partie d'origine reste dans « -secours »
-function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let RAW0=null;try{RAW0=localStorage.getItem(KEY);if(RAW0)S=migrate(JSON.parse(RAW0))}catch(e){S=fresh();try{if(RAW0)localStorage.setItem(KEY+'-secours',RAW0)}catch(_){}try{const c=localStorage.getItem(KEY+'-copie');if(c)S=migrate(JSON.parse(c))}catch(_){}}  // en cas d'erreur, la partie d'origine reste dans « -secours »
+function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{saveFail()}catch(_){}}}
 function day(){if(!S.day||S.day.d!==today())S.day=newDay();return S.day}
 
 /* ============ SON & VOIX ============ */
@@ -4429,9 +4430,9 @@ function me(){const tot=UNITS.reduce((a,u)=>a+u.L.length,0),done=Object.keys(S.s
  <div class="tally"><div><b>${S.xp}</b><small>XP</small></div><div><b>${done}/${tot}</b><small>leçons</small></div><div><b>${usd(S.earned)}</b><small>gagnés</small></div></div>
  <div class="card"><div class="row"><span>Effets sonores${K('សំឡេង')}</span><button class="toggle ${S.sound?'on':''}" data-act="tg" data-k="sound" aria-label="Sons"></button></div><div class="row"><span>Musique du jardin${K('តន្ត្រីក្នុងសួន')}</span><button class="toggle ${S.music!==false?'on':''}" data-act="tg" data-k="music" aria-label="Musique"></button></div><div class="row"><span>Voix plus lente${K('សំឡេងនិយាយយឺត')}</span><button class="toggle ${S.slow?'on':''}" data-act="tg" data-k="slow" aria-label="Voix lente"></button></div><div class="row"><span>Aide en khmer<span class="kmalways" lang="km">ជំនួយជាភាសាខ្មែរ</span></span><button class="toggle ${S.km?'on':''}" data-act="tg" data-k="km" aria-label="Aide en khmer"></button></div><div class="row"><label for="nm">Prénom</label><input id="nm" class="inp" style="max-width:180px;padding:8px 12px" value="${esc(S.name)}"></div></div>
  ${voiceCard()}
- <div class="card"><b>Ma sauvegarde</b><p class="intro" style="font-size:14px;margin-bottom:12px">Copie ton code et garde-le dans tes notes (ou envoie-le à ton professeur). Si ton téléphone change, colle-le ici pour tout retrouver.${K('ចម្លងលេខកូដ ហើយរក្សាទុកក្នុងកំណត់ត្រារបស់អ្នក។ បើប្ដូរទូរស័ព្ទ បិទភ្ជាប់លេខកូដនៅទីនេះ ដើម្បីយកការលេងរបស់អ្នកមកវិញ។')}${S.lastBackup?` Dernière copie : ${esc(S.lastBackup)}.`:''}</p><div style="display:grid;gap:10px"><button class="btn" data-act="bk">Copier mon code de sauvegarde${K('ចម្លងលេខកូដរក្សាទុក')}</button><button class="btn ghost" data-act="rs">Restaurer une sauvegarde${K('យកការរក្សាទុកមកវិញ')}</button></div><div id="bkbox"></div></div>
+ <div class="card"><b>Ma sauvegarde</b><p class="intro" style="font-size:14px;margin-bottom:12px">Garde une copie dans Fichiers, ou envoie-la à toi-même. C’est elle qui te rend tout si le téléphone perd ta partie.${K('រក្សាទុកច្បាប់ចម្លងក្នុង Fichiers។ បើបាត់ការលេង អ្នកអាចយកមកវិញបាន។')}${S.lastBackup?` Dernière copie : ${esc(S.lastBackup)}.`:' Aucune copie envoyée pour le moment.'}</p><div style="display:grid;gap:10px"><button class="btn" data-act="share">Envoyer ma sauvegarde${K('ផ្ញើច្បាប់ចម្លង')}</button><button class="btn ghost" data-act="rs">Restaurer une sauvegarde${K('យកការរក្សាទុកមកវិញ')}</button><button class="btn ghost" data-act="copies">Copies automatiques${K('ច្បាប់ចម្លងស្វ័យប្រវត្តិ')}</button><button class="link" data-act="bk">Copier le code${K('ចម្លងលេខកូដ')}</button></div><div id="bkbox"></div></div>
  <div class="card"><b>Réinitialiser la partie</b><p class="intro" style="font-size:14px;margin-bottom:12px">Efface tout : dollars, jardin, étoiles, défis. La partie recommence au début.${K('លុបទាំងអស់ ហើយចាប់ផ្ដើមលេងឡើងវិញ')}</p><button class="btn bad" data-act="reset">Réinitialiser la partie${K('ចាប់ផ្ដើមឡើងវិញ')}</button></div>
- <p class="intro" style="font-size:13px">La progression est enregistrée sur ce téléphone. Pense au code de sauvegarde !</p>`}
+ <p class="intro" style="font-size:13px">Ta partie est enregistrée sur ce téléphone, avec une copie par jour. Pense à en envoyer une de temps en temps !</p>`}
 
 /* ============ LEÇON ============ */
 let R=null,lastInp=null;
@@ -5074,7 +5075,7 @@ function lockInfo(sb,u){const g=gstats().b,si=SUBS.indexOf(sb),prev=subPrevOpen(
  return `<span class="lk">🔒</span><p>${!prev?`Ouvre d’abord ${SUBS[si-1].id}.${K(`ត្រូវបើក ${SUBS[si-1].id} ជាមុនសិន`)}`:sb.open?`S’ouvre le ${fmtDay(sb.open)}. Tu peux l’ouvrir avant avec un très beau jardin.${K(`ដើម្បីបើក ${sb.id} សួនច្បាររបស់អ្នកត្រូវតែស្អាតជាងនេះ`)}`:`Pour ouvrir ${sb.id}, ton jardin doit être encore plus beau.${K(`ដើម្បីបើក ${sb.id} សួនច្បាររបស់អ្នកត្រូវតែស្អាតជាងនេះ`)}`}</p><div class="bar"><i style="width:${Math.min(100,g/sb.need*100)}%"></i></div><b>✿ ${g}/${sb.need} points de beauté</b>${ok?`<button class="btn gold" data-act="opensub" data-s="${sb.id}">Ouvrir ${sb.id} !${K('បើក')}</button>`:`<button class="btn" data-act="embellir">Embellir mon jardin${K('តុបតែងសួនច្បារ')}</button>`}<small>Au programme : ${u.L.map(l=>esc(l.t)).join(' · ')}</small>`}
 function storyBar(){const ch=Math.min(3,S.lore.ch),L=LANDS[ch-1],p=chProg(ch);return `<button class="sbar ${L.id}" data-act="tab" data-tab="carnet"><span class="di">📓</span><span class="dt"><b>Le carnet de Jeanine</b><small>${S.lore.fin?'Voyage terminé. Bravo !':ch===1?'Finis A2.1 et A2.2 pour partir dans la jungle':ch===2?'Finis A2.3 et A2.4 pour partir vers les étoiles':'Finis A2.5 et A2.6 pour terminer le voyage'}</small><span class="bar"><i style="width:${p.done/p.tot*100}%"></i></span></span><b>${p.done}/${p.tot}</b></button>`}
 function home(){if(curU===null)curU=defUnit();
- return `<div class="hello"><h1>Bonjour ${esc(S.name)} !</h1><p>${S.lessons?`${pl1(S.lessons,'leçon terminée','leçons terminées')} · ${usd(S.earned)} gagnés au total`:'Chaque bonne réponse donne de l’eau à ton jardin.'}</p></div>${defisBar()}${unitStrip()}<div class="upage" id="upage">${UNITS.map((_,i)=>unitCard(i)).join('')}</div>${storyBar()}`}
+ return `<div class="hello"><h1>Bonjour ${esc(S.name)} !</h1><p>${S.lessons?`${pl1(S.lessons,'leçon terminée','leçons terminées')} · ${usd(S.earned)} gagnés au total`:'Chaque bonne réponse donne de l’eau à ton jardin.'}</p></div>${guardBar()}${defisBar()}${unitStrip()}<div class="upage" id="upage">${UNITS.map((_,i)=>unitCard(i)).join('')}</div>${storyBar()}`}
 /* place les cartes sur l'unité choisie, puis suit le doigt */
 function homeMount(){const p=document.querySelector('#upage');if(!p)return;const go=()=>{const c=p.children[curU];if(c)p.scrollLeft=c.offsetLeft-p.offsetLeft-(p.clientWidth-c.clientWidth)/2};go();stripTo(false);let t=0;
  p.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const m=p.scrollLeft+p.clientWidth/2;let b=0,bd=1e9;[...p.children].forEach((c,i)=>{const d=Math.abs(c.offsetLeft-p.offsetLeft+c.clientWidth/2-m);if(d<bd){bd=d;b=i}});if(b!==curU){curU=b;stripTo(true)}},90)},{passive:true})}
@@ -5139,6 +5140,58 @@ const SHEETS={
   ${sg.length||fl.length?`<h3>Pour embellir ton jardin${K('ដើម្បីតុបតែងសួនច្បារ')}</h3>${fl.concat(sg).map(x=>`<div class="nv"><button class="mi" data-act="say" data-s="${esc(x.n)}" aria-label="Écouter">${x.ic}</button><div class="mt"><b>${esc(nm1(x.n))}<em>+${x.b} ✿</em></b><small>${esc(x.d)}</small></div>${buyBtn(x.a,x.id,x.p)}</div>`).join('')}`:''}
   <button class="btn ghost" data-act="tab" data-tab="shop">Voir toute la boutique${K('ទៅហាង')}</button>`}};
 
+/* ============ v23 : LA PARTIE EST PROTÉGÉE ============
+   1. une copie par jour dans une deuxième mémoire du téléphone (IndexedDB) et une troisième (Cache) ;
+   2. si la partie principale disparaît, l'appli propose de la reprendre au démarrage ;
+   3. une sauvegarde hors du téléphone (fichier partagé), rappelée régulièrement ;
+   4. deux fenêtres ouvertes ne peuvent plus écraser la partie la plus récente. */
+const CDB=KEY+'-copies',CCH='sauvegarde-'+KEY;
+const timed=(p,ms=1500)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('lent')),ms))]);
+function idb(mode,fn){return timed(new Promise((ok,no)=>{const q=indexedDB.open(CDB,1);q.onupgradeneeded=()=>q.result.createObjectStore('j',{keyPath:'d'});q.onerror=()=>no(q.error);q.onsuccess=()=>{const db=q.result,t=db.transaction('j',mode),r=fn(t.objectStore('j'));t.oncomplete=()=>{db.close();ok(r&&r.result)};t.onerror=t.onabort=()=>{db.close();no(t.error)}}}))}
+const worth=c=>c&&c.data&&(c.xp>0||c.lessons>0);
+async function copies(){let L=[];try{L=await idb('readonly',s=>s.getAll())||[]}catch(e){}
+ try{const m=await timed(caches.open(CCH).then(c=>c.match('./_copie')));if(m){const c=await m.json();if(!L.some(x=>x.d===c.d&&x.xp>=c.xp))L.push(c)}}catch(e){}
+ /* copies de secours laissées par les versions précédentes */
+ for(const k of ['-secours','-copie'])try{const o=JSON.parse(localStorage.getItem(KEY+k));if(o&&!L.some(x=>x.xp>=(o.xp||0)))L.push({d:today(new Date(o.updated||Date.now())),at:o.updated||0,xp:o.xp||0,lessons:o.lessons||0,coins:o.coins||0,data:JSON.stringify(o)})}catch(e){}
+ return L.filter(worth).sort((a,b)=>b.at-a.at)}
+/* une copie par jour ; une partie recommencée ne remplace jamais une copie plus avancée du même jour */
+let cpBusy=null;
+function keepCopy(){if(!(S.xp>0||S.lessons>0))return Promise.resolve();if(cpBusy)return cpBusy;const c={d:today(),at:Date.now(),xp:S.xp,lessons:S.lessons,coins:S.coins,data:JSON.stringify(S)};
+ try{localStorage.setItem(KEY+'-copie',c.data)}catch(e){}
+ return cpBusy=(async()=>{try{const L=await idb('readonly',s=>s.getAll())||[],same=L.find(x=>x.d===c.d);if(same&&same.xp>c.xp)await idb('readwrite',s=>s.put(Object.assign({},same,{d:c.d+' avant'})));await idb('readwrite',s=>s.put(c));
+   const best=L.reduce((a,x)=>!a||x.xp>a.xp?x:a,null);const old=L.filter(x=>x!==best&&x.d!==c.d).sort((a,b)=>b.at-a.at).slice(14);if(old.length)await idb('readwrite',s=>old.forEach(x=>s.delete(x.d)))}catch(e){}
+  try{const k=await caches.open(CCH),m=await k.match('./_copie'),p=m?await m.json():null;if(!p||p.xp<=c.xp)await k.put('./_copie',new Response(JSON.stringify(c)))}catch(e){}cpBusy=null})()}
+const cpText=c=>`${esc(fmtDay(c.d.slice(0,10)))}<br><b>${c.xp} XP · ${usd(c.coins)} · ${pl1(c.lessons,'leçon')}</b>`;
+function takeCopy(c){S=migrate(JSON.parse(c.data));delete S.noCopy;save();fixPos();day();save();document.body.classList.toggle('nokm',!S.km);tab='home';curU=null;render();fx('win');petals(40)}
+/* au démarrage : la partie est vide alors qu'il existe une copie ? on la propose avant tout le reste */
+async function rescue(){try{if(S.noCopy||S.xp>0||S.lessons>0)return keepCopy();const L=await copies();if(!L.length)return;const c=L.reduce((a,x)=>x.xp>a.xp?x:a);
+  const r=await modal(`<div style="font-size:52px">🌷</div><h2>J’ai retrouvé ta partie !</h2>${K('រកឃើញការលេងរបស់អ្នកវិញហើយ!')}<p>${cpText(c)}</p>`,[{t:'Reprendre ma partie'+K('លេងបន្ត'),c:'green'},{t:'Recommencer à zéro'+K('ចាប់ផ្ដើមឡើងវិញ'),c:'ghost'}]);
+  if(r===0)takeCopy(c);else{S.noCopy=1;save()}}catch(e){}}
+/* une autre fenêtre a avancé plus loin : on reprend sa partie au lieu de l'écraser */
+function syncIn(){try{const raw=localStorage.getItem(KEY);if(!raw)return save();const o=JSON.parse(raw);if((o.updated||0)>(S.updated||0)){S=migrate(o);fixPos();if(!lessonOn)render()}}catch(e){}}
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue)syncIn()});
+addEventListener('pageshow',e=>{if(e.persisted)syncIn()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)keepCopy();else syncIn()});
+let failTold=0;function saveFail(){if(failTold++)return;setTimeout(()=>modal(`<h2>Attention</h2><p>Ce téléphone n’arrive pas à enregistrer ta partie. Envoie une copie maintenant.${K('ទូរស័ព្ទមិនអាចរក្សាទុកការលេងបានទេ។ សូមផ្ញើច្បាប់ចម្លងឥឡូវនេះ។')}</p>`,[{t:'Compris'}]),300)}
+
+/* ---------- copie hors du téléphone ---------- */
+const saveCode=()=>{const b=btoa(unescape(encodeURIComponent(JSON.stringify(S))));return 'JARDIN2:'+b.length+':'+b};
+const bkDone=()=>{S.lastBackup=new Date().toLocaleDateString('fr-FR');S.bkAt=S.lessons;S.bkDay=today();save()};
+async function shareSave(){const f=typeof File==='function'?new File([saveCode()],`Jardin ${today()}.txt`,{type:'text/plain'}):null;let can=false;try{can=!!(f&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
+ if(!can){actClick('bk',{});return}
+ try{await navigator.share({files:[f],title:'Ma partie du jardin'});bkDone();render();toast('Copie envoyée : ta partie est à l’abri.'+KT('បានផ្ញើច្បាប់ចម្លងហើយ'))}catch(e){if(e&&e.name!=='AbortError')actClick('bk',{})}}
+const inSafari=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.standalone===false&&!/claude/.test(location.hostname);
+const later=(k,n)=>S[k]&&daysBetween(S[k],today())<n;
+function guardBar(){if(S.lessons<1)return '';
+ if(inSafari()&&!later('safNo',3))return bar('safari','📲','Installe l’appli sur ton téléphone','ដាក់កម្មវិធីលើអេក្រង់ទូរស័ព្ទ','Ici, dans Safari, ta partie peut s’effacer','safNo');
+ const due=S.lessons-(S.bkAt||0)>=5||(S.bkDay?daysBetween(S.bkDay,today())>=7&&S.lessons>(S.bkAt||0):S.lessons>=2);
+ return due&&!later('bkNo',2)?bar('share','💾','Mets ta partie à l’abri','រក្សាទុកការលេងរបស់អ្នក','Envoie une copie : 10 secondes','bkNo'):'';
+ function bar(a,ic,t,km,s,no){return `<div class="gbar"><button data-act="${a}"><span class="di">${ic}</span><span class="dt"><b>${t} ${K(km)}</b><small>${s}</small></span></button><button class="gno" data-act="glater" data-k="${no}" aria-label="Plus tard">×</button></div>`}}
+function safariHelp(){return modal(`<h2>Installe l’appli</h2>${K('ដាក់កម្មវិធីលើអេក្រង់')}${step(1,'Ici, dans « Moi », envoie une copie de ta partie dans Fichiers.','ផ្ញើច្បាប់ចម្លងនៃការលេងទៅ Fichiers')}${step(2,'Dans Safari, touche Partager, puis « Sur l’écran d’accueil ».','ចុច Partager រួចចុច « Sur l’écran d’accueil »')}${step(3,'Ouvre la nouvelle icône : Moi → Restaurer → Choisir le fichier.','បើករូបថ្មី៖ Moi → Restaurer → ជ្រើសរើសឯកសារ')}`,[{t:'Compris'+K('យល់ហើយ'),c:'green'}])}
+async function showCopies(){const L=(await copies()).slice(0,8);if(!L.length){toast('Pas encore de copie : elle se fait après ta première leçon.');return}
+ const r=await modal(`<h2>Copies automatiques</h2>${K('ច្បាប់ចម្លងស្វ័យប្រវត្តិ')}<p>Choisis la partie à reprendre.${K('ជ្រើសរើសការលេងដែលចង់យកមកវិញ')}</p>`,L.map(c=>({t:cpText(c),c:'ghost'})).concat([{t:'Fermer'+K('បិទ')}]));if(r>=L.length)return;
+ const ok=await modal(`<h2>Reprendre cette partie ?</h2><p>${cpText(L[r])}</p><p>Elle remplace la partie actuelle, qui sera gardée dans les copies.</p>`,[{t:'Oui, reprendre',c:'green'},{t:'Annuler',c:'ghost'}]);if(ok===0){await keepCopy();takeCopy(L[r])}}
+
 /* ============ FIN DE LEÇON v3 ============ */
 async function finish(){const pct=R.n?R.first/R.n:1,st=pct>=.9?3:pct>=.7?2:1;let bonus=st*5,msgs=[];const D=day();
  const isDoc=R.mode==='read'||R.mode==='oral';const isL=R.mode==='lesson'||R.mode==='boss'||isDoc;
@@ -5148,7 +5201,7 @@ async function finish(){const pct=R.n?R.first/R.n:1,st=pct>=.9?3:pct>=.7?2:1;let
  else D.rev++;
  const wb=st===3?5:st===2?2:0,wtot=R.water+wb;S.water+=wtot;
  let mats=[],nd=false;if(S.act.last!==today()){S.act.days++;S.act.last=today();nd=true;mats=treeDay()}
- const total=R.coins+bonus;gain(total);const xp=10+R.first;const up=addXP(xp);save();fx('win');petals();
+ const total=R.coins+bonus;gain(total);const xp=10+R.first;const up=addXP(xp);save();keepCopy();fx('win');petals();
  const th=thirsty().length;
  const box=$('#lesson');box.innerHTML=`<div class="ex res"><h1>${st===3?'Parfait !':st===2?'Très bien !':'C’est fait !'}</h1><div class="bigstars">${starsHTML(st)}</div><p style="font-weight:800">${esc(R.title)} · ${R.first}/${R.n} du premier coup</p><div class="tally"><div><b>${usd(total)}</b><small>gagnés${K('លុយ')}</small></div><div class="wt"><b>+${wtot}</b><small>gouttes${K('ទឹក')}</small></div><div><b>+${xp}</b><small>XP</small></div></div>${msgs.map(m=>`<div class="grew">${esc(m)}</div>`).join('')}${nd&&allPlants().some(([,,p])=>PL(p.id).k==='t')?`<div class="grew">🌳 Nouveau jour de travail : tes arbres ont grandi.${K('ថ្ងៃរៀនថ្មី៖ ដើមឈើរបស់អ្នកបានដុះធំ')}</div>`:''}<div class="grew">💧 Tu as maintenant ${S.water} gouttes.${th?` ${th} plante${th>1?'s':''} attend${th>1?'ent':''} ton arrosoir !`:''}</div></div><div class="foot"><div style="display:grid;gap:10px"><button class="btn green" data-act="togarden">${th?'Arroser mon jardin':'Voir mon jardin'}${K(th?'ស្រោចទឹកសួនច្បារ':'មើលសួនច្បាររបស់ខ្ញុំ')}</button><button class="btn ghost" data-act="close">Retour au parcours${K('ត្រឡប់ទៅមេរៀន')}</button></div></div>`;
  if(R.mode==='oral'){const d=R.q[0]&&R.q[0].dlg,ex=box.querySelector('.res');if(ex&&d){const det=document.createElement('details');det.className='trans';det.innerHTML='<summary>Lire le dialogue'+K('អានកិច្ចសន្ទនា')+'</summary>'+d.l.map(([w,t])=>`<p><b>${esc(w)} :</b> ${esc(t)}</p>`).join('');ex.append(det)}}
@@ -5259,14 +5312,18 @@ document.addEventListener('click',async e=>{const rw=e.target.closest('.rule b,.
   save();fx('cash');petals(20);toast(msg);render()}
  if(a==='early'){const r=await modal('<h2>Ouvrir en avance ?</h2><p>Cette unité correspond au cours A2.2 (à partir du 11 janvier 2027).</p>',[{t:'Oui, ouvrir'},{t:'Attendre',c:'ghost'}]);if(r===0){S.early[+d.u]=1;save();render()}}
  if(a==='tg'){S[d.k]=d.k==='music'?S.music===false:!S[d.k];document.body.classList.toggle('nokm',!S.km);save();render()}
- if(a==='bk'){S.lastBackup=new Date().toLocaleDateString('fr-FR');S.bkAt=S.lessons;save();const b64=btoa(unescape(encodeURIComponent(JSON.stringify(S))));const code='JARDIN2:'+b64.length+':'+b64;let ok=false;try{await navigator.clipboard.writeText(code);ok=true}catch(err){}
+ if(a==='bk'){bkDone();const code=saveCode();let ok=false;try{await navigator.clipboard.writeText(code);ok=true}catch(err){}
   if(tab!=='me')tab='me';render();$('#bkbox').innerHTML=`<p style="font-weight:800;margin:14px 0 6px">${ok?'Code copié ! Colle-le dans tes notes ou dans un message.':'Sélectionne tout le code ci-dessous et copie-le :'}</p><textarea class="inp" readonly rows="4" style="font-size:12px">${esc(code)}</textarea>`;const ta=$('#bkbox textarea');ta.addEventListener('focus',()=>ta.select());if(!ok){ta.focus();ta.select()}else toast('Code de sauvegarde copié !')}
- if(a==='rs'){$('#bkbox').innerHTML=`<p style="font-weight:800;margin:14px 0 6px">Colle ton code ici :</p><textarea class="inp" id="rsin" rows="4" style="font-size:16px" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="JARDIN…"></textarea><div style="display:grid;gap:10px;margin-top:10px"><button class="btn ghost" data-act="rspaste">Coller le code${K('បិទភ្ជាប់លេខកូដ')}</button><button class="btn" data-act="rsgo">Restaurer${K('យកមកវិញ')}</button></div>`;$('#rsin').focus()}
+ if(a==='share')shareSave();
+ if(a==='safari')safariHelp();
+ if(a==='copies')showCopies();
+ if(a==='glater'){S[d.k]=today();save();render()}
+ if(a==='rs'){$('#bkbox').innerHTML=`<p style="font-weight:800;margin:14px 0 6px">Colle ton code ici :</p><textarea class="inp" id="rsin" rows="4" style="font-size:16px" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="JARDIN…"></textarea><div style="display:grid;gap:10px;margin-top:10px"><label class="btn ghost">Choisir le fichier${K('ជ្រើសរើសឯកសារ')}<input type="file" id="rsfile" accept=".txt,text/plain" class="sr"></label><button class="btn ghost" data-act="rspaste">Coller le code${K('បិទភ្ជាប់លេខកូដ')}</button><button class="btn" data-act="rsgo">Restaurer${K('យកមកវិញ')}</button></div>`;$('#rsfile').addEventListener('change',async e=>{const q=e.target.files[0];if(!q)return;$('#rsin').value=await q.text();actClick('rsgo',{})})}
  if(a==='rsgo'){const res=decodeBackup($('#rsin').value);
   if(!res.data){await modal(`<h2>Code non reconnu</h2><p>${esc(res.msg)}</p>${K('លេខកូដមិនត្រឹមត្រូវ ឬមិនពេញលេញ។ សូមចម្លងលេខកូដទាំងមូល។')}<p style="font:12px/1.4 ui-monospace,monospace;word-break:break-all;color:var(--soft)">${esc(res.tech)}</p>`,[{t:'OK'}]);return}
-  const data=res.data;const r=await modal(`<h2>Restaurer ?</h2><p>${data.xp} XP · ${usd(data.coins)} · ${data.lessons||0} leçons.<br>Ta progression actuelle sera remplacée.</p>`,[{t:'Restaurer'},{t:'Annuler',c:'ghost'}]);if(r===0){S=migrate(data);save();fx('win');petals();tab='home';document.body.classList.toggle('nokm',!S.km);render();toast('Jardin restauré !');welcome3()}}
+  const data=res.data;const r=await modal(`<h2>Restaurer ?</h2><p>${data.xp} XP · ${usd(data.coins)} · ${data.lessons||0} leçons.<br>Ta progression actuelle sera remplacée.</p>`,[{t:'Restaurer'},{t:'Annuler',c:'ghost'}]);if(r===0){await keepCopy();S=migrate(data);fixPos();curU=null;save();keepCopy();fx('win');petals();tab='home';document.body.classList.toggle('nokm',!S.km);render();toast('Jardin restauré !');welcome3()}}
  if(a==='rspaste'){try{const t=await navigator.clipboard.readText();$('#rsin').value=t;toast('Code collé ('+t.replace(/\s/g,'').length+' caractères)')}catch(err){toast('Appuie longuement dans la case, puis « Coller ».')}}
- if(a==='reset'){const r=await modal('<h2>Réinitialiser la partie ?</h2><p>Tes dollars, ton jardin, tes étoiles et tes défis seront effacés. Impossible de revenir en arrière (sauf avec un code de sauvegarde).</p>',[{t:'Annuler'},{t:'Tout effacer',c:'bad'}]);if(r!==1)return;const r2=await modal('<h2>Vraiment sûre ?</h2><p>Dernière confirmation.</p>',[{t:'Non, garder ma partie'},{t:'Oui, recommencer',c:'bad'}]);if(r2===1){S=fresh();save();tab='home';document.body.classList.toggle('nokm',!S.km);render();scrollTo(0,0);intro()}}
+ if(a==='reset'){const r=await modal('<h2>Réinitialiser la partie ?</h2><p>Tes dollars, ton jardin, tes étoiles et tes défis seront effacés. Impossible de revenir en arrière (sauf avec un code de sauvegarde).</p>',[{t:'Annuler'},{t:'Tout effacer',c:'bad'}]);if(r!==1)return;const r2=await modal('<h2>Vraiment sûre ?</h2><p>Dernière confirmation.</p>',[{t:'Non, garder ma partie'},{t:'Oui, recommencer',c:'bad'}]);if(r2===1){await keepCopy();S=fresh();S.noCopy=1;save();curU=null;tab='home';document.body.classList.toggle('nokm',!S.km);render();scrollTo(0,0);intro()}}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!R){const p=e.target.closest&&e.target.closest('.plot');if(p){e.preventDefault();p.click()}return}if(!R||e.key!=='Enter')return;const n=$('[data-act=next]');if(n){e.preventDefault();n.click()}});
 const step=(n,fr,km)=>`<div style="display:flex;gap:12px;text-align:left;margin:10px 0"><b style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center">${n}</b><div><b>${fr}</b><span class="kmalways" lang="km">${km}</span></div></div>`;
@@ -5286,7 +5343,7 @@ async function intro(){if(!S.intro||S.welcome3)return;S.intro=0;save();
  ${step(5,'Chaque jour, 3 défis te donnent des cadeaux.','រៀងរាល់ថ្ងៃ មានបេសកកម្ម ៣ ដែលផ្ដល់រង្វាន់។')}
  <p class="intro" style="font-size:13px">Tu peux cacher le khmer dans l’onglet « Moi ».<span class="kmalways" lang="km">អ្នកអាចបិទភាសាខ្មែរនៅក្នុងផ្ទាំង « Moi »។</span></p>`,[{t:'C’est parti !<span class="kmalways" lang="km">ចាប់ផ្ដើម!</span>',c:'green'}])}
 function render(){top();const nt=tab==='herb'||tab==='carnet'?back:tab;if(tab==='garden')missions();document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===nt));$('#view').innerHTML=perso({home,garden,shop,review,me,herb,carnet}[tab]());if(tab==='me'){const i=$('#nm');i.addEventListener('change',()=>{S.name=i.value.trim()||DEFNAME||'toi';save();top()});const vx=$('#voix');vx&&vx.addEventListener('change',()=>{S.voice=vx.value;save();speak('Bonjour ! Voici ma voix.')})}drawSheet();if(tab==='home')homeMount();navBadges();juiceRender();gMount()}
-document.body.classList.toggle('nokm',!S.km);fixPos();day();save();render();welcome3().then(askName).then(intro).then(welcome4).then(checkLoreSoon);
+document.body.classList.toggle('nokm',!S.km);fixPos();day();save();render();rescue().then(welcome3).then(askName).then(intro).then(welcome4).then(checkLoreSoon);
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}}catch(e){}
 
 async function welcome4(){if(S.w4||S.intro)return;S.w4=1;save();
