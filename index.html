@@ -51,15 +51,10 @@
 @keyframes starpop{from{transform:scale(0) rotate(-50deg);opacity:0}}
 .res.juicy .tally div{animation:popin .4s both}.res.juicy .tally div:nth-child(2){animation-delay:.15s}.res.juicy .tally div:nth-child(3){animation-delay:.3s}
 .res.juicy .grew{animation:popin .4s 1.2s both}.grew.streak{color:#e8622a;font-weight:900}
-.goal{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid color-mix(in srgb,var(--gold) 55%,var(--line));border-radius:18px;padding:10px 12px;margin-top:12px}
-.goal .gi{font-size:26px;flex:none}.goal .gt{flex:1;min-width:0}.goal .gt>small{display:block;font-weight:900;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--goldInk)}
-.goal .gt>b{display:block;font-size:15px;line-height:1.25}.goal .bar{height:8px;margin-top:6px}.goal .gs{font-weight:800;color:var(--soft);font-size:12px}.goal .btn{flex:none}
-.qdots{display:flex;align-items:center;gap:7px;width:100%;margin-top:8px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:800;font-size:13px;cursor:pointer;text-align:left}
-.qdots span{flex:1}.qdots i{width:13px;height:13px;border-radius:50%;border:2px solid var(--line)}.qdots i.ok{background:var(--gold);border-color:var(--gold);animation:glow 1.2s ease-in-out infinite alternate}.qdots i.cl{background:var(--leaf);border-color:var(--leaf)}.qdots b{color:var(--soft)}
 /* ===== v21 : jardin en grand ===== */
-.scene{position:relative;height:clamp(380px,56vh,520px);border-radius:28px;overflow:hidden;cursor:pointer;border:0;background:linear-gradient(#7fc8ff,#5fd04f);box-shadow:0 0 0 4px var(--card),0 0 0 7px #ff8fb8,0 16px 34px rgba(200,40,110,.28);margin:16px 6px 14px!important}
+.scene{position:relative;height:clamp(205px,28vh,300px);border-radius:26px;overflow:hidden;cursor:pointer;border:0;background:linear-gradient(#7fc8ff,#5fd04f);box-shadow:0 0 0 4px var(--card),0 0 0 7px #ff8fb8,0 16px 34px rgba(200,40,110,.28);margin:7px 7px 0}
 .scene canvas,.gcv canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
-.gopen{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;white-space:nowrap;padding:12px 24px;border-radius:99px;color:#fff;font-weight:900;font-size:18px;line-height:1.15;background:linear-gradient(180deg,#ff86b4,#f0337a 55%,#d11a62);box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -4px 0 rgba(120,0,60,.25),0 8px 22px rgba(160,0,80,.45);animation:gpulse 2.2s ease-in-out infinite;overflow:hidden}
+.gopen{position:absolute;left:50%;bottom:11px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;white-space:nowrap;padding:7px 20px;border-radius:99px;color:#fff;font-weight:900;font-size:17px;line-height:1.15;background:linear-gradient(180deg,#ff86b4,#f0337a 55%,#d11a62);box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -4px 0 rgba(120,0,60,.25),0 8px 22px rgba(160,0,80,.45);animation:gpulse 2.2s ease-in-out infinite;overflow:hidden}
 .gopen::after{content:"";position:absolute;inset:-20% auto -20% -40%;width:36%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:gshine 3.4s ease-in-out infinite}
 .gopen svg{width:24px;height:24px;flex:none}.gopen .km{display:block;color:#ffe6f0;font-size:13px;font-weight:600}
 @keyframes gpulse{50%{transform:translateX(-50%) scale(1.045)}}@keyframes gshine{0%,55%{left:-45%}90%,100%{left:125%}}
@@ -86,7 +81,75 @@ html.gon,html.gon body{overflow:hidden;overscroll-behavior:none}
 @keyframes ghand{0%{transform:translate(-56px,10px) scale(1.1)}18%{transform:translate(-56px,10px) scale(.94)}70%{transform:translate(56px,-16px) scale(.94)}85%,100%{transform:translate(56px,-16px) scale(1.1);opacity:0}}
 @media(max-height:480px) and (orientation:landscape){.gland{top:calc(74px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));right:auto;flex-direction:column;align-items:flex-start}.gdock{left:auto;right:0;bottom:0;max-width:300px;border-radius:24px 0 0 0;padding:8px}.gk{min-height:52px}.gk .gi{height:24px}.gk .gi svg{height:24px}.gcard svg{height:50px}}
 @media(prefers-reduced-motion:reduce){.gopen{transform:translateX(-50%)}}
-.vis .ic svg,.mpic svg{overflow:visible}
+/* ===== v22 : parcours et jardin en un écran ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nav button{position:relative}.nav button[data-n]::after{content:attr(data-n);box-sizing:border-box;position:absolute;top:1px;left:calc(50% + 6px);min-width:21px;height:20px;padding:0 5px;text-align:center;border-radius:10px;font-size:12px;line-height:20px;font-weight:900;color:#fff;background:#8a3fff;box-shadow:0 0 0 2px var(--card)}
+.view{padding-top:12px}.hello h1{font-size:clamp(25px,7vw,34px)}
+.di{flex:none;font-size:24px;line-height:1}.dt{flex:1;text-align:left;line-height:1.2}.dt b{display:block;font-size:15px}.dt b .km{display:inline;margin-left:5px;font-size:11.5px;font-weight:500;line-height:1.3}.dt small{display:block;font-weight:700;font-size:13px;color:var(--soft)}
+.dbar,.sbar{display:flex;align-items:center;gap:11px;width:100%;margin-top:10px;padding:6px 14px;min-height:50px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line),0 3px 0 var(--line)}.dbar>b,.sbar>b{font-size:14px;color:var(--soft)}
+.dbar.won{background:linear-gradient(#ffe98a,#ffb91a);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -3px 0 #d08600,0 6px 16px rgba(220,140,0,.35);color:#5a3200;animation:wig 2.4s ease-in-out infinite}.dbar.won .km,.dbar.won>b{color:#7a4a00}
+@keyframes wig{0%,86%,100%{transform:none}90%{transform:rotate(-1.2deg) scale(1.02)}95%{transform:rotate(1.2deg) scale(1.02)}}
+.dots{display:flex;gap:5px}.dots i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}.dots .ok{background:#fff;box-shadow:inset 0 0 0 3px #ff4f86}.dots .cl{background:var(--leaf);box-shadow:none}
+.sbar{background:linear-gradient(120deg,#fff6e8,#fbe2c6);box-shadow:inset 0 0 0 1.5px #e9c98f,0 3px 0 #e9c98f;color:#5a3412;margin-top:14px}.sbar small,.sbar .km,.sbar>b{color:#8a5a2a}.sbar.jungle{background:linear-gradient(120deg,#e2f5e6,#bfe8cb);box-shadow:inset 0 0 0 1.5px #7fbf8f,0 3px 0 #7fbf8f;color:#1f4a2c}.sbar.espace{background:linear-gradient(120deg,#e6e0ff,#c9bdff);box-shadow:inset 0 0 0 1.5px #9a8af0,0 3px 0 #9a8af0;color:#2b2060}.sbar .bar{display:block;height:7px;margin-top:5px;background:rgba(0,0,0,.1)}
+/* bande des unités */
+.ustrip{display:flex;gap:9px;overflow-x:auto;margin:12px -14px 0;padding:2px 14px 6px;scrollbar-width:none;overscroll-behavior-x:contain}.ustrip::-webkit-scrollbar{display:none}
+.ug{flex:none;padding:2px 8px 7px;border-radius:18px;background:color-mix(in srgb,#5cc84a 20%,var(--card))}.ug.jungle{background:color-mix(in srgb,#1fae7a 26%,var(--card))}.ug.espace{background:color-mix(in srgb,#7a5ce0 26%,var(--card))}.ug>small{display:block;text-align:center;font-weight:900;font-size:12px;line-height:1.35;margin-bottom:4px}.ug>div{display:flex;gap:9px}
+.ub{position:relative;width:50px;height:50px;padding:4px;border-radius:50%;background:conic-gradient(var(--c) var(--p),var(--line) 0);transition:transform .2s}.ub span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--card);overflow:hidden}.ub svg{width:36px;height:40px;margin-top:3px}.ub b{position:absolute;right:-3px;bottom:-3px;min-width:19px;height:19px;border-radius:10px;font-size:12px;line-height:19px;text-align:center;color:#fff;background:var(--c);box-shadow:0 0 0 2px var(--card)}.ub.on{box-shadow:0 0 0 2px var(--card),0 0 0 5px var(--c)}.ug.off .ub span{filter:grayscale(.75);opacity:.55}
+/* cartes d'unité à faire glisser */
+.upage{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:10px -14px 0;padding:0 14px 8px;scrollbar-width:none;overscroll-behavior-x:contain}.upage::-webkit-scrollbar{display:none}
+.uc{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;box-shadow:0 0 0 1.5px var(--line),0 8px 20px rgba(120,20,80,.16);background:#3fbf62}.uc.jungle{background:#0f7a58}.uc.espace{background:#2a1d78}.uc.lockd{background:var(--card)}
+.uh{position:relative;display:flex;align-items:center;gap:8px;padding:11px 12px 12px 16px;color:#fff}.uh>div{flex:1}.uh p{margin:0;font-weight:800;font-size:13px;opacity:.92}.uh h2{font-size:23px;margin:1px 0 7px}.uh .prog{display:flex;align-items:center;gap:9px;font-weight:900;font-size:13px}.uh .bar{height:10px;background:rgba(255,255,255,.3)}.uh .bar i{background:linear-gradient(90deg,#fff,#ffe98a)}.uf{flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(60,0,60,.25);overflow:hidden}.uf svg{width:54px;height:62px;margin-top:5px}
+.um{position:relative;flex:none}.ubg{position:absolute;inset:0;width:100%;height:100%}
+.un{position:absolute;width:112px;margin-left:-56px;transform:translateY(-33px);display:flex;flex-direction:column;align-items:center;text-align:center;color:#3a1530}
+.uo{position:relative;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:linear-gradient(#fff,#f3e6ee);box-shadow:inset 0 0 0 4px #e6cfdc,0 5px 0 #cfa9bd,0 8px 14px rgba(0,40,0,.25);transition:transform .15s}.un:active .uo{transform:translateY(3px)}.uo svg{width:48px;height:52px}.uo>b{font-size:32px;line-height:1}
+.uo em{position:absolute;left:-4px;top:-3px;min-width:22px;height:22px;border-radius:11px;font-style:normal;font-weight:900;font-size:13px;line-height:22px;color:#fff;background:#a98a9c;box-shadow:0 0 0 2px #fff}
+.un.done .uo{background:linear-gradient(#fff,#ffeaf3);box-shadow:inset 0 0 0 4px #ff6fa3,0 5px 0 #c8306a,0 8px 14px rgba(0,40,0,.25)}.un.done .uo em{background:#f0337a}.un.s3 .uo{box-shadow:inset 0 0 0 4px #ffc21a,0 5px 0 #c98600,0 8px 14px rgba(0,40,0,.25)}.un.s3 .uo em{background:#e09600}
+.un.boss .uo{background:linear-gradient(#fff6cf,#ffd96a);box-shadow:inset 0 0 0 4px #ffb91a,0 5px 0 #b87a00,0 8px 14px rgba(0,40,0,.25)}.un.boss .uo em{background:#8a3fff}
+.un.next{z-index:2}.un.next .uo{animation:unext 1.5s ease-in-out infinite;box-shadow:inset 0 0 0 4px #8a3fff,0 5px 0 #5a1fc0,0 0 0 0 rgba(255,255,255,.9)}.un.next .uo em{background:#8a3fff}
+@keyframes unext{50%{transform:scale(1.08);box-shadow:inset 0 0 0 4px #8a3fff,0 5px 0 #5a1fc0,0 0 0 9px rgba(255,255,255,.55)}}
+.us{display:flex;align-items:center;margin-top:-6px;padding:0 7px;height:20px;border-radius:10px;font-size:13px;color:#ffab00;background:#fff;box-shadow:0 2px 5px rgba(0,40,0,.2);z-index:1;white-space:nowrap}.us .off{color:#e6cfdc}.us i{font-style:normal;font-size:11.5px;margin-left:3px;filter:grayscale(1);opacity:.35}.us i.on{filter:none;opacity:1}
+.ut{margin-top:3px;padding:2px 8px 3px;border-radius:10px;font-weight:900;font-size:12.5px;line-height:1.15;background:rgba(255,255,255,.93);max-width:112px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.btn.ucta{flex-direction:column;gap:0;min-height:56px;padding:7px 14px;line-height:1.15;background:linear-gradient(#ff86b4,#f0337a 60%,#d11a62);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -4px 0 rgba(120,0,60,.28),0 6px 16px rgba(100,0,60,.35);font-size:16px}.ucta small{font-size:12.5px;font-weight:800;opacity:.92}
+.uc.side .ucta{position:absolute;right:3%;bottom:34px;width:60%}.uct{flex:1;display:flex;align-items:flex-end;padding:9px 14px 14px}.uct.jungle{background:#0f7a58}.ucta.fin{width:100%;padding:12px;border-radius:16px;font-weight:900;text-align:center;color:#3a1530;background:rgba(255,255,255,.93)}
+.ul{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center}.ul p{margin:0;font-weight:800;line-height:1.35}.ul .bar{width:100%;flex:none;height:14px}.ul small{color:var(--soft);font-weight:700;font-size:13px;line-height:1.35}.lk{font-size:40px;line-height:1}
+/* jardin */
+.scw{position:relative;margin:0 -4px}.scw h1{position:absolute;left:22px;top:17px;font-size:27px;color:#fff;text-shadow:0 2px 0 rgba(120,0,70,.55),0 3px 14px rgba(80,0,60,.55);pointer-events:none}
+.scl{position:absolute;top:17px;left:0;right:0;display:flex;justify-content:center;gap:5px}.scl button{min-height:36px;padding:4px 13px;border-radius:99px;font-weight:900;font-size:13.5px;color:#7a1f4a;background:rgba(255,255,255,.9);box-shadow:0 3px 9px rgba(70,0,70,.25)}.scl .on{background:linear-gradient(#ff86b4,#f0337a);color:#fff}
+.qrow{margin:16px 0 10px}.gk.qa{max-width:none;min-height:70px}.gk.off{opacity:.55;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.gk.off .km{color:var(--soft)}.gk.off .gi{filter:grayscale(.7)}.gk.qa em{white-space:nowrap;right:-17px}
+.gk.green{background:linear-gradient(#b4f08a,#4fc24a);color:#0f4a1c;box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -4px 0 #2a8f34,0 4px 12px rgba(0,130,40,.25)}.gk.green .km{color:#1c5a28}
+.mis{padding:8px 11px 11px;border-radius:24px;background:linear-gradient(160deg,color-mix(in srgb,#b98aff 26%,var(--card)),color-mix(in srgb,#ff86b4 20%,var(--card)));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#b98aff 45%,var(--line))}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:0 0 0 3px}.mh h2{font-size:20px}.mh .km{display:inline-block;margin-left:8px;font-size:12px}.gift{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 6px;font-weight:900;font-size:14px}.gift svg{width:26px;height:26px}.gift:not(.on) svg{filter:saturate(.85)}
+.mr{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;margin-top:5px;padding:3px 7px 3px 9px;border-radius:16px;text-align:left;background:var(--card);box-shadow:0 2px 0 var(--line)}
+.mi{flex:none;display:grid;place-items:center;width:36px;height:36px;font-size:25px;line-height:1}.mi svg{width:34px;height:34px}.mt{flex:1;font-weight:800;font-size:15px;line-height:1.2}.mt .km{font-size:12px;line-height:1.35}.mt small{display:block;font-weight:700;font-size:13px;color:var(--soft);line-height:1.25}
+.mr>small{font-weight:900;font-size:13px;color:var(--soft)}.mr>em{flex:none;font-style:normal;font-weight:900;font-size:14px;padding:4px 10px;border-radius:99px;color:var(--goldInk);background:color-mix(in srgb,var(--gold) 24%,var(--card))}
+.mr.ok{background:linear-gradient(#fff6cf,#ffe28a);color:#5a3200;box-shadow:0 2px 0 #d9a21a}.mr.ok .km{color:#7a4a00}.mr.ok>em{padding:9px 13px;color:#5a3200;background:linear-gradient(#ffd23a,#ffb000);box-shadow:inset 0 -3px 0 #c98600;animation:unext2 1.4s ease-in-out infinite}@keyframes unext2{50%{transform:scale(1.07)}}
+.mr.cl{opacity:.6}.mr.cl .mt{text-decoration:line-through;text-decoration-thickness:1.5px}.mr.cl .km{text-decoration:none;display:inline-block}.mr.cl>em{color:#fff;background:var(--leaf)}
+.mtoast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));z-index:96;transform:translateX(-50%);display:flex;align-items:center;gap:11px;width:min(92vw,400px);padding:9px 14px 9px 10px;border-radius:20px;color:#3a1530;background:linear-gradient(#fff,#fff0c4);box-shadow:inset 0 0 0 2px #ffc21a,0 10px 28px rgba(120,60,0,.35);pointer-events:none;animation:mt 3.2s cubic-bezier(.2,1.2,.4,1) both}.mtoast i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-style:normal;font-weight:900;font-size:20px;color:#fff;background:linear-gradient(#6fdc7a,#2aa84f)}.mtoast div{flex:1;line-height:1.2}.mtoast b{display:block}.mtoast span{font-weight:700;font-size:13.5px}.mtoast em{font-style:normal;font-weight:900;font-size:18px;color:#a06a00}
+@keyframes mt{0%{transform:translate(-50%,-130%)}12%,88%{transform:translate(-50%,0)}100%{transform:translate(-50%,-150%)}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tile2{position:relative;overflow:hidden;min-height:86px;padding:7px 12px 9px;border-radius:21px;text-align:left;color:#3a1530;display:flex;flex-direction:column;align-items:flex-start}.tile2:active{transform:scale(.98)}.tile2 small{font-weight:900;font-size:13px;line-height:1.2}.tile2 small .km{display:inline;font-size:11px;color:inherit;opacity:.75}.tile2 b{font-family:"Playfair Display",serif;font-size:25px;line-height:1.1;margin-top:1px}.tile2 span:not(.km){font-weight:800;font-size:12.5px;line-height:1.2;padding-bottom:5px}.tile2 .bar{flex:none;width:100%;height:8px;margin-top:auto;background:rgba(255,255,255,.6)}.ti{position:absolute;right:0;top:22px;width:50px;height:52px;font-style:normal}.ti svg{width:100%;height:100%;overflow:visible}
+.tg{background:linear-gradient(150deg,#d8f8b4,#86dd7a)}.tg .bar i{background:linear-gradient(90deg,#2aa84f,#62cc50)}.tm{background:linear-gradient(150deg,#fff0b0,#ffcb4a)}.tm .ti{width:46px;height:46px;right:8px;top:27px}.tb{background:linear-gradient(150deg,#ffdbe9,#ff9cc4)}.tb .bar i{background:linear-gradient(90deg,#f0337a,#ff6fa3)}.th{background:linear-gradient(150deg,#ece0ff,#bfa3ff)}.th .bar i{background:linear-gradient(90deg,#7a3fe8,#a57aff)}.th .ti{width:42px;height:40px;right:9px;top:26px}
+/* panneaux */
+html.shon,html.shon body{overflow:hidden}
+.sheet{position:fixed;inset:0;z-index:55}.shbg{position:absolute;inset:0;background:rgba(50,5,45,.5);animation:shf .25s}.shp{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;border-radius:30px 30px 0 0;background:var(--bg);box-shadow:0 -10px 40px rgba(60,0,60,.35);transition:transform .24s ease-out;animation:shu .32s cubic-bezier(.2,1,.3,1)}@keyframes shu{from{transform:translateY(100%)}}@keyframes shf{from{opacity:0}}
+.sheet.out{pointer-events:none}.sheet.out .shp{transform:translateY(105%)!important}.sheet.out .shbg{opacity:0;transition:opacity .22s}
+.shg{flex:none;width:46px;height:5px;margin:9px auto 5px;border-radius:9px;background:var(--line)}.shx{position:absolute;right:12px;top:12px;z-index:2;width:44px;height:44px;border-radius:50%;font-size:27px;line-height:1;font-weight:900;color:var(--rose);background:var(--blush)}
+.shb{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 16px calc(20px + env(safe-area-inset-bottom))}.shb>h2{font-size:25px;padding-right:50px}.shb h2 .km{margin-top:2px}.shb h3{font-size:20px;margin:18px 0 6px}.shb>.btn{margin-top:12px}.shb .intro{font-size:14.5px;line-height:1.3}
+.dq{display:flex;gap:13px;align-items:center;margin-top:10px;padding:11px 13px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}.dq>div{flex:1;line-height:1.25}.dq>div>small{display:block;font-weight:900;font-size:12.5px}.dq b{font-size:15.5px}.dq .btn{margin-top:9px}.dq.cl{opacity:.6}.dq.ok{box-shadow:inset 0 0 0 2.5px var(--gold)}
+.ring{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--c) var(--p),var(--line) 0)}.ring b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--card);font-size:14px}
+.rw{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.rw span{padding:2px 9px;border-radius:99px;font-weight:800;font-size:12.5px;background:var(--blush)}
+.lsh{display:flex;align-items:center;gap:13px;margin:0 46px 6px 0}.lsh>span{flex:none;display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:color-mix(in srgb,var(--c) 20%,var(--card));box-shadow:inset 0 0 0 4px var(--c)}.lsh svg{width:54px;height:60px;margin-top:3px}.lsh small{font-weight:800;color:var(--soft)}.lsh h2{font-size:23px}
+.la{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;margin-top:10px;padding:8px 14px 8px 11px;border-radius:20px;text-align:left;background:var(--card);box-shadow:inset 0 0 0 2px var(--line),0 4px 0 var(--line)}.la:active{transform:translateY(2px)}.la .mt b{font-size:17px}.la .mt b .km{display:inline;margin-left:7px;font-weight:500}.la .stars{font-size:17px;white-space:nowrap}.la.done{box-shadow:inset 0 0 0 2px #ff8fb8,0 4px 0 #ff8fb8}
+.zn{margin-top:10px;padding:9px 11px 11px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}.zn.op{box-shadow:inset 0 0 0 2px var(--leaf)}.zh{display:flex;align-items:center;gap:11px;width:100%;text-align:left}.zh .mi{width:46px;height:46px}.zh .mi svg{width:46px;height:46px}.zh .bar{display:block;height:9px;margin-top:5px}.zf{flex:none;min-width:54px;text-align:center;line-height:1.1}.zf b{display:block;font-family:"Playfair Display",serif;font-size:25px}.zf small{font-weight:800;font-size:12px;color:var(--soft)}.zn>.btn{margin-top:9px;width:100%;min-height:44px}.zn.lk .mi{filter:grayscale(.8);opacity:.6}
+.plots.mini{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:9px}.mini .plot{min-height:104px;padding:5px 3px 7px;border-radius:15px;gap:1px}.mini .plot svg{height:54px}.mini .plot b{font-size:11px}.mini .plot small{font-size:10.5px}.mini .plot.empty{font-size:12px}.mini .plot .bar{height:6px}.mini .pi{top:3px;right:3px;width:22px;height:22px;font-size:12px;line-height:22px}
+.big3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}.big3 div{padding:9px 4px;border-radius:18px;text-align:center;background:linear-gradient(150deg,color-mix(in srgb,var(--gold) 30%,var(--card)),var(--card));box-shadow:inset 0 0 0 1.5px var(--line)}.big3 b{display:block;font-family:"Playfair Display",serif;font-size:23px;line-height:1.15;white-space:nowrap}.big3 small{display:block;font-weight:800;font-size:12px;line-height:1.2;color:var(--soft)}
+.gl,.nv{display:flex;align-items:center;gap:11px;width:100%;margin-top:8px;padding:8px 12px 8px 9px;border-radius:18px;text-align:left;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}.gl .mi,.nv .mi{width:44px;height:44px}.gl .mi svg,.nv .mi svg{width:42px;height:42px}.gl em{flex:none;font-style:normal;font-weight:900;color:var(--goldInk)}.nv{align-items:flex-start}.nv>.btn{align-self:center;flex:none}.nv .mt>b{display:flex;justify-content:space-between;gap:8px}.nv em{flex:none;font-style:normal;color:var(--goldInk)}
+.rq{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px;font-weight:700;font-size:13.5px;color:var(--soft)}.rq.ok{color:var(--leaf)}.rq .btn{min-height:38px;padding:5px 12px}
+.bgauge{margin-top:9px;padding:13px;border-radius:20px;text-align:center;background:linear-gradient(150deg,#ffdbe9,#ff9cc4);color:#3a1530}.bgauge b{font-family:"Playfair Display",serif;font-size:36px;line-height:1.1}.bgauge .bar{height:14px;margin:7px 0 6px;background:rgba(255,255,255,.65)}.bgauge small{font-weight:800;font-size:14px}
+.gc.p svg{width:20px;height:25px}
+@media(max-width:400px){.gch{gap:5px}.gc{padding:0 10px 0 7px;font-size:15px;gap:4px}.gc svg{width:21px;height:21px}.gc.p svg{width:16px;height:21px}}
+@media(min-width:480px){.un{width:128px;margin-left:-64px}.ut{max-width:128px}}
+.mpic svg,.mi svg{overflow:visible}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -126,31 +189,9 @@ h1.page{font-size:34px}
 /* home */
 .hello h1{font-size:clamp(28px,8vw,40px)}
 .hello p{margin:2px 0 0;color:var(--soft);font-weight:700;font-size:14px}
-.quest{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:10px}
-.quest .tier{grid-row:span 3;width:58px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:11px;color:#fff;text-align:center;line-height:1.1}
-.quest b{font-size:15px;line-height:1.25}
-.quest small{color:var(--soft);font-weight:800}
-.quest .done{color:var(--leaf);font-weight:900}
 .bar{height:12px;border-radius:99px;background:var(--blush);overflow:hidden;flex:1}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),#f59ab7);border-radius:99px;transition:width .5s}
 .bar.green i{background:linear-gradient(90deg,#3f8f57,#7fcf93)}
-.banner{display:flex;align-items:center;gap:12px;background:var(--leafBg);border:1px solid color-mix(in srgb,var(--leaf) 30%,transparent);border-radius:18px;padding:12px 14px;margin-top:12px;font-weight:800}
-.banner div{flex:1}
-.unit{margin:22px 0 8px;border-radius:22px;padding:16px;color:#fff;position:relative;overflow:hidden}
-.unit h2{font-size:26px;padding-right:76px}.unit p{margin:4px 0 0;font-weight:700;opacity:.92;font-size:14px;padding-right:76px}
-.unit .prog{margin-top:10px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:13px}
-.unit .prog .bar{background:rgba(255,255,255,.3)}.unit .prog .bar i{background:#fff}
-.unit .deco{position:absolute;right:4px;top:6px;width:80px;opacity:.95}
-.lock{margin:8px 0 0;background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:14px;text-align:center;font-weight:700;color:var(--soft)}
-.path{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0}
-.node{display:flex;flex-direction:column;align-items:center;width:150px;text-align:center}
-.node button{width:78px;height:78px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;box-shadow:0 5px 0 var(--line);transition:transform .15s}
-.node button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
-.node.done button{border-color:var(--rose);box-shadow:0 5px 0 color-mix(in srgb,var(--rose) 55%,#000)}
-.node.boss button{width:92px;height:92px;border-color:var(--gold);box-shadow:0 5px 0 #b07f12}
-.node svg{width:62px;height:62px}
-.node .lbl{font-weight:800;font-size:13px;margin-top:6px;line-height:1.2}
-.node .k{font-size:11px;color:var(--soft);font-weight:800}
 .stars{color:var(--gold);font-size:14px;letter-spacing:1px}.stars .off{color:var(--line)}
 /* buttons */
 .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:50px;padding:12px 20px;border-radius:16px;font-weight:900;font-size:17px;background:var(--rose);color:var(--roseInk);box-shadow:0 4px 0 color-mix(in srgb,var(--rose) 55%,#000);width:100%}
@@ -236,8 +277,6 @@ textarea.inp{resize:none;line-height:1.4}
 .tally small{font-weight:800;color:var(--soft)}
 .grew{background:var(--leafBg);border-radius:16px;padding:10px 14px;font-weight:800;color:var(--leaf);margin:8px 0;text-align:left}
 /* garden */
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-.stats>span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:800;font-size:14px}
 .plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .plot{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:150px;text-align:center}
 .plot svg{width:100%;max-width:90px;height:84px}
@@ -246,12 +285,7 @@ textarea.inp{resize:none;line-height:1.4}
 .plot.empty{border-style:dashed;background:transparent;justify-content:center;color:var(--soft);font-weight:800}
 .plot.ready{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card))}
 .plot .bar{height:8px;width:80%;flex:none;margin-top:4px}
-.vis{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.vis:first-child{border-top:0}
-.vis .ic{width:48px;height:48px;border-radius:14px;background:var(--blush);display:grid;place-items:center;flex:none}
 .vis .ic svg{width:40px;height:40px}
-.vis div{flex:1}.vis b{display:block}.vis small{color:var(--soft);font-weight:700}
-.vis.locked{opacity:.55}
 .inv{display:flex;flex-wrap:wrap;gap:8px}
 .inv span{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-weight:800;font-size:14px}
 .inv svg{width:22px;height:26px}
@@ -293,10 +327,6 @@ textarea.inp{resize:none;line-height:1.4}
 /* v3 : eau, scène animée, terrains, herbier */
 .chip.drop{color:#2f7fb8}.dropi{display:inline-block;width:11px;height:15px;background:#5aa9d6;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:rotate(0);clip-path:polygon(50% 0,100% 62%,92% 88%,50% 100%,8% 88%,0 62%)}
 .top .chip{padding:6px 9px;font-size:14px}
-.water{display:flex;gap:12px;align-items:center;margin-top:12px;background:linear-gradient(135deg,#e3f3fb,#f3fbff);border:1px solid #bfe0f0;border-radius:20px;padding:12px 14px;color:#1f4f6e}
-:root[data-theme=dark] .water{background:linear-gradient(135deg,#17324a,#1c2b3a);border-color:#2c5574;color:#d7eefb}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .water{background:linear-gradient(135deg,#17324a,#1c2b3a);border-color:#2c5574;color:#d7eefb}}
-.water .can{width:64px;flex:none}.water .wn{font-family:"Playfair Display",serif;font-size:34px;line-height:1}.water small{display:block;font-weight:700;font-size:13px;opacity:.8;margin-top:2px}.water .km{color:inherit;opacity:.75}
 .sw{animation:sw 3.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes sw{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
 .cl{animation:cl 70s linear infinite}@keyframes cl{from{transform:translateX(-80px)}to{transform:translateX(480px)}}
@@ -310,9 +340,7 @@ textarea.inp{resize:none;line-height:1.4}
 .plot.thirsty{border-color:#9fd0ea}
 .pi{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:var(--blush);color:var(--rose);font:900 14px/26px Georgia,serif;text-align:center}
 .bar.water i{background:linear-gradient(90deg,#5aa9d6,#8fd0ef)}
-.stats>button{background:var(--card);border:1px solid var(--rose);color:var(--rose);border-radius:99px;padding:6px 12px;font-weight:900;font-size:14px}
 .cnt{font-family:Nunito,sans-serif;font-size:14px;color:var(--soft);font-weight:800}
-.lockz{border-style:dashed}
 .offer{background:linear-gradient(135deg,#fff3d6,#ffe1ea);border:2px solid var(--gold);border-radius:22px;padding:12px 14px;margin-bottom:16px;color:#3a1530}
 .otag{font-weight:900;color:#a06a00;font-size:13px}.otag .km{color:#a06a00}
 .orow{display:flex;gap:12px;align-items:center;margin-top:6px}.orow .pic{width:84px;height:84px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center}.orow .pic svg{width:72px;height:72px}
@@ -341,21 +369,6 @@ ul.prog{list-style:none;padding:0;margin:8px 0}ul.prog li{display:flex;flex-dire
 .btn:has(.km),.btn:has(.kmalways){flex-direction:column;gap:0;line-height:1.2}
 
 /* v4 : sous-niveaux, terres, carnet */
-.subh{display:flex;align-items:center;gap:10px;margin:30px 0 4px;padding:10px 14px;border-radius:16px;background:var(--leafBg);border:1px solid color-mix(in srgb,var(--leaf) 30%,transparent)}
-.subh span{font-weight:900;background:var(--leaf);color:#fff;border-radius:10px;padding:4px 8px;font-size:14px}
-.subh b{font-family:"Playfair Display",Georgia,serif;font-size:20px}
-.subh small{margin-left:auto;color:var(--soft);font-weight:800;font-size:12px}
-.subh i{font-style:normal}
-.subh.jungle{background:linear-gradient(135deg,#d7f0dc,#b9e3c4);border-color:#7fbf8f;color:#1f4a2c}.subh.jungle span{background:#2f6f42}
-.subh.espace{background:linear-gradient(135deg,#2b2060,#4a3a9a);border-color:#4a3a9a;color:#fff}.subh.espace span{background:#f6c21c;color:#2b2060}.subh.espace small{color:#d8d2ff}
-[data-theme=dark] .subh.jungle{background:linear-gradient(135deg,#17351f,#1f4a2c);border-color:#2f6f42;color:#d7f0dc}
-.lock.sub{text-align:left;color:var(--ink)}
-.lock.sub p{margin:10px 0 8px;font-weight:800;color:var(--soft)}
-.lock.sub small{display:block;margin:6px 0 10px;font-weight:900;color:var(--rose)}
-.lock .lu{display:flex;align-items:center;gap:10px;font-weight:700}
-.lock .lu svg,.lock.mini svg{width:34px;height:46px;flex:none}
-.lock.mini{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;padding:8px 12px;opacity:.75}
-.lock.mini span{display:flex;align-items:center;gap:4px;font-size:14px}
 .story{margin:18px 0 6px;border-radius:20px;padding:14px 16px;background:linear-gradient(135deg,#fff6e8,#fbe6cf);border:1px solid #e9c98f;color:#5a3412}
 .story.jungle{background:linear-gradient(135deg,#e2f5e6,#c6ebd0);border-color:#7fbf8f;color:#1f4a2c}
 .story.espace{background:linear-gradient(135deg,#2b2060,#3b2f86);border-color:#4a3a9a;color:#f4f1ff}
@@ -364,7 +377,6 @@ ul.prog{list-style:none;padding:0;margin:8px 0}ul.prog li{display:flex;flex-dire
 .story .np{font-style:italic;opacity:.85}
 .story small{font-weight:900;font-size:12px}
 .story .bar{background:rgba(0,0,0,.1)}.story.espace .bar{background:rgba(255,255,255,.2)}
-.story .btn{margin-top:8px}
 [data-theme=dark] .story{background:linear-gradient(135deg,#3a2a1a,#2c1f14);border-color:#6d4630;color:#f6e2c4}
 [data-theme=dark] .story.jungle{background:linear-gradient(135deg,#17351f,#1f4a2c);border-color:#2f6f42;color:#d7f0dc}
 .tabs.lands{margin-top:4px}
@@ -374,7 +386,6 @@ ul.prog{list-style:none;padding:0;margin:8px 0}ul.prog li{display:flex;flex-dire
 .page p{line-height:1.6;font-size:16px;margin:0 0 6px}
 .dlgbox{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px 4px;margin:0 0 14px;box-shadow:0 4px 18px rgba(58,21,48,.06)}.dlgbox p{font-size:14px;margin:4px 0 8px}
 .dlgwho{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.who{font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--blush);color:var(--rose)}.who.m{background:#e3eefb;color:#2f6fb0}
-.docs{display:flex;gap:6px;margin-top:6px;justify-content:center}.dbtn{font-weight:800;font-size:12px;padding:6px 9px;border-radius:12px;background:var(--card);border:2px solid var(--line);color:inherit;line-height:1.1}.dbtn.done{border-color:var(--rose)}.node .docs button.dbtn{width:auto;height:auto;border-radius:14px;box-shadow:0 3px 0 var(--line);display:block;place-items:initial;padding:6px 10px;border-width:2px}.node .docs button.dbtn.done{border-color:var(--rose);box-shadow:0 3px 0 color-mix(in srgb,var(--rose) 55%,#000)}.dbtn small{display:block;color:var(--gold);font-size:10px;letter-spacing:1px}
 details.trans{text-align:left;margin-top:14px;background:var(--card);border-radius:14px;padding:8px 14px}details.trans summary{font-weight:800;cursor:pointer}details.trans p{margin:6px 0}
 .oq{margin:0 0 16px}.oq h3{font-size:16px;line-height:1.3;margin:0 0 7px}.oq .ch{display:grid;gap:6px}.oq .ch button,.oq.prev .ch span{text-align:left;padding:10px 13px;border-radius:14px;border:2px solid var(--line);background:var(--card);font:inherit;font-weight:700;color:inherit;line-height:1.3}.oq.prev .ch span{padding:7px 12px;font-weight:600;font-size:14.5px;border-width:1px}
 .oq .ch button.sel{border-color:var(--rose);background:var(--blush)}.oq .ch button.good{border-color:#3f8f57;background:#e2f4e8;color:#1f5a33}.oq .ch button.bad{border-color:#d4492e;background:#fde9e4;color:#8a2a17}.oq .ch button:disabled{opacity:1}.oqx{font-size:14px;margin-top:5px}.okx{color:#2f7d45}.kox{color:#c0392b}
@@ -4256,7 +4267,7 @@ function matured(z,i){const pl=S.gz[z][i],d=PL(pl.id),r={d,isNew:false,cash:0,do
  if(!S.herb[d.id]){S.herb[d.id]=1;r.isNew=true;r.cash=10+3*d.b;gain(r.cash);
   const zp=PLANTS.filter(p=>p.z===d.z);if(zp.every(p=>S.herb[p.id])&&!S.herbDone[d.z]){S.herbDone[d.z]=1;const bonus={massif:120,verger:180,eau:150,serre:250,sousbois:300,temple:350,cratere:450,dome:500}[d.z];gain(bonus);S.inv.fert.miracle++;r.done={z:d.z,bonus}}}
  return r}
-function pourOn(z,i,amount){const pl=S.gz[z][i],d=PL(pl.id);const room=Math.max(0,d.w-(pl.w||0));const g=Math.min(room,amount,S.water);if(g<=0)return {g:0};const st=stage(pl);pl.w=(pl.w||0)+g;S.water-=g;const res={g,up:stage(pl)>st};if(isMat(pl))res.m=matured(z,i);return res}
+function pourOn(z,i,amount){const pl=S.gz[z][i],d=PL(pl.id);const room=Math.max(0,d.w-(pl.w||0));const g=Math.min(room,amount,S.water);if(g<=0)return {g:0};const st=stage(pl);pl.w=(pl.w||0)+g;S.water-=g;mis('eau',g);const res={g,up:stage(pl)>st};if(isMat(pl))res.m=matured(z,i);return res}
 function treeDay(){const out=[];allPlants().forEach(([z,i,pl])=>{const d=PL(pl.id);if(d.k!=='t'||isMat(pl))return;pl.d=Math.min(d.days,(pl.d||0)+1);if(isMat(pl))out.push(matured(z,i))});return out}
 function offerToday(){const h=hash(today()+'offre');const pool=PLANTS.filter(p=>(p.offer||p.rare)&&!p.special&&landOpen(landOf(p.id)));const d=pool[h%pool.length];const price=d.rare?d.offer:Math.round(d.p*.75);return {d,price}}
 function poss(n){const m=n.match(/^(une |un |du |de la |de l’)(.*)$/);if(!m)return n;const w=m[2],fem=m[1]==='une '||m[1]==='de la ',v=/^[aeiouhéèêàâîôûœ]/i.test(w);return (fem&&!v?'ta ':'ton ')+w}
@@ -4371,57 +4382,23 @@ async function checkLore(){if(loreBusy||lessonOn||document.querySelector('.modal
   if(p.fx)p.fx();else if(!p.choice){gain(20);S.water+=10}
   S.lore.pages[p.id]=today();save();petals(30);if(p.id==='fin')await finale();if(['depart','lettreciel'].includes(p.id)){tab='garden'}render()}}
  finally{loreBusy=false}}
-async function finale(){await modal(`<div class="diplome"><div style="font-size:46px">🎓</div><h2>Diplôme du jardin</h2><p>${esc(S.name)} a terminé le niveau <b>A2</b><br>d’Édito (unités 1 à 12).</p><p>${Object.keys(S.stars).filter(k=>!k.endsWith('.b')).length} leçons · ${Object.keys(S.herb).length} plantes · ${usd(S.earned)} gagnés</p><p style="font-family:'Playfair Display',serif;font-style:italic">Prête pour le DELF A2 !</p></div>`,[{t:'Merci !',c:'gold'}])}
+async function finale(){await modal(`<div class="diplome"><div style="font-size:46px">🎓</div><h2>Diplôme du jardin</h2><p>${esc(S.name)} a terminé le niveau <b>A2</b><br>d’Édito (unités 1 à 12).</p><p>${Object.keys(S.stars).filter(k=>/^\d+\.\d+$/.test(k)).length} leçons · ${Object.keys(S.herb).length} plantes · ${usd(S.earned)} gagnés</p><p style="font-family:'Playfair Display',serif;font-style:italic">Prête pour le DELF A2 !</p></div>`,[{t:'Merci !',c:'gold'}])}
 function nextPage(){return CARNET.find(p=>!S.lore.pages[p.id]&&p.hint&&p.ch<=S.lore.ch)}
-function carnet(){const n=CARNET.filter(p=>S.lore.pages[p.id]).length;let h=`<button class="link" data-act="tab" data-tab="garden" style="padding-left:0">← Retour au jardin${K('ត្រឡប់ទៅសួន')}</button><h1 class="page">Le carnet de Jeanine</h1><p class="intro">${n}/${CARNET.length} pages. Touche une phrase pour l’écouter.${K('ចុចលើប្រយោគ ដើម្បីស្ដាប់')}</p><div class="bar green" style="margin:10px 0"><i style="width:${n/CARNET.length*100}%"></i></div>`;
+function carnet(){const n=CARNET.filter(p=>S.lore.pages[p.id]).length;let h=`<button class="link" data-act="tab" data-tab="${back}" style="padding-left:0">← Retour${K('ត្រឡប់')}</button><h1 class="page">Le carnet de Jeanine</h1><p class="intro">${n}/${CARNET.length} pages. Touche une phrase pour l’écouter.${K('ចុចលើប្រយោគ ដើម្បីស្ដាប់')}</p><div class="bar green" style="margin:10px 0"><i style="width:${n/CARNET.length*100}%"></i></div>${storyCard()}`;
  LANDS.forEach(l=>{h+=`<h2 class="sec">Chapitre ${l.ch} · ${esc(l.sh)}${K(l.km)}</h2>`;
   CARNET.filter(p=>p.ch===l.ch).forEach((p,i)=>{h+=S.lore.pages[p.id]?`<div class="card">${pageBody(p)}</div>`:`<div class="card lockp"><b>🔒 ${l.ch<=S.lore.ch?esc(p.t):'Page cachée'}</b><small>${l.ch<=S.lore.ch&&p.hint?esc(p.hint):'Continue ton voyage pour la découvrir.'}</small></div>`})});
  return h}
 
-const docBtns=(ui,li)=>{const d=typeof DOCS!=='undefined'&&DOCS[ui]&&DOCS[ui][li];if(!d)return '';const b=(m,act,lab)=>{if(!d[m])return '';const s=S.stars[ui+'.'+m+li]||0;return `<button class="dbtn ${s?'done':''}" data-act="${act}" data-u="${ui}" data-l="${li}">${lab}<small>${'★'.repeat(s)+'☆'.repeat(3-s)}</small></button>`};return `<div class="docs">${b('r','read','📖 Lire')}${b('o','oral','🎧 Écouter')}</div>`};
 /* ============ RENDU v3 ============ */
 let tab='home',shopTab='graines',lessonOn=false;
 function top(){const st=S.last===today()||S.last===yest()?S.streak:0;$('#top').innerHTML=`<span class="chip money">${coinSVG}${S.coins}</span><span class="chip drop"><i class="dropi"></i>${S.water}</span><span class="chip fire">🔥 ${st}</span><span class="chip lv">Niv. ${level()+1}</span>`;juiceTop()}
-function questsHTML(){const D=day();return quests().map((q,i)=>{const [,lab,col,cash,item,lk,wat]=TIERS[i];const v=Math.min(q.g,D[q.k]||0),done=v>=q.g,cl=D.cl[i];const rw=`${usd(cash)} + ${wat} gouttes + ${item==='simple'?'un sac d’engrais':item==='bio'?'du compost bio':'une graine rare'}`;
- return `<div class="quest"><div class="tier" style="background:${col}">${lab}${K(lk)}</div><b>${esc(q.t)}${K(q.km)}</b><div style="display:flex;gap:10px;align-items:center"><div class="bar"><i style="width:${v/q.g*100}%"></i></div><small>${v}/${q.g}</small></div><div>${cl?`<span class="done">✓ Récompense récupérée${K('បានទទួលរង្វាន់ហើយ')}</span>`:done?`<button class="btn gold small" data-act="claim" data-i="${i}">Récupérer ${esc(rw)}${K('ទទួលរង្វាន់')}</button>`:`<small>Récompense : ${esc(rw)}${K('រង្វាន់')}</small>`}</div></div>`}).join('')}
-function home(){const pend=pending(),pw=pendingWater(),rd=allPlants().filter(([,,p])=>ready(p)).length,th=thirsty().length;let h=`<div class="hello"><h1>Bonjour ${esc(S.name)} !</h1><p>${S.lessons?`${S.lessons} leçons terminées · ${usd(S.earned)} gagnés au total`:'Chaque bonne réponse donne de l’eau à ton jardin.'}</p></div>`;
- const bits=[S.water&&th?`${S.water} gouttes à verser`:'',rd?`${rd} récolte${rd>1?'s':''} prête${rd>1?'s':''}`:'',pend?`${usd(pend)} laissés par tes visiteurs`:'',pw?`${pw} gouttes dans le puits`:''].filter(Boolean);
- if(bits.length)h+=`<div class="banner"><div>🌿 ${bits.join(' · ')}${K('សួនច្បាររបស់អ្នកកំពុងរង់ចាំ!')}</div><button class="btn green small" data-act="tab" data-tab="garden">Au jardin${K('ទៅសួនច្បារ')}</button></div>`;
- else h+=goalCard('home');
- h+=`<h2 class="sec">Défis du jour${K('បេសកកម្មប្រចាំថ្ងៃ')}</h2>${questsHTML()}`;
- h+=storyCard();let firstLock=true;
- SUBS.forEach((sb,si)=>{const ld=LD(sb.land),open=subIsOpen(sb);h+=`<div class="subh ${sb.land}"><span>${sb.id}</span><b>${esc(ld.sh)}</b><small>${sb.u.map(u=>UNITS[u].s).join(' · ')}</small>${open?'':'<i>🔒</i>'}</div>`;
-  if(!open){const g=gstats().b,prev=subPrevOpen(sb),ok=prev&&g>=sb.need;
-   if(!firstLock){h+=`<div class="lock mini">${sb.u.map(u=>`<span><svg viewBox="-30 -34 60 80">${flower(UNITS[u].fl,0,-6,.9,30)}</svg>${esc(UNITS[u].t)}</span>`).join('')}</div>`;return}firstLock=false;
-   h+=`<div class="lock sub">${sb.u.map(u=>`<div class="lu"><svg viewBox="-30 -34 60 80">${flower(UNITS[u].fl,0,-6,.9,30)}</svg><span>${UNITS[u].s} · <b>${esc(UNITS[u].t)}</b></span></div>`).join('')}<p>${sb.open?`🔒 S’ouvre le ${fmtDay(sb.open)}. Tu peux l’ouvrir avant avec un très beau jardin :`:`🔒 Pour ouvrir ${sb.id}, ton jardin doit être encore plus beau :`}${K(`ដើម្បីបើក ${sb.id} សួនច្បាររបស់អ្នកត្រូវតែស្អាតជាងនេះ`)}</p><div class="bar"><i style="width:${Math.min(100,g/sb.need*100)}%"></i></div><small>✿ ${g}/${sb.need} points de beauté${prev?'':` · ouvre d’abord ${SUBS[si-1].id}`}</small>${ok?`<button class="btn gold" data-act="opensub" data-s="${sb.id}">Ouvrir ${sb.id} !${K('បើក')}</button>`:`<button class="btn ghost small" data-act="tab" data-tab="garden">Embellir mon jardin${K('តុបតែងសួនច្បារ')}</button>`}</div>`;return}
-  sb.u.forEach(ui=>{const u=UNITS[ui];const done=u.L.filter((_,li)=>S.stars[ui+'.'+li]).length;h+=`<div class="unit" style="background:linear-gradient(135deg,${u.col},color-mix(in srgb,${u.col} 70%,#3a1530))"><svg class="deco" viewBox="-30 -34 60 80">${flower(u.fl,0,-6,1.1,30)}</svg><p>${u.s} · ${u.lv}</p><h2>${u.t}</h2><div class="prog"><div class="bar"><i style="width:${done/u.L.length*100}%"></i></div>${done}/${u.L.length}</div></div>`;
-  h+='<div class="path">';u.L.forEach((l,li)=>{const st=S.stars[ui+'.'+li]||0,off=[0,60,80,40,-40,-80,-50][li%7];h+=`<div class="node ${st?'done':''}" style="transform:translateX(${off}px)"><button data-act="start" data-u="${ui}" data-l="${li}" aria-label="${esc(l.t)}">${st?flowerIcon(u.fl):bud}</button><div class="lbl">${l.t}</div><div class="k">${l.k}</div><div class="stars">${starsHTML(st)}</div>${docBtns(ui,li)}</div>`});
-  const bs=S.stars[ui+'.b']||0;h+=`<div class="node boss ${bs?'done':''}"><button data-act="boss" data-u="${ui}" aria-label="Grand défi">${bs?`<svg viewBox="-30 -34 60 80">${flower(u.fl,-9,-2,.8,30)}${flower(u.fl,9,-2,.8,30)}${flower(u.fl,0,-10,.9,36)}</svg>`:'<span style="font-size:40px">👑</span>'}</button><div class="lbl">L’essentiel · Grand défi${K('ការប្រកួតធំ')}</div><div class="k">15 questions · gains ×2 · graine rare</div><div class="stars">${starsHTML(bs)}</div></div></div>`})});
- return h}
 const expIdx=z=>Math.round((S.zones[z].cap-ZN(z).start)/3);
 const expPrice=z=>ZN(z).exp[expIdx(z)];
 function plotCard(z,pl,i){if(!pl)return `<div class="plot empty" role="button" tabindex="0" data-act="plot" data-z="${z}" data-i="${i}"><svg viewBox="-40 -82 80 92">${z==='eau'?pondBase:mound}<path d="M-4,-14 h8 M0,-18 v8" stroke="#a26f4a" stroke-width="2"/></svg>Planter${K('ដាំ')}</div>`;
  const d=PL(pl.id),rd=ready(pl),m=isMat(pl);let s,bar='';
- if(!m){const wr=Math.min(1,(pl.w||0)/d.w),dr=d.k==='t'?Math.min(1,(pl.d||0)/d.days):1;s=`💧 ${pl.w||0}/${d.w}`+(d.k==='t'?` · ${pl.d||0}/${d.days} j`:'');bar=`<div class="bar water"><i style="width:${Math.min(wr,dr)*100}%"></i></div>`}
+ if(!m){const wr=Math.min(1,(pl.w||0)/d.w),dr=d.k==='t'?Math.min(1,(pl.d||0)/d.days):1;s=(pl.w||0)<d.w?`💧 ${pl.w||0}/${d.w}`:`${pl.d||0}/${d.days} jours`;bar=`<div class="bar water"><i style="width:${Math.min(wr,dr)*100}%"></i></div>`}
  else if(d.k==='f')s='Épanouie ✿';else if(d.deco)s='Arbre adulte';else s=rd?`Récolte : +${usd(d.fp)}`:`Récolte dans ${Math.max(1,2-daysBetween(pl.last,today()))} j`;
  return `<div class="plot ${rd?'ready':''} ${!m&&(pl.w||0)<d.w?'thirsty':''}" role="button" tabindex="0" data-act="plot" data-z="${z}" data-i="${i}"><span class="pi" data-act="pinfo" data-z="${z}" data-i="${i}" aria-label="Infos">i</span><svg viewBox="-40 -82 80 92">${plantG(pl,z)}</svg><b>${esc(nm1(d.n))}</b><small>${esc(s)}</small>${bar}</div>`}
-function garden(){if(!landOpen(S.land))S.land='jardin';const L=S.land,g=gstats(),pend=pending(),pw=pendingWater(),u=unlocked().filter(v=>v.land===L),next=VISITORS.find(v=>v.land===L&&!v.comp&&!v.ok(g)),th=thirsty().length,nh=Object.keys(S.herb).length,np=CARNET.filter(p=>S.lore.pages[p.id]).length;
- let h=`<div class="tabs lands">${LANDS.map(l=>landOpen(l.id)?`<button class="${L===l.id?'on':''}" data-act="land" data-l="${l.id}">${esc(l.sh)}${K(l.km)}</button>`:`<button disabled>🔒 ${esc(l.sh)}</button>`).join('')}</div><h1 class="page">${esc(LD(L).n)}</h1>
- <div class="scene" data-act="gopen" role="button" tabindex="0" aria-label="Ouvrir mon jardin en grand"><span class="gopen"><svg viewBox="0 0 32 32"><path d="M12,4 H4 V12 M20,4 H28 V12 M4,20 V28 H12 M28,20 V28 H20" stroke="currentColor" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ouvrir mon jardin${K('បើកសួនច្បាររបស់ខ្ញុំ')}</span></span></div>
- ${goalCard('garden')}
- <div class="water"><div class="can">${canSVG}</div><div><div><b class="wn">${S.water}</b> gouttes d’eau${K('ដំណក់ទឹក')}</div><small>Chaque bonne réponse du premier coup = 1 goutte. Dictée et texte à trous = 2.${K('ចម្លើយត្រូវលើកទីមួយ = ១ ដំណក់ · សរសេរតាមការស្ដាប់ និងបំពេញចន្លោះ = ២ ដំណក់')}</small></div></div>
- ${S.water&&th?`<button class="btn" style="margin-top:10px" data-act="waterall">Arroser tout (${th} plante${th>1?'s':''})${K('ស្រោចទឹកទាំងអស់')}</button>`:!S.water&&th?`<button class="btn ghost" style="margin-top:10px" data-act="tab" data-tab="home">Plus d’eau : fais une leçon !${K('អស់ទឹកហើយ៖ រៀនមេរៀនដើម្បីបានទឹក')}</button>`:''}
- ${questDots()}
- <div class="stats"><span>✿ ${g.b} points de beauté${L!=='jardin'?` (ici ${g.bl[L]})`:''}</span><button data-act="herb">📖 Herbier ${nh}/${PLANTS.length}</button><button data-act="tab" data-tab="carnet">📓 Carnet ${np}/${CARNET.length}</button><span>${S.act.days} jour${S.act.days>1?'s':''} de travail</span></div>
- <h2 class="sec">Visiteurs${K('ភ្ញៀវមកលេងសួន ហើយទុកលុយឲ្យអ្នករាល់ថ្ងៃ')}</h2><div class="card">${u.map(v=>`<div class="vis"><div class="ic">${visIcon(v.id)}</div><div><b>${esc(nm1(v.n))}${v.inc?` · +${usd(v.inc)}/jour`:''}${v.wat?` · +${v.wat} gouttes/jour`:''}</b><small data-act="say" data-s="${esc(vsay(v))}" style="cursor:pointer">🔊 « ${esc(vsay(v))} »</small></div></div>`).join('')||'<p class="intro" style="margin:0">Pas encore de visiteurs. Fais fleurir ton jardin !</p>'}
- ${next?`<div class="vis locked"><div class="ic">${visIcon(next.id)}</div><div><b>Prochain : ${esc(next.n)}</b><small>Il faut ${esc(next.req)}.${K('លក្ខខណ្ឌដើម្បីឲ្យភ្ញៀវថ្មីមក')}</small></div></div>`:''}
- ${pend||pw?`<button class="btn gold" style="margin-top:10px" data-act="collect">Récupérer ${[pend?usd(pend):'',pw?pw+' gouttes':''].filter(Boolean).join(' + ')}${K('ប្រមូល')}</button>`:u.length?'<p class="intro" style="margin:8px 0 0;font-size:14px">Tes visiteurs reviennent demain.</p>':''}</div>`;
- ZONES.filter(zd=>zd.land===L).forEach(zd=>{const z=zd.id,Z=S.zones[z],arr=S.gz[z],n=arr.filter(Boolean).length;h+=`<h2 class="sec">${esc(zd.n)} ${Z.on?`<small class="cnt">${n}/${Z.cap}</small>`:''}${K(zd.km)}</h2>`;
-  if(!Z.on){const ok=zoneLvlOk(z);h+=`<div class="card lockz"><p style="margin:0 0 8px;font-weight:700">${esc(zd.d)}${K(zd.kd)}</p><p class="intro" style="margin:0 0 10px">🔒 Niveau ${zd.lvl} requis ${ok?'✓':`(tu es niveau ${level()+1})`}</p><button class="btn ${ok&&S.coins>=zd.unlock?'gold':'ghost'}" data-act="unlock" data-z="${z}" ${ok?'':'disabled'}>Débloquer · ${usd(zd.unlock)}${K('បើក')}</button></div>`;return}
-  h+=`<div class="plots">${arr.map((pl,i)=>plotCard(z,pl,i)).join('')}</div>`;
-  if(Z.cap<zd.max)h+=`<button class="btn ghost" style="margin-top:10px" data-act="expand" data-z="${z}">Agrandir (+${Math.min(3,zd.max-Z.cap)} parcelles) · ${usd(expPrice(z))}${K('ពង្រីក')}</button>`});
- h+=`<h2 class="sec">Ma remise${K('ឃ្លាំងរបស់ខ្ញុំ (គ្រាប់ពូជ និងជី)')}</h2><div class="inv">${Object.entries(S.inv.seeds).filter(([id,n])=>n>0&&PL(id)).map(([id,n])=>`<span>${seedIcon}${esc(PL(id).n)} × ${n}</span>`).join('')}${FERT.filter(f=>S.inv.fert[f.id]>0).map(f=>`<span>${fertIcon(FCOL[f.id])}${esc(f.n)} × ${S.inv.fert[f.id]}</span>`).join('')}</div>
- ${Object.values(S.inv.seeds).some(n=>n>0)||FERT.some(f=>S.inv.fert[f.id]>0)?'':'<p class="intro">Ta remise est vide. Achète des graines à la boutique.</p>'}`;return h}
 function plantInfo(p){return p.k==='f'?`💧 ${p.w} gouttes · beauté ${p.b}`:`💧 ${p.w} gouttes · ${p.days} jours${p.fr?` · récolte ${usd(p.fp)} tous les 2 jours`:''} · beauté ${p.b}`}
 function shop(){const t=shopTab;let h=`<h1 class="page">La boutique</h1><p class="intro">Touche une image pour entendre son nom en français.${K('ចុចលើរូបភាព ដើម្បីស្ដាប់ឈ្មោះជាភាសាបារាំង')}</p><div class="tabs">${[['graines','Graines','គ្រាប់ពូជ'],['engrais','Engrais','ជី'],['decor','Décor','តុបតែង'],['terrains','Terrains','ដី']].map(([k,n,km])=>`<button class="${t===k?'on':''}" data-act="stab" data-t="${k}">${n}${K(km)}</button>`).join('')}</div>`;
  const card=(pic,name,info,price,act,id,dis,own,cls='')=>`<div class="item ${cls}"><button class="pic" data-act="say" data-s="${esc(name)}" aria-label="Écouter">${pic}</button><div class="nm">${esc(nm1(name))}</div><div class="info">${info}</div>${own?`<div class="own">${own}</div>`:''}<button class="btn ${S.coins>=price&&!dis?'gold':'ghost'}" data-act="${act}" data-id="${id}" ${dis?'disabled':''}>${dis||usd(price)}</button></div>`;
@@ -4433,7 +4410,7 @@ function shop(){const t=shopTab;let h=`<h1 class="page">La boutique</h1><p class
   if(!Z.on)h+=`<p style="margin:0 0 10px;font-weight:800">Niveau ${zd.lvl} ${ok?'✓':`requis (tu es niveau ${level()+1})`}</p><button class="btn ${ok&&S.coins>=zd.unlock?'gold':'ghost'}" data-act="unlock" data-z="${zd.id}" ${ok?'':'disabled'}>Débloquer · ${usd(zd.unlock)}</button>`;
   else h+=`<p style="margin:0 0 10px;font-weight:800">✓ Ouvert · ${Z.cap}/${zd.max} parcelles</p>${Z.cap<zd.max?`<button class="btn ghost" data-act="expand" data-z="${zd.id}">Agrandir (+${Math.min(3,zd.max-Z.cap)}) · ${usd(expPrice(zd.id))}</button>`:''}`;h+='</div>'})}
  return h}
-function herb(){const nh=Object.keys(S.herb).length;let h=`<button class="link" data-act="tab" data-tab="garden" style="padding-left:0">← Retour au jardin${K('ត្រឡប់ទៅសួន')}</button><h1 class="page">Mon herbier</h1><p class="intro">${nh}/${PLANTS.length} plantes découvertes. Fais pousser une plante jusqu’au bout pour ajouter sa page.${K('ដាំរុក្ខជាតិឲ្យធំពេញវ័យ ដើម្បីបន្ថែមទំព័រថ្មី')}</p><div class="bar green" style="margin:10px 0"><i style="width:${nh/PLANTS.length*100}%"></i></div>`;
+function herb(){const nh=Object.keys(S.herb).length;let h=`<button class="link" data-act="tab" data-tab="${back}" style="padding-left:0">← Retour${K('ត្រឡប់')}</button><h1 class="page">Mon herbier</h1><p class="intro">${nh}/${PLANTS.length} plantes découvertes. Fais pousser une plante jusqu’au bout pour ajouter sa page.${K('ដាំរុក្ខជាតិឲ្យធំពេញវ័យ ដើម្បីបន្ថែមទំព័រថ្មី')}</p><div class="bar green" style="margin:10px 0"><i style="width:${nh/PLANTS.length*100}%"></i></div>`;
  ZONES.forEach(zd=>{const list=PLANTS.filter(p=>p.z===zd.id),n=list.filter(p=>S.herb[p.id]).length,lo=landOpen(zd.land);h+=`<h2 class="sec">${lo?'':'🔒 '}${esc(lo?zd.n:LD(zd.land).sh+' · ?')} <small class="cnt">${n}/${list.length}</small>${S.herbDone[zd.id]?' ✓':''}${K(zd.km)}</h2><div class="herb">`;
   list.forEach(p=>{const ok=S.herb[p.id];h+=ok?`<div class="hcard"><button class="pic" data-act="say" data-s="${esc(p.n)}">${plantIcon(p.id)}</button><b data-act="say" data-s="${esc(p.n)}">🔊 ${esc(nm1(p.n))}</b><p data-act="say" data-s="${esc(p.fact)}">${esc(p.fact)}</p></div>`:`<div class="hcard sil"><div class="pic">${plantIcon(p.id)}</div><b>? ? ?</b><p>${p.special?'Une plante unique… ':p.rare?'Plante rare. ':''}${lo?'À découvrir : '+esc(zd.n.toLowerCase())+'.':'Continue ton voyage pour la découvrir.'}</p></div>`});h+='</div>'});
  return h}
@@ -4442,13 +4419,13 @@ const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','
 const fmtDay=s=>{const d=dParse(s);return `${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()]} ${d.getFullYear()}`};
 function storyCard(){const ch=Math.min(3,S.lore.ch),L=LANDS[ch-1],p=chProg(ch),np=nextPage();
  const goal=S.lore.fin?'<p>Voyage terminé : bravo, diplômée du jardin !</p>':`<p>${ch===1?'Pour partir dans la jungle':ch===2?'Pour partir vers les étoiles':'Pour finir le voyage'} : termine toutes les leçons et les grands défis de ${L.subs}.${K(ch===1?'ដើម្បីទៅព្រៃ៖ បញ្ចប់មេរៀន និងការប្រកួតធំទាំងអស់':ch===2?'ដើម្បីទៅលំហ៖ បញ្ចប់មេរៀន និងការប្រកួតធំទាំងអស់':'ដើម្បីបញ្ចប់ដំណើរ៖ បញ្ចប់មេរៀន និងការប្រកួតធំទាំងអស់')}</p><div class="bar"><i style="width:${p.done/p.tot*100}%"></i></div><small>${p.done}/${p.tot} leçons et grands défis</small>`;
- return `<div class="story ${L.id}"><div class="st">📓 Le carnet de Jeanine · chapitre ${ch} : ${esc(L.sh)}</div>${goal}${np?`<p class="np">Prochaine page du carnet : ${esc(np.hint)}</p>`:''}<button class="btn ghost small" data-act="tab" data-tab="carnet">Lire le carnet${K('អានសៀវភៅកំណត់ត្រា')}</button></div>`}
+ return `<div class="story ${L.id}"><div class="st">Chapitre ${ch} : ${esc(L.sh)}</div>${goal}${np?`<p class="np">Prochaine page : ${esc(np.hint)}</p>`:''}</div>`}
 
 function review(){const n=Object.keys(S.errors).length;return `<h1 class="page">Révision</h1><p class="intro">Les questions que tu as ratées reviennent ici. Réponds juste deux fois pour les faire disparaître.${K('សំណួរដែលអ្នកឆ្លើយខុស នឹងត្រឡប់មកវិញនៅទីនេះ។ ឆ្លើយត្រូវពីរដង ដើម្បីលុបវាចេញ។')}</p>
  <div class="card" style="text-align:center"><div style="font-size:56px;font-family:'Playfair Display',serif;font-weight:700">${n}</div><p style="font-weight:800;margin:0 0 14px">${n?'question'+(n>1?'s':'')+' à revoir':'Aucune erreur à revoir. Bravo !'}</p>${n?`<button class="btn" data-act="review">Réviser · gains ×2${K('រំលឹកមេរៀន · លុយ ×២')}</button>`:''}</div>
  <div class="card"><b>Entraînement libre</b><p class="intro" style="margin-bottom:12px">12 questions au hasard dans les unités ouvertes.</p><button class="btn ghost" data-act="mix">Mélange surprise${K('លាយមេរៀនចៃដន្យ')}</button></div>
  <div class="card"><b>Spécial dictées</b><p class="intro" style="margin-bottom:12px">8 dictées et textes à trous à écrire.</p><button class="btn ghost" data-act="mixw">Je m’entraîne à écrire${K('ហាត់សរសេរ')}</button></div>`}
-function me(){const tot=UNITS.reduce((a,u)=>a+u.L.length,0),done=Object.keys(S.stars).filter(k=>!k.endsWith('.b')).length;const nx=LEVELS[level()+1];return `<h1 class="page">${esc(S.name)}</h1><p class="intro">Niveau ${level()+1} · ${LEVELS[level()][1]}${nx?` — encore ${nx[0]-S.xp} XP pour « ${nx[1]} »`:''}</p>
+function me(){const tot=UNITS.reduce((a,u)=>a+u.L.length,0),done=Object.keys(S.stars).filter(k=>/^\d+\.\d+$/.test(k)).length;const nx=LEVELS[level()+1];return `<h1 class="page">${esc(S.name)}</h1><p class="intro">Niveau ${level()+1} · ${LEVELS[level()][1]}${nx?` — encore ${nx[0]-S.xp} XP pour « ${nx[1]} »`:''}</p>
  <div class="tally"><div><b>${S.xp}</b><small>XP</small></div><div><b>${done}/${tot}</b><small>leçons</small></div><div><b>${usd(S.earned)}</b><small>gagnés</small></div></div>
  <div class="card"><div class="row"><span>Effets sonores${K('សំឡេង')}</span><button class="toggle ${S.sound?'on':''}" data-act="tg" data-k="sound" aria-label="Sons"></button></div><div class="row"><span>Musique du jardin${K('តន្ត្រីក្នុងសួន')}</span><button class="toggle ${S.music!==false?'on':''}" data-act="tg" data-k="music" aria-label="Musique"></button></div><div class="row"><span>Voix plus lente${K('សំឡេងនិយាយយឺត')}</span><button class="toggle ${S.slow?'on':''}" data-act="tg" data-k="slow" aria-label="Voix lente"></button></div><div class="row"><span>Aide en khmer<span class="kmalways" lang="km">ជំនួយជាភាសាខ្មែរ</span></span><button class="toggle ${S.km?'on':''}" data-act="tg" data-k="km" aria-label="Aide en khmer"></button></div><div class="row"><label for="nm">Prénom</label><input id="nm" class="inp" style="max-width:180px;padding:8px 12px" value="${esc(S.name)}"></div></div>
  ${voiceCard()}
@@ -4611,24 +4588,6 @@ function juiceFinish(st){try{const box=$('#lesson .res');if(!box)return;box.clas
   box.querySelectorAll('.tally b').forEach((b,k)=>{const m=b.textContent.match(/^(\D*)(\d+)$/);if(m){b.textContent=m[1]+'0';setTimeout(()=>tween(b,0,+m[2],800,m[1]),700+k*180)}});
   if(R&&R.combo>=5){const c=document.createElement('div');c.className='grew streak';c.textContent=`🔥 Série de ${R.combo} bonnes réponses !`;box.querySelector('.tally').after(c)}
   if(st===3&&!calm())setTimeout(()=>petals(30),1100)}catch(e){}}
-
-/* ---------- Objectif du moment : toujours une chose claire à faire ---------- */
-function goalCard(where){try{const g=gstats(),th=thirsty().length,rd=allPlants().filter(([,,p])=>ready(p)).length,seeds=Object.values(S.inv.seeds).reduce((a,n)=>a+(n>0?n:0),0);
-  const free=ZONES.some(z=>S.zones[z.id].on&&S.gz[z.id].some(p=>!p));
-  const sb=SUBS.find(s=>!subIsOpen(s)&&s.need>0),nv=VISITORS.find(v=>v.land===S.land&&!v.comp&&!v.ok(g));
-  let t,km,sub='',pc=null,act='',lab='';
-  const D=day(),qs=quests(),won=qs.filter((q,i)=>!D.cl[i]&&(D[q.k]||0)>=q.g).length;
-  if(won){t=`Défi réussi : viens chercher ta récompense !`;km='បេសកកម្មជោគជ័យ៖ មកទទួលរង្វាន់!';act='home';lab='Récupérer'}
-  else if(rd){t=`${rd} récolte${rd>1?'s':''} prête${rd>1?'s':''} : touche l’arbre qui brille.`;km='មានផ្លែឈើទុំហើយ៖ ចុចលើដើមឈើដែលភ្លឺ';act='garden';lab='Au jardin'}
-  else if(th&&S.water>0){t=`Arrose tes ${th} plante${th>1?'s':''} : il te reste ${S.water} gouttes.`;km='ស្រោចទឹករុក្ខជាតិរបស់អ្នក';act='garden';lab='Au jardin'}
-  else if(th){t=`Tes plantes ont soif : une leçon te donne de l’eau.`;km='រុក្ខជាតិរបស់អ្នកស្រេកទឹក៖ រៀនមេរៀនមួយ ដើម្បីបានទឹក';act='home';lab='Faire une leçon'}
-  else if(seeds&&free){t=`Tu as ${seeds} graine${seeds>1?'s':''} dans ta remise : plante-${seeds>1?'les':'la'} !`;km='អ្នកមានគ្រាប់ពូជ៖ ដាំវាទៅ!';act='garden';lab='Planter'}
-  else if(sb&&g.b<sb.need){t=`Encore ${sb.need-g.b} points de beauté pour ouvrir ${sb.id}.`;km='ត្រូវការពិន្ទុសម្រស់បន្ថែម ដើម្បីបើកកម្រិតថ្មី';pc=g.b/sb.need;sub=`${g.b}/${sb.need} ✿`;act='shop';lab='Boutique'}
-  else if(nv){t=`Prochain visiteur : ${nv.n}. Il faut ${nv.req}.`;km='ភ្ញៀវបន្ទាប់';act='shop';lab='Boutique'}
-  else{t='Ton jardin est en pleine forme. Une leçon pour gagner des gouttes ?';km='សួនច្បាររបស់អ្នកល្អណាស់។ រៀនមេរៀនមួយទៀតទេ?';act='home';lab='Faire une leçon'}
-  if(act===where)lab='';
-  return `<div class="goal"><div class="gi">🎯</div><div class="gt"><small>Objectif${K('គោលដៅ')}</small><b>${esc(t)}</b>${K(km)}${pc!==null?`<div class="bar"><i style="width:${Math.min(100,pc*100)}%"></i></div><small class="gs">${sub}</small>`:''}</div>${lab?`<button class="btn green small" data-act="tab" data-tab="${act}">${lab}</button>`:''}</div>`}catch(e){return ''}}
-function questDots(){try{const D=day(),qs=quests(),dn=qs.filter((q,i)=>D.cl[i]).length;return `<button class="qdots" data-act="tab" data-tab="home"><span>Défis du jour${K('បេសកកម្មប្រចាំថ្ងៃ')}</span>${qs.map((q,i)=>`<i class="${D.cl[i]?'cl':(D[q.k]||0)>=q.g?'ok':''}"></i>`).join('')}<b>${dn}/${qs.length}</b></button>`}catch(e){return ''}}
 
 /* ============ v21 : LES TROIS GRANDS DÉCORS ============ */
 /* Repère du monde : 440 × 800. Le décor déborde de tous les côtés pour remplir n'importe quel écran. */
@@ -4901,7 +4860,7 @@ const gQ=s=>document.querySelector('#gfull '+s);
 function actClick(a,o){const b=document.createElement('button');b.dataset.act=a;Object.assign(b.dataset,o);b.hidden=true;document.body.append(b);b.click();b.remove()}
 
 function openGarden(){if(GD.full||!GD.c)return;const d=document.createElement('div');d.id='gfull';d.innerHTML=`<div class="gcv"></div>
- <div class="gtop"><button class="gb" data-g="close" aria-label="Fermer le jardin"><svg viewBox="0 0 32 32"><path d="M8,8 L24,24 M24,8 L8,24" stroke="#ff4f86" stroke-width="4.6" stroke-linecap="round"/></svg></button><div class="gch"><span class="gc w"><i class="dropi"></i><b id="gw"></b></span><span class="gc m">${coinSVG}<b id="gm"></b></span></div><button class="gb" data-g="amb" id="gamb" aria-label="Changer la lumière"></button></div>
+ <div class="gtop"><button class="gb" data-g="close" aria-label="Fermer le jardin"><svg viewBox="0 0 32 32"><path d="M8,8 L24,24 M24,8 L8,24" stroke="#ff4f86" stroke-width="4.6" stroke-linecap="round"/></svg></button><div class="gch"><span class="gc w"><i class="dropi"></i><b id="gw"></b></span><span class="gc m">${coinSVG}<b id="gm"></b></span><span class="gc p" aria-label="Places">${bud}<b id="gp"></b></span></div><button class="gb" data-g="amb" id="gamb" aria-label="Changer la lumière"></button></div>
  <div class="gland" id="gland"></div><button class="gzo" data-g="fit" id="gzo" hidden>Tout voir${K('មើលទាំងអស់')}</button><div class="gsay" id="gsay" aria-live="polite" hidden></div><div class="gdock" id="gdock"></div>`;
  document.body.append(d);document.documentElement.classList.add('gon');GD.full=true;GD.sel=null;GD.open=false;GD.push=0;GD.tw=null;GD.undo=[];d.querySelector('.gcv').append(GD.c);gHud();gSize();fx('bloom');gKick();
  /* le doigt ne doit jamais faire glisser la page : indispensable sur iPhone */
@@ -4914,7 +4873,7 @@ function coach(){const vide=!GD.items.some(o=>o.t==='pl'||o.t==='dec');const d=d
 const uncoach=()=>{const c=gQ('.gcoach');if(c)c.remove();if(!S.gtip){S.gtip=1;save()}};
 
 /* ---------- barre du bas ---------- */
-function gHud(){if(!GD.full)return;gQ('#gw').textContent=S.water;gQ('#gm').textContent=S.coins;gQ('#gamb').innerHTML=icoAmb[S.amb||'auto'];
+function gHud(){if(!GD.full)return;gQ('#gw').textContent=S.water;gQ('#gm').textContent=S.coins;const lc=landCap(S.land);gQ('#gp').textContent=lc.u+'/'+lc.c;gQ('#gamb').innerHTML=icoAmb[S.amb||'auto'];
  const ls=LANDS.filter(l=>landOpen(l.id));gQ('#gland').innerHTML=ls.length>1?ls.map(l=>`<button data-g="land" data-l="${l.id}" class="${l.id===S.land?'on':''}">${esc(l.sh)}</button>`).join(''):'';gQ('#gzo').hidden=!zoomed();gDock()}
 const gbtn=(g,ic,t,km,c='',dis)=>`<button class="gk ${c}" data-g="${g}" ${dis?'disabled':''}><span class="gi">${ic}</span><span>${t}${K(km)}</span></button>`;
 /* si le panneau cache l'objet choisi, la vue remonte ; elle revient quand on le ferme */
@@ -4951,11 +4910,11 @@ function gDrop(e,cancel){const d=GD.drag;if(!d)return;GD.drag=null;const dock=gQ
  if(d.seed){GD.items=GD.items.filter(o=>o.k!=='new');if(!cancel&&!low&&d.x)plantAt(d.seed,d.x,d.y);else gDock();return}
  if(cancel||d.x===undefined){d.before.forEach(([k,p,l])=>{if(p)S.pos[k]=p;else delete S.pos[k];if(l)S.look[k]=l;else delete S.look[k]});gSync();gDock();return}
  if(d.dec&&low){d.before.forEach(([k,p])=>{if(p)S.pos[k]=p;else delete S.pos[k]});setLook(d.k,{h:1});GD.undo[GD.undo.length-1]=d.before;fx('drop');gSay('Rangé dans ta remise'+K('ទុកក្នុងឃ្លាំងហើយ'));gDock();return}
- pushUndo(d.before);save();const a=an(d.k);a.pop=GD.t;const big=d.k[0]==='s'?2.2:1;dustFX(d.x,d.y,big*persp(d.y));fx('drop');GD.items.forEach(o=>{if(o.k!==d.k&&Math.hypot(o.x-d.x,o.y-d.y)<74)an(o.k).wob=GD.t+Math.hypot(o.x-d.x,o.y-d.y)/420});gSync();gDock()}
+ pushUndo(d.before);mis('bouge');save();const a=an(d.k);a.pop=GD.t;const big=d.k[0]==='s'?2.2:1;dustFX(d.x,d.y,big*persp(d.y));fx('drop');GD.items.forEach(o=>{if(o.k!==d.k&&Math.hypot(o.x-d.x,o.y-d.y)<74)an(o.k).wob=GD.t+Math.hypot(o.x-d.x,o.y-d.y)/420});gSync();gDock()}
 const freeSlot=z=>{const i=S.gz[z].findIndex(p=>!p);return i};
 async function plantAt(id,x,y){const d=PL(id),z=d.z,zd=ZN(z);if(!S.zones[z].on){fx('ko');toast(`Ouvre d’abord ${zd.n.toLowerCase()}.`+KT('ត្រូវបើកដីនេះជាមុនសិន'));gDock();return}let i=freeSlot(z);
  if(i<0){const step=Math.min(3,zd.max-S.zones[z].cap),p=expPrice(z);if(!step){toast('Ce terrain est complet.'+KT('ដីនេះពេញហើយ'));gDock();return}const r=await modal(`<h2>Plus de place !</h2><p>Agrandir ${esc(zd.n.toLowerCase())} : +${step} parcelles pour ${usd(p)} ?${K('អស់កន្លែងហើយ។ ពង្រីកដី?')}</p>`,[{t:'Oui !'+K('បាទ/ចាស'),c:'gold',dis:S.coins<p},{t:'Plus tard'+K('ពេលក្រោយ'),c:'ghost'}]);if(r!==0){gDock();return}S.coins-=p;S.zones[z].cap+=step;for(let k=0;k<step;k++)S.gz[z].push(null);fx('cash');i=freeSlot(z)}
- S.inv.seeds[id]--;S.gz[z][i]={id,w:0,d:0,last:today()};S.pos[z+'.'+i]=[x,y];if(S.look[z+'.'+i])delete S.look[z+'.'+i];GD.undo=[];save();fx('grow');speak('J’ai planté '+d.n+'.');render();const k=z+'.'+i;an(k).pop=GD.t;dustFX(x,y,persp(y));burstFX(x,y-10,14,['#8fe85a','#ffe45c','#fff'],.7)}
+ S.inv.seeds[id]--;S.gz[z][i]={id,w:0,d:0,last:today()};S.pos[z+'.'+i]=[x,y];mis('plante');if(S.look[z+'.'+i])delete S.look[z+'.'+i];GD.undo=[];save();fx('grow');speak('J’ai planté '+d.n+'.');render();const k=z+'.'+i;an(k).pop=GD.t;dustFX(x,y,persp(y));burstFX(x,y-10,14,['#8fe85a','#ffe45c','#fff'],.7)}
 function gPour(o){if(S.water<=0)return plotAction(o.z,o.i,null);const k=persp(o.y)*o.s,h=HT(o)+24;PT({k:'can',x:o.x-4*k,y:o.y-h*k-16,l:.95,s:Math.max(.72,k*.9)});dropFX(o.x,o.y,16,15*k);ringFX(o.x,o.y-20*k,'#8fe0ff',44*k,4);an(o.k).wob=GD.t+.12;setTimeout(()=>{const pl=S.gz[o.z][o.i];if(pl===o.pl)plotAction(o.z,o.i,null)},calm()?0:260)}
 function gTap(o){if(!o){if(GD.sel||GD.open){GD.sel=null;GD.open=false;gDock()}return}
  if(o.t==='lock'){actClick('unlock',{z:o.z});return}
@@ -5007,7 +4966,7 @@ document.addEventListener('keydown',e=>{if(!GD.full||document.querySelector('.mo
 function gKick(){if(!GD.raf)GD.raf=requestAnimationFrame(gLoop)}
 function gLoop(ts){GD.raf=0;const c=GD.c;if(!c||!c.isConnected||lessonOn)return;GD.raf=requestAnimationFrame(gLoop);if(document.hidden||(!GD.full&&!GD.vis))return;
  const el=(ts-GD.last)/1000;if(!GD.full&&el<.03)return;GD.last=ts;const dt=Math.min(.05,el||.016);if(calm()){if(!GD.dirty&&!GD.drag)return;GD.t=2;GD.dirty=false;gSize();gDraw();return}GD.t+=dt;gSize();
- if(!GD.full){const hh=GD.h/2/GD.cam.s;GD.cam.y=lerp(hh+18,WH-hh-4,.5-.5*Math.cos(GD.t*.16))}
+ if(!GD.full){const hh=GD.h/2/GD.cam.s;GD.cam.y=lerp(hh+18,WH-hh-4,.5-.5*Math.cos(GD.t*.16+1.5))}
  if(GD.drag&&GD.edge&&zoomed()){const [x,y]=GD.edge,m=46,v=230*dt/GD.cam.s;let mx=x<m?-v:x>GD.w-m?v:0,my=y<GD.top+m?-v:y>GD.h-GD.bot-m?v:0;if(mx||my){GD.cam.x+=mx;GD.cam.y+=my;camClamp();gMove(...toW(x,y))}}
  if(GD.tw){GD.tw.t+=dt*4.5;const e=Math.min(1,GD.tw.t);GD.cam.y=lerp(GD.tw.a,GD.tw.to,1-(1-e)**3);if(e>=1)GD.tw=null}
  gStep(dt);gDraw();if(GD.full){GD.slow=lerp(GD.slow||16,Math.min(90,el*1000),.03);if(GD.slow>34&&GD.t-(GD.qt||0)>4&&(GD.q||2)>1.2){GD.q=(GD.q||2)-.4;GD.qt=GD.t;GD.slow=16}}}
@@ -5015,6 +4974,170 @@ function gLoop(ts){GD.raf=0;const c=GD.c;if(!c||!c.isConnected||lessonOn)return;
 function gMount(){if(tab!=='garden'){if(GD.full){GD.full=false;GD.drag=null;GD.ptr.clear();document.documentElement.classList.remove('gon');const d=document.querySelector('#gfull');d&&d.remove()}return}
  if(!GD.c){GD.c=document.createElement('canvas');GD.c.setAttribute('role','img');GD.x=GD.c.getContext('2d');if('IntersectionObserver' in window)GD.io=new IntersectionObserver(es=>{GD.vis=es[es.length-1].isIntersecting});GD.io&&GD.io.observe(GD.c);addEventListener('resize',()=>{GD.dirty=true;gKick()});matchMedia('(prefers-color-scheme: dark)').addEventListener&&0}
  GD.c.setAttribute('aria-label','Le jardin de '+(S.name||''));const h=document.querySelector('.scene');if(!GD.full&&h&&GD.c.parentNode!==h)h.prepend(GD.c);if(GD.land&&GD.land!==S.land){GD.stg=null;GD.bf=[];GD.parts=[]}gSync();if(GD.full){if(GD.sel&&!GD.items.some(o=>o.k===GD.sel))GD.sel=null;gHud()}gKick()}
+
+/* ============ v22 : PARCOURS ET JARDIN EN UN ÉCRAN, PANNEAUX, MISSIONS ============ */
+const knum=n=>String(n).replace(/\d/g,c=>'០១២៣៤៥៦៧៨៩'[c]);
+const pl1=(n,s,p)=>`${n} ${n>1?(p||s+'s'):s}`;
+
+/* ---------- MISSIONS DU JARDIN : trois par jour, toujours faisables, choisies selon l'état du jardin ---------- */
+const FACTS=new Set(PLANTS.map(p=>p.fact)),NAMES=new Map(PLANTS.map(p=>[p.n.toLowerCase(),p.id]));
+const landFree=z=>S.zones[z].on&&S.gz[z].some(p=>!p);
+const seedsFor=()=>Object.entries(S.inv.seeds).filter(([id,n])=>n>0&&PL(id)&&landFree(PL(id).z));
+const readyList=()=>allPlants().filter(([,,p])=>ready(p));
+const MIS={
+ eau:{t:g=>`Verse ${g} gouttes d’eau`,km:g=>`ស្រោចទឹក ${knum(g)} ដំណក់`,ic:()=>canSVG,g:()=>Math.min(15,thirsty().reduce((a,[,,p])=>a+PL(p.id).w-(p.w||0),0)),go:'waterall'},
+ plante:{t:()=>'Plante une graine',km:()=>'ដាំគ្រាប់ពូជមួយ',ic:()=>seedIcon,g:()=>seedsFor().length||(landFree('massif')&&S.coins>=12)?1:0,go:'qplant'},
+ recolte:{t:()=>'Récolte tes fruits',km:()=>'ប្រមូលផលផ្លែឈើ',ic:()=>basketSVG,g:()=>readyList().length?1:0,go:'harvest'},
+ argent:{t:()=>'Récupère l’argent de tes visiteurs',km:()=>'យកលុយពីភ្ញៀវ',ic:()=>coinSVG,g:()=>pending()?1:0,go:'collect'},
+ achat:{t:()=>'Achète une graine',km:()=>'ទិញគ្រាប់ពូជមួយនៅហាង',ic:()=>bagSVG,g:()=>S.coins>=12?1:0,go:'mshop'},
+ bouge:{t:()=>'Change une fleur de place',km:()=>'ផ្លាស់ទីផ្កាមួយ',ic:()=>handSVG,g:()=>allPlants().length?1:0,go:'gopen'},
+ ecoute:{t:g=>`Écoute le nom de ${g} plantes`,km:g=>`ស្ដាប់ឈ្មោះរុក្ខជាតិ ${knum(g)}`,ic:()=>earSVG,g:()=>3,go:'mshop'},
+ herbier:{t:()=>'Écoute une page de ton herbier',km:()=>'ស្ដាប់មួយទំព័រក្នុងសៀវភៅរុក្ខជាតិ',ic:()=>bookSVG,g:()=>Object.keys(S.herb).length?1:0,go:'herb'},
+ visiteur:{t:()=>'Écoute ce que dit un visiteur',km:()=>'ស្ដាប់ភ្ញៀវម្នាក់និយាយ',ic:()=>earSVG,g:()=>unlocked().length?1:0,go:'shgains'}};
+const M_CARE=['eau','recolte','argent','plante','achat'],M_FR=['ecoute','herbier','visiteur'],M_CASH=5;
+function missions(){const D=day();if(D.m&&Array.isArray(D.m.l))return D.m;
+ const h=hash(today()+'mission'),mix=a=>a.map((k,i)=>[hash(k+h),k]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]),ok=k=>MIS[k].g()>0;
+ const care=mix(M_CARE).filter(ok),fr=mix(M_FR).filter(ok),l=care.slice(0,2).concat(fr.slice(0,1));
+ for(const k of ['bouge',...care,...fr])if(l.length<3&&!l.includes(k)&&ok(k))l.push(k);
+ D.m={l:l.map(k=>[k,MIS[k].g()]),cl:l.map(()=>0)};D.c=D.c||{};save();return D.m}
+const misVal=(k,g)=>{const D=day(),v=Math.min(g,(D.c||{})[k]||0);return k==='eau'&&v>0&&v<g&&!thirsty().length?g:v};
+/* appelé à chaque geste utile ; id évite de compter deux fois la même plante écoutée */
+function mis(k,n=1,id){try{const M=missions(),D=day();D.c=D.c||{};if(id){D.hs=D.hs||{};if(D.hs[k+id])return;D.hs[k+id]=1}
+ const i=M.l.findIndex(q=>q[0]===k),g=i<0?0:M.l[i][1],was=i<0?0:misVal(k,g);D.c[k]=(D.c[k]||0)+n;
+ if(i>=0&&was<g&&misVal(k,g)>=g){misToast(MIS[k].t(g));fx('star')}save();misRefresh()}catch(e){}}
+function misToast(t){document.querySelectorAll('.mtoast').forEach(x=>x.remove());const d=document.createElement('div');d.className='mtoast';d.innerHTML=`<i>✓</i><div><b>Mission réussie !</b><span>${esc(t)}</span></div><em>+${usd(M_CASH)}</em>`;document.body.append(d);setTimeout(()=>d.remove(),3200)}
+function misRefresh(){const e=document.querySelector('#view .mis');if(e){const d=document.createElement('div');d.innerHTML=misCard();e.replaceWith(d.firstElementChild)}navBadges()}
+const misTodo=()=>{const M=missions();return M.l.filter(([k,g],i)=>!M.cl[i]&&misVal(k,g)>=g).length};
+function misCard(){const M=missions(),n=M.cl.filter(Boolean).length,all=n>=M.l.length;
+ return `<section class="mis"><div class="mh"><h2>Missions du jour${K('បេសកកម្មថ្ងៃនេះ')}</h2><button class="gift ${all?'on':''}" data-act="giftinfo" aria-label="Cadeau du jour">${giftSVG}<b>${n}/${M.l.length}</b></button></div>${M.l.map(([k,g],i)=>{const m=MIS[k],v=misVal(k,g),dn=v>=g,cl=M.cl[i];
+  return `<button class="mr ${cl?'cl':dn?'ok':''}" data-act="${cl?'':dn?'mclaim':m.go}" data-i="${i}" ${cl?'disabled':''}><span class="mi">${m.ic()}</span><span class="mt">${esc(m.t(g))}${K(m.km(g))}</span>${g>1&&v&&!dn?`<small>${v}/${g}</small>`:''}<em>${cl?'✓':dn?`Prendre ${usd(M_CASH)}`:usd(M_CASH)}</em></button>`}).join('')}</section>`}
+function misClaim(i){const M=missions(),q=M.l[i];if(!q||M.cl[i]||misVal(q[0],q[1])<q[1])return;M.cl[i]=1;gain(M_CASH);fx('cash');petals(12);
+ if(M.cl.every(Boolean)){const id=COMMON[hash(today()+'cadeau')%COMMON.length];S.water+=10;S.inv.seeds[id]=(S.inv.seeds[id]||0)+1;save();render();setTimeout(()=>{fx('win');petals(40);modal(`<div class="burst"><div class="rays"></div><div class="mpic">${plantIcon(id)}</div></div><h2>Cadeau du jour !</h2>${K('កាដូប្រចាំថ្ងៃ!')}<p>Tu gagnes 10 gouttes d’eau et une graine : <b data-say="${esc(PL(id).n)}">🔊 ${esc(PL(id).n)}</b>.</p>`,[{t:'Merci !'+K('អរគុណ!'),c:'green'}])},350);return}
+ save();toast(`+${usd(M_CASH)} !`);render()}
+/* tout ce que l'appli prononce passe ici : c'est ce qui valide les missions d'écoute */
+const speak0=speak;speak=function(t,slow){speak0(t,slow);try{const s=String(t).trim(),id=NAMES.get(s.toLowerCase());if(id)mis('ecoute',1,id);else if(FACTS.has(s))mis('herbier');else if(unlocked().some(v=>vsay(v)===s))mis('visiteur')}catch(e){}};
+
+/* ---------- petites images ---------- */
+const basketSVG='<svg viewBox="0 0 48 44"><path d="M10,20 Q24,-8 38,20" fill="none" stroke="#a5663c" stroke-width="4"/><circle cx="16" cy="19" r="8" fill="#ff5a4a"/><circle cx="31" cy="18" r="8.5" fill="#ffb91a"/><circle cx="24" cy="15" r="8" fill="#ff8a2a"/><path d="M13,15 q2,-3 5,-2 M28,13 q3,-3 6,-1" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".7"/><path d="M4,20 H44 L39,41 H9Z" fill="#e0a05a"/><path d="M4,20 H44 L43,25 H5Z" fill="#c07c38"/><path d="M15,25 L17,41 M24,25 V41 M33,25 L31,41 M7,32 H41" stroke="#b06f30" stroke-width="2"/></svg>';
+const bagSVG='<svg viewBox="0 0 44 44"><path d="M15,15 V12 a7,7 0 0 1 14,0 V15" fill="none" stroke="#b8175a" stroke-width="3.6"/><path d="M7,14 H37 L34,40 H10Z" fill="#ff6fa3"/><path d="M7,14 H37 L36.4,19 H7.6Z" fill="#ff9cc2"/><circle cx="22" cy="29" r="6" fill="#fff"/><circle cx="22" cy="29" r="2.4" fill="#ffc21a"/></svg>';
+const handSVG='<svg viewBox="0 0 64 64"><path d="M26,34 V12 a5,5 0 0 1 10,0 V30 l12,3 q6,2 5,9 l-2,12 q-1,6 -7,6 H31 q-4,0 -7,-4 L13,42 q-3,-5 1,-8 q4,-2 7,1Z" fill="#fff" stroke="#ff4f86" stroke-width="4" stroke-linejoin="round"/><path d="M4,20 H14 M4,20 l5,-5 M4,20 l5,5 M60,20 H48 M60,20 l-5,-5 M60,20 l-5,5" stroke="#8a3fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>';
+const earSVG='<svg viewBox="0 0 44 44"><path d="M5,17 H13 L23,8 V36 L13,27 H5Z" fill="#8a3fff"/><path d="M29,15 q5,7 0,14 M35,10 q9,12 0,24" stroke="#ff4f86" stroke-width="4" stroke-linecap="round" fill="none"/></svg>';
+const bookSVG='<svg viewBox="0 0 48 44"><path d="M24,9 Q14,2 3,6 V37 Q14,33 24,40 Q34,33 45,37 V6 Q34,2 24,9Z" fill="#fff" stroke="#8a3fff" stroke-width="3" stroke-linejoin="round"/><path d="M24,9 V40" stroke="#8a3fff" stroke-width="2.4"/><path d="M34,29 V20" stroke="#2aa84f" stroke-width="2.4"/><g fill="#ff6fa3"><circle cx="34" cy="13" r="3"/><circle cx="30.4" cy="16.4" r="3"/><circle cx="37.6" cy="16.4" r="3"/><circle cx="34" cy="20" r="3"/></g><circle cx="34" cy="16.6" r="2.2" fill="#ffc21a"/><path d="M8,14 H18 M8,20 H18 M8,26 H15" stroke="#d9c6ff" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const giftSVG='<svg viewBox="0 0 44 44"><rect x="6" y="19" width="32" height="21" rx="3" fill="#ff5f96"/><rect x="3" y="12" width="38" height="9" rx="3" fill="#ff8ab4"/><path d="M19,12 H25 V40 H19Z" fill="#ffd23a"/><path d="M22,12 Q8,12 10,5 Q14,-1 22,12 Q30,-1 34,5 Q36,12 22,12Z" fill="none" stroke="#ffb91a" stroke-width="3.6" stroke-linejoin="round"/></svg>';
+const ZICO={massif:'tulipe',verger:'oranger',eau:'lotus',serre:'orchidee',sousbois:'heliconia',temple:'cacaoyer',cratere:'luminelle',dome:'planetier'};
+
+/* ---------- PANNEAUX qui montent du bas ---------- */
+let SH=null;
+function sheet(k,o){SH=Object.assign({k},o);fx('tap');drawSheet()}
+function closeSheet(){if(!SH)return;SH=null;drawSheet()}
+function drawSheet(){let e=document.querySelector('#sheet');const h=SH&&SHEETS[SH.k]&&!lessonOn?SHEETS[SH.k](SH):'';
+ if(!h){SH=null;document.documentElement.classList.remove('shon');if(e){e.id='';e.classList.add('out');setTimeout(()=>e.remove(),240)}return}
+ if(!e){e=document.createElement('div');e.id='sheet';e.className='sheet';e.innerHTML=`<div class="shbg" data-act="shclose"></div><div class="shp" role="dialog" aria-modal="true"><div class="shg"></div><button class="shx" data-act="shclose" aria-label="Fermer">×</button><div class="shb"></div></div>`;document.body.append(e);document.documentElement.classList.add('shon');shDrag(e)}
+ const b=e.querySelector('.shb'),st=e.dataset.k===SH.k?b.scrollTop:0;e.dataset.k=SH.k;b.innerHTML=perso(h);b.scrollTop=st}
+/* on ferme aussi en tirant le panneau vers le bas */
+function shDrag(e){const p=e.querySelector('.shp'),b=e.querySelector('.shb');let y0=null,x0=0,on=false,dy=0;
+ p.addEventListener('touchstart',t=>{y0=t.touches.length===1&&(b.scrollTop<=0||!b.contains(t.target))?t.touches[0].clientY:null;x0=t.touches[0].clientX;on=false;dy=0},{passive:true});
+ p.addEventListener('touchmove',t=>{if(y0===null)return;dy=t.touches[0].clientY-y0;if(!on){if(Math.abs(t.touches[0].clientX-x0)>Math.abs(dy)||dy<0){y0=null;return}if(dy<6)return;on=true;p.style.transition='none'}if(t.cancelable)t.preventDefault();p.style.transform=`translateY(${Math.max(0,dy)}px)`},{passive:false});
+ const end=()=>{if(on){p.style.transition='';if(dy>90)closeSheet();else p.style.transform=''}y0=null;on=false};p.addEventListener('touchend',end);p.addEventListener('touchcancel',end)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SH&&!document.querySelector('.modal'))closeSheet()});
+
+/* ---------- PARCOURS ---------- */
+let curU=null;
+const uDone=ui=>{const u=UNITS[ui];return u.L.filter((_,li)=>S.stars[ui+'.'+li]).length+(S.stars[ui+'.b']?1:0)};
+const hasDoc=(ui,li,m)=>{const d=typeof DOCS!=='undefined'&&DOCS[ui]&&DOCS[ui][li];return !!(d&&d[m])};
+/* la prochaine chose à faire dans une unité */
+function nextIn(ui){const u=UNITS[ui],i=u.L.findIndex((_,li)=>!S.stars[ui+'.'+li]);if(i>=0)return {a:'start',li:i,t:u.L[i].t};if(!S.stars[ui+'.b'])return {a:'boss',li:u.L.length,t:'Grand défi'};
+ for(let li=0;li<u.L.length;li++)for(const [m,a,n] of [['r','read','Lire'],['o','oral','Écouter']])if(hasDoc(ui,li,m)&&!S.stars[ui+'.'+m+li])return {a,li,t:`${n} · ${u.L[li].t}`};return null}
+function defUnit(){const op=SUBS.filter(subIsOpen).flatMap(s=>s.u);return op.find(u=>uDone(u)<=UNITS[u].L.length)??op.find(u=>nextIn(u))??op[op.length-1]??0}
+const qDone=()=>{const D=day();return quests().filter((q,i)=>!D.cl[i]&&(D[q.k]||0)>=q.g).length};
+function defisBar(){const D=day(),qs=quests(),won=qDone(),n=D.cl.filter(Boolean).length,i=qs.findIndex((q,i)=>!D.cl[i]),q=qs[i];
+ return `<button class="dbar ${won?'won':''}" data-act="shdefis"><span class="di">🎯</span><span class="dt"><b>${won?'Récompense à prendre !':'Défis du jour'} ${K(won?'មានរង្វាន់ត្រូវយក!':'បេសកកម្មប្រចាំថ្ងៃ')}</b>${won||!q?'':`<small>${esc(q.t)}</small>`}</span><span class="dots">${qs.map((q,i)=>`<i class="${D.cl[i]?'cl':(D[q.k]||0)>=q.g?'ok':''}"></i>`).join('')}</span><b>${n}/${qs.length}</b></button>`}
+function unitStrip(){return `<div class="ustrip" id="ustrip">${SUBS.map(sb=>{const op=subIsOpen(sb);return `<div class="ug ${sb.land} ${op?'':'off'}"><small>${op?'':'🔒 '}${sb.id}</small><div>${sb.u.map(ui=>{const u=UNITS[ui],p=uDone(ui)/(u.L.length+1);return `<button class="ub ${ui===curU?'on':''} ${p>=1?'full':''}" data-act="unit" data-u="${ui}" style="--c:${u.col};--p:${Math.round(p*100)}%" aria-label="${u.s} : ${esc(u.t)}"><span>${flowerIcon(u.fl)}</span><b>${ui+1}</b></button>`}).join('')}</div></div>`}).join('')}</div>`}
+/* le sentier d'une unité : trois étapes par ligne, on avance en zigzag */
+const UX=[60,173,286];let UH=126;
+const uPos=i=>{const r=i/3|0,c=i%3;return [UX[r%2?2-c:c],50+r*UH]};
+/* nombre de lignes d'un titre sous une étape (environ 15 lettres par ligne) */
+const wrapN=t=>{let n=1,w=0;t.split(' ').forEach(x=>{if(w&&w+1+x.length>15){n++;w=x.length}else w+=(w?1:0)+x.length});return n};
+function trail(n){let d='';for(let i=0;i<n;i++){const [x,y]=uPos(i);if(!i){d=`M${x},${y}`;continue}const [a,b]=uPos(i-1);if(b===y){const s=i%2?-14:14;d+=` C${a+(x-a)*.35},${b+s} ${a+(x-a)*.65},${y-s} ${x},${y}`}else{const s=x>173?50:-50;d+=` C${x+s},${b+20} ${x+s},${y-20} ${x},${y}`}}return d}
+const UBG={jardin:['#c9f27a','#7edb5c','#3fbf62','#fff3cf','#e9b96a'],jungle:['#7fdc8a','#2fae6a','#0f7a58','#f2dcae','#b98a4a'],espace:['#7a5ce0','#4a35b0','#2a1d78','#cfd8ff','#7f8af0']};
+function ubg(L,n,done,H,ui){const C=UBG[L],t=trail(n),id='ub'+ui;let o='';for(let i=0;i<16;i++){const x=RV(id+'x'+i,346),y=24+RV(id+'y'+i,H-40);o+=L==='espace'?`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(.8+RV(id+'r'+i,1.8)).toFixed(1)}" fill="#fff" opacity=".8"/>`:i%3?`<path d="M${x.toFixed(0)},${y.toFixed(0)} q-3,-7 -5,-8 M${x.toFixed(0)},${y.toFixed(0)} q0,-8 1,-11 M${x.toFixed(0)},${y.toFixed(0)} q3,-6 6,-7" stroke="${L==='jungle'?'#b5f07a':'#eaff9a'}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".8"/>`:`<g transform="translate(${x.toFixed(0)},${y.toFixed(0)})" fill="${['#fff','#ffd1e4','#fff3a0'][i%2+(i>9?1:0)]}"><circle cx="0" cy="-3" r="2.2"/><circle cx="3" cy="0" r="2.2"/><circle cx="0" cy="3" r="2.2"/><circle cx="-3" cy="0" r="2.2"/><circle r="1.6" fill="#ffb91a"/></g>`}
+ return `<svg class="ubg" viewBox="0 0 346 ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C[0]}"/><stop offset=".5" stop-color="${C[1]}"/><stop offset="1" stop-color="${C[2]}"/></linearGradient></defs><rect width="346" height="${H}" fill="url(#${id})"/><path d="M0,40 Q90,4 190,34 T346,22 V0 H0Z" fill="#fff" opacity=".16"/><path d="M0,${H-70} Q100,${H-112} 210,${H-64} T346,${H-84} V${H} H0Z" fill="#000" opacity=".07"/>${o}<path d="${t}" stroke="${C[4]}" stroke-width="32" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55" transform="translate(0,3)"/><path d="${t}" stroke="${C[3]}" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${done>1?`<path d="${trail(done)}" stroke="#ff7fb0" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1 14"/>`:''}</svg>`}
+function unitCard(ui){const u=UNITS[ui],sb=subOf(ui),n=u.L.length+1,rows=Math.ceil(n/3),tall=u.L.some(l=>wrapN(l.t)>2),H=rows*(UH=tall?136:119)+(tall?10:4),dn=uDone(ui),nx=nextIn(ui),pct=dn/n*100;
+ const head=`<div class="uh" style="background:linear-gradient(120deg,${u.col},color-mix(in srgb,${u.col} 62%,#5a1fa0))"><div><p>${u.s} · ${sb.id}</p><h2>${esc(u.t)}</h2><div class="prog"><div class="bar"><i style="width:${pct}%"></i></div>${dn}/${n}</div></div><span class="uf">${flowerIcon(u.fl)}</span></div>`;
+ if(!subIsOpen(sb))return `<article class="uc lockd" data-u="${ui}">${head}<div class="ul ${sb.land}">${lockInfo(sb,u)}</div></article>`;
+ let first=0;while(first<n&&S.stars[ui+'.'+(first<u.L.length?first:'b')])first++;
+ const node=(i)=>{const boss=i===u.L.length,st=S.stars[ui+'.'+(boss?'b':i)]||0,[x,y]=uPos(i),nxt=nx&&nx.li===i,l=u.L[i],dc=boss?'':['r','o'].map(m=>hasDoc(ui,i,m)?`<i class="${S.stars[ui+'.'+m+i]?'on':''}">${m==='r'?'📖':'🎧'}</i>`:'').join('');
+  return `<button class="un ${st?'done s'+st:''} ${boss?'boss':''} ${nxt?'next':''}" style="left:${(x/3.46).toFixed(1)}%;top:${y}px" data-act="shlesson" data-u="${ui}" data-l="${i}"><span class="uo">${boss?'<b>👑</b>':st?flowerIcon(u.fl):bud}<em>${boss?'★':i+1}</em></span><span class="us">${starsHTML(st)}${dc}</span><span class="ut">${boss?'Grand défi':esc(l.t.length>33?l.t.split(/\s[:·]\s/)[0]:l.t)}</span></button>`};
+ const cta=nx?`<button class="btn ucta" data-act="${nx.a}" data-u="${ui}" data-l="${nx.li}"><small>${dn?'Continuer':'Commencer'}</small>${esc(nx.t)}</button>`:`<div class="ucta fin">🌸 Unité terminée. Bravo !${K('បញ្ចប់មេរៀននេះហើយ!')}</div>`;
+ return `<article class="uc ${sb.land} ${n%3===1?'side':''}" data-u="${ui}">${head}<div class="um" style="height:${H}px">${ubg(sb.land,n,first,H,ui)}${Array.from({length:n},(_,i)=>node(i)).join('')}${n%3===1?cta:''}</div>${n%3===1?'':`<div class="uct ${sb.land}">${cta}</div>`}</article>`}
+function lockInfo(sb,u){const g=gstats().b,si=SUBS.indexOf(sb),prev=subPrevOpen(sb),ok=prev&&g>=sb.need;
+ return `<span class="lk">🔒</span><p>${!prev?`Ouvre d’abord ${SUBS[si-1].id}.${K(`ត្រូវបើក ${SUBS[si-1].id} ជាមុនសិន`)}`:sb.open?`S’ouvre le ${fmtDay(sb.open)}. Tu peux l’ouvrir avant avec un très beau jardin.${K(`ដើម្បីបើក ${sb.id} សួនច្បាររបស់អ្នកត្រូវតែស្អាតជាងនេះ`)}`:`Pour ouvrir ${sb.id}, ton jardin doit être encore plus beau.${K(`ដើម្បីបើក ${sb.id} សួនច្បាររបស់អ្នកត្រូវតែស្អាតជាងនេះ`)}`}</p><div class="bar"><i style="width:${Math.min(100,g/sb.need*100)}%"></i></div><b>✿ ${g}/${sb.need} points de beauté</b>${ok?`<button class="btn gold" data-act="opensub" data-s="${sb.id}">Ouvrir ${sb.id} !${K('បើក')}</button>`:`<button class="btn" data-act="embellir">Embellir mon jardin${K('តុបតែងសួនច្បារ')}</button>`}<small>Au programme : ${u.L.map(l=>esc(l.t)).join(' · ')}</small>`}
+function storyBar(){const ch=Math.min(3,S.lore.ch),L=LANDS[ch-1],p=chProg(ch);return `<button class="sbar ${L.id}" data-act="tab" data-tab="carnet"><span class="di">📓</span><span class="dt"><b>Le carnet de Jeanine</b><small>${S.lore.fin?'Voyage terminé. Bravo !':ch===1?'Finis A2.1 et A2.2 pour partir dans la jungle':ch===2?'Finis A2.3 et A2.4 pour partir vers les étoiles':'Finis A2.5 et A2.6 pour terminer le voyage'}</small><span class="bar"><i style="width:${p.done/p.tot*100}%"></i></span></span><b>${p.done}/${p.tot}</b></button>`}
+function home(){if(curU===null)curU=defUnit();
+ return `<div class="hello"><h1>Bonjour ${esc(S.name)} !</h1><p>${S.lessons?`${pl1(S.lessons,'leçon terminée','leçons terminées')} · ${usd(S.earned)} gagnés au total`:'Chaque bonne réponse donne de l’eau à ton jardin.'}</p></div>${defisBar()}${unitStrip()}<div class="upage" id="upage">${UNITS.map((_,i)=>unitCard(i)).join('')}</div>${storyBar()}`}
+/* place les cartes sur l'unité choisie, puis suit le doigt */
+function homeMount(){const p=document.querySelector('#upage');if(!p)return;const go=()=>{const c=p.children[curU];if(c)p.scrollLeft=c.offsetLeft-p.offsetLeft-(p.clientWidth-c.clientWidth)/2};go();stripTo(false);let t=0;
+ p.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const m=p.scrollLeft+p.clientWidth/2;let b=0,bd=1e9;[...p.children].forEach((c,i)=>{const d=Math.abs(c.offsetLeft-p.offsetLeft+c.clientWidth/2-m);if(d<bd){bd=d;b=i}});if(b!==curU){curU=b;stripTo(true)}},90)},{passive:true})}
+function stripTo(sm){const s=document.querySelector('#ustrip');if(!s)return;s.querySelectorAll('.ub').forEach(b=>b.classList.toggle('on',+b.dataset.u===curU));const b=s.querySelector('.ub.on');if(b)s.scrollTo({left:b.getBoundingClientRect().left-s.getBoundingClientRect().left+s.scrollLeft-s.clientWidth/2+26,behavior:sm&&!calm()?'smooth':'auto'})}
+function goUnit(ui){curU=ui;const p=document.querySelector('#upage'),c=p&&p.children[ui];if(c)p.scrollTo({left:c.offsetLeft-p.offsetLeft-(p.clientWidth-c.clientWidth)/2,behavior:calm()?'auto':'smooth'});stripTo(true);fx('tap')}
+
+/* ---------- JARDIN ---------- */
+let back='garden';
+const income=()=>unlocked().reduce((a,v)=>a+v.inc,0);
+const fruitTrees=()=>allPlants().filter(([,,p])=>PL(p.id).fr&&isMat(p));
+const landCap=L=>{let u=0,c=0;ZONES.forEach(z=>{if(z.land===L&&S.zones[z.id].on){c+=S.zones[z.id].cap;u+=S.gz[z.id].filter(Boolean).length}});return {u,c,f:c-u}};
+const nextSub=()=>SUBS.find(s=>!subIsOpen(s)&&s.need>0);
+function gardenTodo(){const r=readyList();return {pend:pending(),pw:pendingWater(),rd:r.length,cash:r.reduce((a,[,,p])=>a+PL(p.id).fp,0),th:thirsty().length,sd:seedsFor().reduce((a,[,n])=>a+n,0)}}
+function qa(act,ic,t,km,c,n){return `<button class="gk qa ${n?c:'off'}" data-act="${act}"><span class="gi">${ic}${n?`<em>${n}</em>`:''}</span><span>${t}${K(km)}</span></button>`}
+function garden(){if(!landOpen(S.land))S.land='jardin';const L=S.land,g=gstats(),q=gardenTodo(),c=landCap(L),ls=LANDS.filter(l=>landOpen(l.id)),nh=Object.keys(S.herb).length,ns=nextSub(),wd=waterPerDay(),fr=fruitTrees().reduce((a,[,,p])=>a+PL(p.id).fp/2,0),day1=income()+Math.round(fr);
+ return `<div class="scw"><div class="scene" data-act="gopen" role="button" tabindex="0" aria-label="Ouvrir mon jardin en grand"><span class="gopen"><svg viewBox="0 0 32 32"><path d="M12,4 H4 V12 M20,4 H28 V12 M4,20 V28 H12 M28,20 V28 H20" stroke="currentColor" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ouvrir mon jardin${K('បើកសួនច្បាររបស់ខ្ញុំ')}</span></span></div>${ls.length>1?`<div class="scl">${ls.map(l=>`<button class="${L===l.id?'on':''}" data-act="land" data-l="${l.id}">${esc(l.sh)}</button>`).join('')}</div>`:''}<h1 class="${ls.length>1?'sr':''}">${esc(LD(L).n)}</h1></div>
+ <div class="grow qrow">${qa('collect',coinSVG,'Récupérer','ប្រមូលលុយ','gold',q.pend?usd(q.pend):q.pw?q.pw+'💧':0)}${qa('harvest',basketSVG,'Récolter','ប្រមូលផល','green',q.rd)}${qa('waterall',canSVG,'Arroser','ស្រោចទឹក','blue',q.th)}${qa('qplant',seedIcon,'Planter','ដាំ','pink',q.sd)}</div>
+ ${misCard()}
+ <div class="tiles">
+ <button class="tile2 tg" data-act="shplace"><small>Place ${K('កន្លែងទំនេរ')}</small><b>${c.f?c.f:'Complet'}</b><span>${c.f?`place${c.f>1?'s':''} libre${c.f>1?'s':''} sur ${c.c}`:`${c.c} plantes`}</span><div class="bar"><i style="width:${c.u/c.c*100}%"></i></div><i class="ti">${plantIcon(ZICO[ZONES.find(z=>z.land===L).id])}</i></button>
+ <button class="tile2 tm" data-act="shgains"><small>Gains ${K('ប្រាក់ចំណូល')}</small><b>${usd(day1)}</b><span>par jour${wd?` · ${wd} 💧`:''}</span><i class="ti">${coinSVG}</i></button>
+ <button class="tile2 tb" data-act="shbeaute"><small>Beauté ${K('ភាពស្រស់ស្អាត')}</small><b>${g.b} ✿</b><span>${ns?g.b>=ns.need?`${ns.id} peut s’ouvrir !`:`encore ${ns.need-g.b} pour ${ns.id}`:'points de beauté'}</span>${ns?`<div class="bar"><i style="width:${Math.min(100,g.b/ns.need*100)}%"></i></div>`:''}<i class="ti">${flowerIcon('rose')}</i></button>
+ <button class="tile2 th" data-act="herb"><small>Herbier ${K('សៀវភៅរុក្ខជាតិ')}</small><b>${nh}/${PLANTS.length}</b><span>plantes trouvées</span><div class="bar"><i style="width:${nh/PLANTS.length*100}%"></i></div><i class="ti">${bookSVG}</i></button></div>`}
+function navBadges(){try{const q=gardenTodo(),n={garden:(q.pend||q.pw?1:0)+(q.rd?1:0)+(q.th&&S.water?1:0)+misTodo(),home:qDone()};document.querySelectorAll('.nav button').forEach(b=>{const v=n[b.dataset.tab]||0;if(v)b.dataset.n=v;else delete b.dataset.n})}catch(e){}}
+function harvestAll(){const L=readyList();if(!L.length)return;let tot=0;const w=[];L.forEach(([,,p])=>{const d=PL(p.id);p.last=today();tot+=d.fp;S.harvests++;if(!w.includes(d.fr))w.push(d.fr)});gain(tot);mis('recolte',L.length);save();fx('cash');petals(18);
+ const t=w.length>1?w.slice(0,-1).join(', ')+' et '+w[w.length-1]:w[0];speak('J’ai récolté '+t+' !');toast(`Tu as récolté ${t} : +${usd(tot)}`);render()}
+
+/* ---------- ce qu'il faut pour chaque visiteur : [quoi, combien on a, combien il faut, décoration à acheter] ---------- */
+const DREQ=id=>[DECOR.find(d=>d.id===id).n,S.dec[id]?1:0,1,id];
+const VREQ={papillons:g=>[['fleurs épanouies',g.bf,6]],abeilles:g=>[DREQ('ruche'),['fleurs épanouies',g.bf,12]],mesange:g=>[DREQ('nichoir'),['arbres adultes',g.at,2]],grenouille:g=>[['plantes d’eau épanouies',g.wf,2]],herisson:g=>[['arbres adultes',g.at,4]],voisine:g=>[DREQ('banc'),['points de beauté',g.b,80]],touristes:g=>[DREQ('fontaine'),['points de beauté',g.b,160]],photographe:g=>[['fleurs de serre épanouies',g.sf,3],['points de beauté',g.b,250]],
+ morpho:g=>[['fleurs de la jungle épanouies',g.jf,4]],tortue:()=>[DREQ('cascade')],calao:g=>[['arbres de la jungle adultes',g.jt,2]],sokha:g=>[DREQ('statue'),['points de beauté dans la jungle',g.bl.jungle,100]],filantes:g=>[['fleurs des étoiles épanouies',g.xf,4]],meduse:g=>[DREQ('telescope'),['arbres du dôme adultes',g.xt,2]],lea:g=>[DREQ('fusee'),['points de beauté dans les étoiles',g.bl.espace,150]]};
+const buyBtn=(act,id,p)=>`<button class="btn ${S.coins>=p?'gold':'ghost'} small" data-act="${act}" data-id="${id}">${usd(p)}</button>`;
+
+/* ---------- contenu des panneaux ---------- */
+const SHEETS={
+ defis(){const D=day();return `<h2>Défis du jour${K('បេសកកម្មប្រចាំថ្ងៃ')}</h2><p class="intro">Trois défis avec tes leçons. Ils changent demain.${K('បេសកកម្ម ៣ ជាមួយមេរៀន។ ថ្ងៃស្អែកមានថ្មីទៀត។')}</p>${quests().map((q,i)=>{const [,lab,col,cash,item,,wat]=TIERS[i],v=Math.min(q.g,D[q.k]||0),dn=v>=q.g,cl=D.cl[i];
+  return `<div class="dq ${cl?'cl':dn?'ok':''}"><span class="ring" style="--c:${col};--p:${v/q.g*100}%"><b>${cl?'✓':v+'/'+q.g}</b></span><div><small style="color:${col}">${lab}</small><b>${esc(q.t)}</b>${K(q.km)}<div class="rw"><span>${usd(cash)}</span><span>${wat} 💧</span><span>${item==='simple'?'un sac d’engrais':item==='bio'?'du compost bio':'une graine rare'}</span></div>${dn&&!cl?`<button class="btn gold small" data-act="claim" data-i="${i}">Récupérer${K('ទទួលរង្វាន់')}</button>`:''}</div></div>`}).join('')}`},
+ lesson({u:ui,l:li}){const u=UNITS[ui],boss=li>=u.L.length,l=u.L[li],row=(a,ic,t,km,d,key)=>{const s=S.stars[ui+'.'+key]||0;return `<button class="la ${s?'done':''}" data-act="${a}" data-u="${ui}" data-l="${li}"><span class="mi">${ic}</span><span class="mt"><b>${t}${K(km)}</b><small>${s?'Refaire pour gagner encore':d}</small></span><span class="stars">${starsHTML(s)}</span></button>`};
+  return `<div class="lsh" style="--c:${u.col}"><span>${boss?'<b style="font-size:46px">👑</b>':flowerIcon(u.fl)}</span><div><small>${u.s}${boss?'':' · '+l.k}</small><h2>${boss?'L’essentiel':esc(l.t)}</h2></div></div>${boss?row('boss','👑','Grand défi','ការប្រកួតធំ','15 questions · gains ×2 · une graine rare','b'):row('start',flowerIcon(u.fl),'La leçon','មេរៀន','12 questions · une graine à gagner',li)+(hasDoc(ui,li,'r')?row('read','📖','Lire','អាន',`Un petit texte · $20, une graine et du compost`,'r'+li):'')+(hasDoc(ui,li,'o')?row('oral','🎧','Écouter','ស្ដាប់',`Un dialogue · $20, une graine et du compost`,'o'+li):'')}`},
+ place(){const L=S.land;let o=SH.z;const zs=ZONES.filter(z=>z.land===L);if(o===undefined){const z=zs.find(z=>S.zones[z.id].on&&S.gz[z.id].some(p=>p&&(ready(p)||(!isMat(p)&&(p.w||0)<PL(p.id).w))))||zs[0];o=SH.z=z.id}
+  const seeds=Object.entries(S.inv.seeds).filter(([id,n])=>n>0&&PL(id)),fe=FERT.filter(f=>S.inv.fert[f.id]>0);
+  return `<h2>Mes terrains${K('ដីរបស់ខ្ញុំ')}</h2><p class="intro">Touche un terrain pour voir ses plantes.${K('ចុចលើដី ដើម្បីមើលរុក្ខជាតិ')}</p>${zs.map(zd=>{const z=zd.id,Z=S.zones[z],arr=S.gz[z],n=arr.filter(Boolean).length,f=Z.cap-n;
+   if(!Z.on){const ok=zoneLvlOk(z);return `<div class="zn lk"><div class="zh"><span class="mi">${plantIcon(ZICO[z])}</span><span class="mt"><b>${esc(zd.n)}${K(zd.km)}</b><small>${esc(zd.d)}</small></span></div><button class="btn ${ok&&S.coins>=zd.unlock?'gold':'ghost'} small" data-act="unlock" data-z="${z}" ${ok?'':'disabled'}>🔒 ${ok?`Débloquer · ${usd(zd.unlock)}`:`Niveau ${zd.lvl} (tu es niveau ${level()+1})`}</button></div>`}
+   const op=o===z;return `<div class="zn ${op?'op':''}"><button class="zh" data-act="zone" data-z="${z}" aria-expanded="${op}"><span class="mi">${plantIcon(ZICO[z])}</span><span class="mt"><b>${esc(zd.n)}${K(zd.km)}</b><span class="bar green"><i style="width:${n/Z.cap*100}%"></i></span></span><span class="zf"><b>${f||'0'}</b><small>libre${f>1?'s':''} sur ${Z.cap}</small></span></button>${Z.cap<zd.max?`<button class="btn ${S.coins>=expPrice(z)?'gold':'ghost'} small" data-act="expand" data-z="${z}">+${Math.min(3,zd.max-Z.cap)} places · ${usd(expPrice(z))}${K('ពង្រីក')}</button>`:''}${op?`<div class="plots mini">${arr.map((pl,i)=>plotCard(z,pl,i)).join('')}</div>`:''}</div>`}).join('')}
+  <h3>Ma remise${K('ឃ្លាំងរបស់ខ្ញុំ')}</h3>${seeds.length||fe.length?`<div class="inv">${seeds.map(([id,n])=>`<span>${seedIcon}${esc(PL(id).n)} × ${n}</span>`).join('')}${fe.map(f=>`<span>${fertIcon(FCOL[f.id])}${esc(f.n)} × ${S.inv.fert[f.id]}</span>`).join('')}</div>`:`<p class="intro">Ta remise est vide. Achète des graines à la boutique.${K('ឃ្លាំងរបស់អ្នកទទេ។ ទិញនៅហាង។')}</p>`}`},
+ gains(){const g=gstats(),u=unlocked(),pend=pending(),pw=pendingWater(),wd=waterPerDay(),ft=fruitTrees(),by={};ft.forEach(([,,p])=>by[p.id]=(by[p.id]||0)+1);const fr=ft.reduce((a,[,,p])=>a+PL(p.id).fp/2,0);
+  const nx=VISITORS.filter(v=>landOpen(v.land)&&!v.comp&&!v.ok(g)).map(v=>{const r=VREQ[v.id](g);return {v,r,p:r.reduce((a,q)=>a+Math.min(1,q[1]/q[2]),0)/r.length}}).sort((a,b)=>b.p-a.p).slice(0,3);
+  const line=(ic,t,s,v,say)=>`<${say?'button':'div'} class="gl" ${say?`data-act="say" data-s="${esc(say)}"`:''}><span class="mi">${ic}</span><span class="mt"><b>${t}</b>${s?`<small>${s}</small>`:''}</span><em>${v}</em></${say?'button':'div'}>`;
+  return `<h2>Ce que mon jardin rapporte${K('អ្វីដែលសួនច្បារផ្ដល់ឲ្យ')}</h2><div class="big3"><div><b>${usd(income())}</b><small>visiteurs<br>par jour</small></div><div><b>${usd(Math.round(fr))}</b><small>fruits<br>par jour</small></div><div><b>${wd} 💧</b><small>gouttes<br>par jour</small></div></div>
+  ${pend||pw?`<button class="btn gold" data-act="collect">Récupérer ${[pend?usd(pend):'',pw?pw+' gouttes':''].filter(Boolean).join(' + ')}${K('ប្រមូល')}</button>`:u.length?`<p class="intro">Tes visiteurs reviennent demain.${K('ភ្ញៀវនឹងត្រឡប់មកវិញថ្ងៃស្អែក')}</p>`:''}
+  ${u.map(v=>line(visIcon(v.id),esc(nm1(v.n)),`🔊 « ${esc(vsay(v))} »`,[v.inc?'+'+usd(v.inc):'',v.wat?'+'+v.wat+' 💧':''].filter(Boolean).join(' '),vsay(v))).join('')}
+  ${Object.entries(by).map(([id,n])=>line(plantIcon(id),`${esc(nm1(PL(id).n))}${n>1?' × '+n:''}`,'une récolte tous les 2 jours','+'+usd(PL(id).fp*n))).join('')}
+  ${DECOR.filter(d=>d.water&&S.dec[d.id]).map(d=>line(decIcon(d.id),esc(nm1(d.n)),'chaque jour','+'+d.water+' 💧')).join('')}
+  ${!u.length&&!ft.length?`<p class="intro">Pas encore de visiteurs. Fais fleurir ton jardin !${K('មិនទាន់មានភ្ញៀវទេ។ ធ្វើឲ្យផ្ការីក!')}</p>`:''}
+  ${nx.length?`<h3>Pour gagner plus${K('ដើម្បីរកបានច្រើនជាងនេះ')}</h3>${nx.map(({v,r})=>`<div class="nv"><span class="mi">${visIcon(v.id)}</span><div class="mt"><b>${esc(nm1(v.n))}<em>+${usd(v.inc)}/jour</em></b>${r.map(([t,h,n,d])=>`<div class="rq ${h>=n?'ok':''}"><span>${h>=n?'✓':'○'} ${n>1?`${Math.min(h,n)}/${n} `:''}${esc(t)}</span>${d&&h<n?buyBtn('buyD',d,DECOR.find(x=>x.id===d).p):''}</div>`).join('')}</div></div>`).join('')}`:''}`},
+ beaute(){const g=gstats(),ns=nextSub(),dec=DECOR.filter(d=>S.dec[d.id]).reduce((a,d)=>a+d.b,0),gr=growing(),soon=gr.reduce((a,[,,p])=>a+PL(p.id).b,0),L=S.land;
+  const sg=DECOR.filter(d=>d.land===L&&!S.dec[d.id]).map(d=>({a:'buyD',id:d.id,ic:decIcon(d.id),n:d.n,b:d.b,p:d.p,d:d.d})).sort((a,b)=>(S.coins>=b.p)-(S.coins>=a.p)||a.p-b.p).slice(0,3);
+  const fl=PLANTS.filter(p=>p.p&&!p.rare&&ZN(p.z).land===L&&landFree(p.z)).sort((a,b)=>(S.coins>=b.p)-(S.coins>=a.p)||b.b-a.b).slice(0,2).map(p=>({a:'buyS',id:p.id,ic:plantIcon(p.id),n:p.n,b:p.b,p:p.p,d:`à planter, puis ${p.w} gouttes d’eau`}));
+  return `<h2>La beauté du jardin${K('ភាពស្រស់ស្អាតនៃសួនច្បារ')}</h2><div class="bgauge"><b>${g.b} ✿</b>${ns?`<div class="bar"><i style="width:${Math.min(100,g.b/ns.need*100)}%"></i></div><small>${g.b>=ns.need?`Tu peux ouvrir ${ns.id} dans ton parcours !`:`Encore ${ns.need-g.b} points pour ouvrir ${ns.id} (${ns.need} ✿)`}</small>`:''}</div>
+  <div class="big3"><div><b>${g.b-dec}</b><small>plantes<br>épanouies</small></div><div><b>${dec}</b><small>décorations</small></div><div><b>+${soon}</b><small>bientôt<br>(ça pousse)</small></div></div>
+  ${gr.length&&S.water?`<button class="btn" data-act="waterall">Arroser ce qui pousse${K('ស្រោចទឹក')}</button>`:''}
+  ${sg.length||fl.length?`<h3>Pour embellir ton jardin${K('ដើម្បីតុបតែងសួនច្បារ')}</h3>${fl.concat(sg).map(x=>`<div class="nv"><button class="mi" data-act="say" data-s="${esc(x.n)}" aria-label="Écouter">${x.ic}</button><div class="mt"><b>${esc(nm1(x.n))}<em>+${x.b} ✿</em></b><small>${esc(x.d)}</small></div>${buyBtn(x.a,x.id,x.p)}</div>`).join('')}`:''}
+  <button class="btn ghost" data-act="tab" data-tab="shop">Voir toute la boutique${K('ទៅហាង')}</button>`}};
 
 /* ============ FIN DE LEÇON v3 ============ */
 async function finish(){const pct=R.n?R.first/R.n:1,st=pct>=.9?3:pct>=.7?2:1;let bonus=st*5,msgs=[];const D=day();
@@ -5039,12 +5162,13 @@ function drops(el){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matche
 async function plantFlow(z,i){const seeds=Object.entries(S.inv.seeds).filter(([id,n])=>n>0&&PL(id)&&PL(id).z===z);
  if(!seeds.length){const r=await modal(`<h2>Pas de graines pour ${esc(ZN(z).n.toLowerCase())}</h2><p>Achète des graines à la boutique, ou termine une nouvelle leçon pour en gagner.${K('អ្នកគ្មានគ្រាប់ពូជសម្រាប់ដីនេះទេ។ ទិញនៅហាង។')}</p>`,[{t:'Aller à la boutique'+K('ទៅហាង'),c:'gold'},{t:'Fermer'+K('បិទ'),c:'ghost'}]);if(r===0){tab='shop';shopTab='graines';render();scrollTo(0,0)}return}
  const r=await modal(`<h2>Que veux-tu planter ?</h2>${K('តើអ្នកចង់ដាំអ្វី?')}`,seeds.map(([id,n])=>({t:`${esc(nm1(PL(id).n))} (${n}) · 💧 ${PL(id).w}`,c:'ghost'})).concat([{t:'Annuler'+K('បោះបង់'),c:'ghost'}]));if(r>=seeds.length)return;
- const id=seeds[r][0];S.inv.seeds[id]--;S.gz[z][i]={id,w:0,d:0,last:today()};save();fx('grow');speak('J’ai planté '+PL(id).n+'.');render()}
+ const id=seeds[r][0];S.inv.seeds[id]--;S.gz[z][i]={id,w:0,d:0,last:today()};mis('plante');save();fx('grow');speak('J’ai planté '+PL(id).n+'.');render()}
+async function emptyCan(){const r=await modal(`<div style="width:90px;margin:0 auto">${canSVG}</div><h2>Ton arrosoir est vide</h2><p>Fais une leçon : chaque bonne réponse du premier coup te donne une goutte d’eau.${K('អស់ទឹកហើយ។ រៀនមេរៀន ដើម្បីបានទឹក។')}</p>`,[{t:'Faire une leçon'+K('រៀនមេរៀន'),c:'green'},{t:'Fermer'+K('បិទ'),c:'ghost'}]);if(r===0){closeSheet();tab='home';render();scrollTo(0,0)}}
 async function plotAction(z,i,el){const pl=S.gz[z][i];if(!pl)return plantFlow(z,i);const d=PL(pl.id);
- if(ready(pl)){pl.last=today();gain(d.fp);S.harvests++;save();fx('cash');speak('J’ai récolté '+d.fr+' !');toast(`Tu as récolté ${d.fr} : +${usd(d.fp)}`);petals(14);render();return}
+ if(ready(pl)){pl.last=today();gain(d.fp);S.harvests++;mis('recolte');save();fx('cash');speak('J’ai récolté '+d.fr+' !');toast(`Tu as récolté ${d.fr} : +${usd(d.fp)}`);petals(14);render();return}
  if(isMat(pl))return plantInfo2(z,i);
  if((pl.w||0)>=d.w){toast(`Assez d’eau ! Il faut encore ${d.days-(pl.d||0)} jour(s) de travail.`+KT('ត្រូវការថ្ងៃរៀនបន្ថែម'));return}
- if(S.water<=0){const r=await modal(`<div style="width:90px;margin:0 auto">${canSVG}</div><h2>Ton arrosoir est vide</h2><p>Fais une leçon : chaque bonne réponse du premier coup te donne une goutte d’eau.${K('អស់ទឹកហើយ។ រៀនមេរៀន ដើម្បីបានទឹក។')}</p>`,[{t:'Faire une leçon'+K('រៀនមេរៀន'),c:'green'},{t:'Fermer'+K('បិទ'),c:'ghost'}]);if(r===0){tab='home';render();scrollTo(0,0)}return}
+ if(S.water<=0)return emptyCan();
  const res=pourOn(z,i,5);canPour(el);drops(el);fx(res.up?'grow':'water');save();juiceQ(z,i,res.up);render();
  if(res.m){await celebrate([res.m]);render();checkNewVisitors()}}
 async function plantInfo2(z,i){const pl=S.gz[z][i];if(!pl)return;const d=PL(pl.id),m=isMat(pl);
@@ -5063,10 +5187,26 @@ async function waterAll(){const list=thirsty().sort((a,b)=>(PL(a[2].id).w-(a[2].
 /* ============ ÉVÉNEMENTS ============ */
 document.addEventListener('click',async e=>{const rw=e.target.closest('.rule b,.rule i');if(rw){const t=rw.textContent.replace(/\s+/g,' ').trim();if(t){speak(t);document.querySelectorAll('.rule .speaking').forEach(x=>x.classList.remove('speaking'));rw.classList.add('speaking');setTimeout(()=>rw.classList.remove('speaking'),1500)}return}const sy=e.target.closest('#view [data-say]');if(sy){speak(sy.dataset.say);return}const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,d=b.dataset;
  if(['buyD','unlock','plot','pinfo','waterall','expand','claim','collect','land'].includes(a))setTimeout(checkLoreSoon,600);
+ if(!a)return;
+ if(['tab','herb','start','read','oral','boss','gopen','togarden','embellir'].includes(a)&&SH){SH=null;drawSheet()}
+ if(a==='shclose')closeSheet();
+ if(a==='shdefis')sheet('defis');
+ if(a==='shplace')sheet('place');
+ if(a==='shgains'){if(tab!=='garden'){tab='garden';render()}sheet('gains')}
+ if(a==='shbeaute')sheet('beaute');
+ if(a==='embellir'){tab='garden';render();scrollTo(0,0);sheet('beaute')}
+ if(a==='shlesson')sheet('lesson',{u:+d.u,l:+d.l});
+ if(a==='zone'){SH.z=SH.z===d.z?null:d.z;fx('tap');drawSheet()}
+ if(a==='unit')goUnit(+d.u);
+ if(a==='mclaim')misClaim(+d.i);
+ if(a==='giftinfo')toast(missions().cl.every(Boolean)?'Cadeau reçu. À demain !'+KT('ជួបគ្នាថ្ងៃស្អែក!'):'3 missions = 10 gouttes et une graine !'+KT('បេសកកម្ម ៣ = ទឹក និងគ្រាប់ពូជ'));
+ if(a==='mshop'){tab='shop';shopTab='graines';render();scrollTo(0,0)}
+ if(a==='harvest'){if(readyList().length)harvestAll();else toast('Pas de fruits mûrs aujourd’hui.'+KT('ថ្ងៃនេះមិនទាន់មានផ្លែឈើទុំទេ'))}
+ if(a==='qplant'){if(!Object.entries(S.inv.seeds).some(([id,n])=>n>0&&PL(id))){toast('Achète d’abord une graine.'+KT('ទិញគ្រាប់ពូជជាមុនសិន'));tab='shop';shopTab='graines';render();scrollTo(0,0)}else if(!seedsFor().length){toast('Il n’y a plus de place : agrandis un terrain.'+KT('អស់កន្លែងហើយ៖ ពង្រីកដី'));sheet('place')}else{const z=PL(seedsFor()[0][0]).z;if(ZN(z).land!==S.land){S.land=ZN(z).land;save();render()}openGarden();GD.open=true;gDock()}}
  if(a==='land'){S.land=d.l;save();render()}
  if(a==='opensub'){const sb=SUBS.find(s=>s.id===d.s);if(!sb||!subReady(sb))return;const r=await modal(`<div style="font-size:50px">🌺</div><h2>Ouvrir ${sb.id} ?</h2><p>${sb.u.map(u=>`${UNITS[u].s} : <b>${esc(UNITS[u].t)}</b>`).join('<br>')}</p><p>Ton jardin est assez beau. Bravo !${K('សួនច្បាររបស់អ្នកស្អាតគ្រប់គ្រាន់ហើយ')}</p>`,[{t:'Oui, ouvrir !'+K('បាទ/ចាស បើក'),c:'gold'},{t:'Plus tard'+K('ពេលក្រោយ'),c:'ghost'}]);if(r===0){S.subOpen[sb.id]=1;save();fx('win');petals(40);speak('Nouvelles leçons : '+sb.id+' !');render()}}
- if(a==='tab'){tab=d.tab;render();scrollTo(0,0);if(tab==='garden')checkNewVisitors()}
- if(a==='herb'){tab='herb';render();scrollTo(0,0)}
+ if(a==='tab'){if(d.tab==='carnet')back=tab==='home'?'home':'garden';tab=d.tab;render();scrollTo(0,0);if(tab==='garden')checkNewVisitors()}
+ if(a==='herb'){back='garden';tab='herb';render();scrollTo(0,0)}
  if(a==='say')speak(d.s);
  if(a==='sayslow')speak(d.s,true);
  if(a==='start')open('lesson',+d.u,+d.l);
@@ -5103,17 +5243,17 @@ document.addEventListener('click',async e=>{const rw=e.target.closest('.rule b,.
  if(a==='gopen')openGarden();
  if(a==='plot'){e.stopPropagation();plotAction(d.z,+d.i,b)}
  if(a==='pinfo'){e.stopPropagation();plantInfo2(d.z,+d.i)}
- if(a==='waterall')waterAll();
+ if(a==='waterall'){if(!thirsty().length)toast('Tes plantes n’ont pas soif.'+KT('រុក្ខជាតិរបស់អ្នកមិនស្រេកទឹកទេ'));else if(S.water<=0)emptyCan();else waterAll()}
  if(a==='buyS'||a==='buyF'||a==='buyD'||a==='buyO'){let it,price;if(a==='buyO'){const o=offerToday();it=o.d;price=o.price;if(S.offer.d===today()&&S.offer.bought)return}else{it={buyS:PLANTS,buyF:FERT,buyD:DECOR}[a].find(x=>x.id===d.id);price=it.p}
   if(S.coins<price){toast(`Il te manque ${usd(price-S.coins)} !`+KT('លុយមិនគ្រប់ទេ'));return}S.coins-=price;
-  if(a==='buyS'||a==='buyO')S.inv.seeds[it.id]=(S.inv.seeds[it.id]||0)+1;if(a==='buyO')S.offer={d:today(),bought:1};if(a==='buyF')S.inv.fert[it.id]++;if(a==='buyD'){S.dec[it.id]=1;if(it.water&&!S.vis.wlast)S.vis.wlast=yest()}
+  if(a==='buyS'||a==='buyO'){S.inv.seeds[it.id]=(S.inv.seeds[it.id]||0)+1;mis('achat')}if(a==='buyO')S.offer={d:today(),bought:1};if(a==='buyF')S.inv.fert[it.id]++;if(a==='buyD'){S.dec[it.id]=1;if(it.water&&!S.vis.wlast)S.vis.wlast=yest()}
   save();fx('cash');speak('J’ai acheté '+it.n+' !');toast(a==='buyD'?`Tu as installé ${it.n} dans ton jardin !`:`Tu as acheté ${it.n}. C’est dans ta remise.`);render();if(a==='buyD')checkNewVisitors()}
  if(a==='unlock'){const zd=ZN(d.z);if(!zoneLvlOk(d.z)){toast(`Il faut le niveau ${zd.lvl}.`);return}if(S.coins<zd.unlock){toast(`Il te manque ${usd(zd.unlock-S.coins)} !`+KT('លុយមិនគ្រប់ទេ'));return}
   const r=await modal(`<h2>Débloquer ${esc(zd.n.toLowerCase())} ?</h2><p>${esc(zd.d)}</p><p><b>${usd(zd.unlock)}</b> · ${ZN(d.z).start} parcelles</p>${K(zd.kd)}`,[{t:'Oui !'+K('បាទ/ចាស'),c:'gold'},{t:'Plus tard'+K('ពេលក្រោយ'),c:'ghost'}]);
   if(r===0){S.coins-=zd.unlock;S.zones[d.z].on=1;save();fx('win');petals(40);speak('Nouveau terrain : '+zd.n+' !');tab='garden';render();toast(`${zd.n} est ouvert !`);checkNewVisitors()}}
  if(a==='expand'){const z=d.z,zd=ZN(z),p=expPrice(z),step=Math.min(3,zd.max-S.zones[z].cap);if(!step)return;if(S.coins<p){toast(`Il te manque ${usd(p-S.coins)} !`+KT('លុយមិនគ្រប់ទេ'));return}
   const r=await modal(`<h2>Agrandir ${esc(zd.n.toLowerCase())} ?</h2><p>+${step} parcelles pour ${usd(p)}.</p>`,[{t:'Oui !',c:'gold'},{t:'Plus tard',c:'ghost'}]);if(r===0){S.coins-=p;S.zones[z].cap+=step;for(let k=0;k<step;k++)S.gz[z].push(null);save();fx('cash');render()}}
- if(a==='collect'){const p=pending(),w=pendingWater();if(!p&&!w)return;if(p){gain(p);S.vis.last=today()}if(w){S.water+=w;S.vis.wlast=today()}save();fx('cash');petals(18);toast(`Tu récupères ${[p?usd(p):'',w?w+' gouttes':''].filter(Boolean).join(' et ')} !`);render()}
+ if(a==='collect'){const p=pending(),w=pendingWater();if(!p&&!w){toast(unlocked().length?'Tes visiteurs reviennent demain.'+KT('ភ្ញៀវនឹងមកវិញថ្ងៃស្អែក'):'Pas encore de visiteurs : fais fleurir ton jardin !'+KT('មិនទាន់មានភ្ញៀវទេ'));return}if(p){gain(p);S.vis.last=today();mis('argent')}if(w){S.water+=w;S.vis.wlast=today()}save();fx('cash');petals(18);toast(`Tu récupères ${[p?usd(p):'',w?w+' gouttes':''].filter(Boolean).join(' et ')} !`);render()}
  if(a==='claim'){const i=+d.i,D=day(),q=quests()[i];if(D.cl[i]||(D[q.k]||0)<q.g)return;const [,,,cash,item,,wat]=TIERS[i];D.cl[i]=1;gain(cash);S.water+=wat;let msg=`+${usd(cash)} · +${wat} gouttes`;
   if(item==='rare'){if(hash(today())%2){const rp=rarePool(),r=rp[hash(today()+'r')%rp.length];S.inv.seeds[r]=(S.inv.seeds[r]||0)+1;msg+=` et une graine rare : ${PL(r).n} !`}else{S.inv.fert.miracle++;msg+=' et l’engrais miracle !'}}else{S.inv.fert[item]++;msg+=item==='simple'?' et un sac d’engrais':' et du compost bio'}
   save();fx('cash');petals(20);toast(msg);render()}
@@ -5145,7 +5285,7 @@ async function intro(){if(!S.intro||S.welcome3)return;S.intro=0;save();
  ${step(4,'Un beau jardin attire des visiteurs et ouvre de nouveaux terrains.','សួនច្បារស្អាត នាំភ្ញៀវមកលេង ហើយបើកដីថ្មី។')}
  ${step(5,'Chaque jour, 3 défis te donnent des cadeaux.','រៀងរាល់ថ្ងៃ មានបេសកកម្ម ៣ ដែលផ្ដល់រង្វាន់។')}
  <p class="intro" style="font-size:13px">Tu peux cacher le khmer dans l’onglet « Moi ».<span class="kmalways" lang="km">អ្នកអាចបិទភាសាខ្មែរនៅក្នុងផ្ទាំង « Moi »។</span></p>`,[{t:'C’est parti !<span class="kmalways" lang="km">ចាប់ផ្ដើម!</span>',c:'green'}])}
-function render(){top();const nt=tab==='herb'||tab==='carnet'?'garden':tab;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===nt));$('#view').innerHTML=perso({home,garden,shop,review,me,herb,carnet}[tab]());if(tab==='me'){const i=$('#nm');i.addEventListener('change',()=>{S.name=i.value.trim()||DEFNAME||'toi';save();top()});const vx=$('#voix');vx&&vx.addEventListener('change',()=>{S.voice=vx.value;save();speak('Bonjour ! Voici ma voix.')})}juiceRender();gMount()}
+function render(){top();const nt=tab==='herb'||tab==='carnet'?back:tab;if(tab==='garden')missions();document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===nt));$('#view').innerHTML=perso({home,garden,shop,review,me,herb,carnet}[tab]());if(tab==='me'){const i=$('#nm');i.addEventListener('change',()=>{S.name=i.value.trim()||DEFNAME||'toi';save();top()});const vx=$('#voix');vx&&vx.addEventListener('change',()=>{S.voice=vx.value;save();speak('Bonjour ! Voici ma voix.')})}drawSheet();if(tab==='home')homeMount();navBadges();juiceRender();gMount()}
 document.body.classList.toggle('nokm',!S.km);fixPos();day();save();render();welcome3().then(askName).then(intro).then(welcome4).then(checkLoreSoon);
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}}catch(e){}
 
