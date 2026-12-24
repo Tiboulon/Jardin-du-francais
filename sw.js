@@ -1,6 +1,6 @@
 // Le Jardin de Kunthea — fonctionnement hors connexion
 // On n'efface que ses propres anciens caches : Azeroth Khmer partage la même adresse (tiboulon.github.io).
-const V='jardin-fr-v29';
+const V='jardin-fr-v30';
 const VOIX=V.replace(/-v\d+$/,'').replace('jardin','voix');
 const FILES=["./", "./index.html", "./manifest.webmanifest", "./icon.png", "./icon-192.png", "./icon-512.png", "./fonts/kantumruy-pro-khmer-500-normal.woff2", "./fonts/kantumruy-pro-khmer-600-normal.woff2", "./fonts/nunito-latin-500-normal.woff2", "./fonts/nunito-latin-700-normal.woff2", "./fonts/nunito-latin-800-normal.woff2", "./fonts/nunito-latin-900-normal.woff2", "./fonts/playfair-display-latin-700-normal.woff2"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
